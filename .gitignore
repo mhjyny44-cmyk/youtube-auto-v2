@@ -1,0 +1,10 @@
+out/
+node_modules/
+__pycache__/
+remotion-video/public/audio/
+remotion-video/public/media/
+remotion-video/public/data.json
+remotion-video/public/music.mp3
+client_secrets.json
+token.json
+.env
