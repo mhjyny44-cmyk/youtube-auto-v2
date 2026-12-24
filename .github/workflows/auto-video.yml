@@ -1,38 +1,58 @@
-
 name: auto-video
+
 on:
   push:
-    paths: [scripts/story.json]
+    paths:
+      - 'scripts/story.json'
   workflow_dispatch:
-concurrency: auto-video
-permissions:
-  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: {python-version: '3.12'}
-      - uses: actions/setup-node@v4
-        with: {node-version: '22'}
-      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
-      - run: pip install -r requirements.txt
-      - run: npm install
-        working-directory: remotion-video
-      - run: npx remotion browser ensure
-        working-directory: remotion-video
-      - run: python run.py
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-cairo
+
+      - name: Install Python dependencies
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Install Remotion dependencies
+        working-directory: ./remotion-video
+        run: |
+          npm install
+
+      - name: Run pipeline and send to Telegram
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
-          POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
-      - uses: actions/upload-artifact@v4
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+        run: |
+          python run.py
+
+      - name: Upload videos artifact
         if: always()
+        uses: actions/upload-artifact@v4
         with:
           name: videos
-          path: out/*.mp4
-          retention-days: 5
+          path: |
+            output/*.mp4
+            remotion-video/out/*.mp4
           if-no-files-found: ignore
