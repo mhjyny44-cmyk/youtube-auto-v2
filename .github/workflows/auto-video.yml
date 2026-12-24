@@ -1,10 +1,15 @@
 name: auto-video
 
 on:
+  schedule:
+    - cron: '*/10 * * * *'
   push:
     paths:
       - 'scripts/story.json'
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -19,27 +24,47 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: Check Telegram Bot Agent
+        id: tg_agent
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          pip install --quiet requests google-genai
+          python bot_agent.py
+          if [ -f .skip_video ] && [ "${{ github.event_name }}" == "schedule" ]; then
+            echo "skip=true" >> $GITHUB_OUTPUT
+          else
+            echo "skip=false" >> $GITHUB_OUTPUT
+          fi
+
       - name: Setup Node.js
+        if: steps.tg_agent.outputs.skip != 'true'
         uses: actions/setup-node@v4
         with:
           node-version: '20'
 
       - name: Install system dependencies
+        if: steps.tg_agent.outputs.skip != 'true'
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra
 
       - name: Install Python dependencies
+        if: steps.tg_agent.outputs.skip != 'true'
         run: |
           pip install --upgrade pip
           pip install -r requirements.txt
 
       - name: Install Remotion dependencies
+        if: steps.tg_agent.outputs.skip != 'true'
         working-directory: ./remotion-video
         run: |
           npm install
 
       - name: Run pipeline and send to Telegram
+        if: steps.tg_agent.outputs.skip != 'true'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -48,7 +73,7 @@ jobs:
           python run.py
 
       - name: Upload videos artifact
-        if: always()
+        if: always() && steps.tg_agent.outputs.skip != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: videos
@@ -56,3 +81,4 @@ jobs:
             output/*.mp4
             remotion-video/out/*.mp4
           if-no-files-found: ignore
+
