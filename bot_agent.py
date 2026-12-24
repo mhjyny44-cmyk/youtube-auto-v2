@@ -1,0 +1,139 @@
+import os
+import json
+import subprocess
+import requests
+from pathlib import Path
+from google import genai
+
+TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
+CHAT_ID = str(os.getenv("TELEGRAM_CHAT_ID", ""))
+GEMINI_KEY = os.getenv("GEMINI_API_KEY")
+STATE_FILE = Path(".last_update_id")
+
+def send_tg(text):
+    if TOKEN and CHAT_ID:
+        for i in range(0, len(text), 4000):
+            requests.post(
+                f"https://api.telegram.org/bot{TOKEN}/sendMessage",
+                data={"chat_id": CHAT_ID, "text": text[i:i+4000]}
+            )
+
+def download_tg_file(file_id, save_path):
+    info = requests.get(f"https://api.telegram.org/bot{TOKEN}/getFile", params={"file_id": file_id}).json()
+    file_path = info.get("result", {}).get("file_path")
+    if file_path:
+        data = requests.get(f"https://telegram.org{TOKEN}/{file_path}").content
+        Path(save_path).parent.mkdir(parents=True, exist_ok=True)
+        Path(save_path).write_bytes(data)
+        return True
+    return False
+
+def get_all_repo_files():
+    ignore_dirs = {".git", "node_modules", "__pycache__", ".gemini", "out", "build", "dist"}
+    allowed_exts = {".py", ".js", ".jsx", ".ts", ".tsx", ".json", ".yml", ".yaml", ".md", ".css", ".html", ".sh", ".txt"}
+    context = []
+    for p in sorted(Path(".").rglob("*")):
+        if any(part in ignore_dirs for part in p.parts):
+            continue
+        if p.is_file() and p.suffix.lower() in allowed_exts and p.stat().st_size < 100_000:
+            try:
+                content = p.read_text(encoding="utf-8")
+                context.append(f"\n=== FILE: {p.as_posix()} ===\n{content}\n")
+            except Exception:
+                pass
+    return "".join(context)
+
+def get_telegram_updates():
+    if not TOKEN:
+        return []
+    offset = int(STATE_FILE.read_text().strip()) + 1 if STATE_FILE.exists() else 0
+    r = requests.get(f"https://api.telegram.org/bot{TOKEN}/getUpdates", params={"offset": offset, "timeout": 10}).json()
+    updates = r.get("result", [])
+    if not updates:
+        return []
+    STATE_FILE.write_text(str(updates[-1]["update_id"]))
+    msgs = []
+    for u in updates:
+        m = u.get("message", {})
+        if str(m.get("chat", {}).get("id")) != CHAT_ID:
+            continue
+        if "photo" in m:
+            fid = m["photo"][-1]["file_id"]
+            if download_tg_file(fid, "remotion-video/public/character.png"):
+                msgs.append("[تم رفع صورة وحفظها في المسار: remotion-video/public/character.png]")
+        if "document" in m:
+            doc = m["document"]
+            fname = doc.get("file_name", "uploaded_file")
+            if download_tg_file(doc["file_id"], f"remotion-video/public/{fname}"):
+                msgs.append(f"[تم رفع ملف وحفظه في المسار: remotion-video/public/{fname}]")
+        if "caption" in m:
+            msgs.append(m["caption"])
+        if "text" in m:
+            msgs.append(m["text"])
+    return msgs
+
+def main():
+    msgs = get_telegram_updates()
+    if not msgs:
+        Path(".skip_video").write_text("1")
+        print("لا توجد رسائل جديدة.")
+        return
+
+    cmd = "\n".join(msgs)
+    send_tg(f"⏳ استلمت أمرك، جاري قراءة المستودع وتنفيذ المطلوب حرفيًا:\n{cmd}")
+
+    client = genai.Client(api_key=GEMINI_KEY)
+    repo_snapshot = get_all_repo_files()
+
+    prompt = f"""أنت المهندس المسؤول عن مستودع (youtube-auto-v2) ولك صلاحية كاملة لتعديل أو إنشاء أو حذف أي ملف فيه.
+أمر المستخدم عبر تليجرام:
+\"\"\"{cmd}\"\"\"
+
+جميع ملفات المستودع الحالية:
+{repo_snapshot}
+
+المطلوب بدقة وصرامة:
+1. نفّذ أمر المستخدم حرفيًا بالكامل (تعديل تصميم/كود، إضافة شخصية، إنشاء ملفات جديدة، تحديث القصة `scripts/story.json`، أو تعديل الإعدادات).
+2. حدد قيمة `"run_video"` بـ `true` فقط إذا طلب المستخدم إنتاج فيديو/حلقة جديدة أو أمرًا يتطلب مشاهدة فيديو جديد، واجعلها `false` إذا كان الطلب مجرد تعديل برمجي أو استفسار أو حفظ ملفات فقط.
+3. أعد الرد بصيغة JSON صالحة فقط بدون أي نص إضافي خارج JSON:
+{{
+  "summary": "تقرير واضح ومفصل بالعربي للمستخدم بكل ما تم تعديله في المستودع",
+  "run_video": true,
+  "files": {{
+    "path/to/file": "المحتوى الكامل الجديد للملف"
+  }},
+  "delete_files": []
+}}"""
+
+    resp = client.models.generate_content(model="gemini-2.5-flash", contents=prompt)
+    raw = resp.text.strip()
+    if raw.startswith("```"):
+        raw = raw.split("\n", 1)[1].rsplit("```", 1)[0].strip()
+
+    result = json.loads(raw)
+
+    for del_path in result.get("delete_files", []):
+        p = Path(del_path)
+        if p.exists() and p.is_file():
+            p.unlink()
+
+    for path_str, content in result.get("files", {}).items():
+        p = Path(path_str)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(content, encoding="utf-8")
+
+    subprocess.run(["git", "config", "user.name", "Telegram-Master-Bot"], check=True)
+    subprocess.run(["git", "config", "user.email", "bot@youtube-auto.local"], check=True)
+    subprocess.run(["git", "add", "."], check=True)
+    subprocess.run(["git", "commit", "-m", "Master update from Telegram"], check=False)
+    subprocess.run(["git", "push"], check=True)
+
+    run_vid = result.get("run_video", True)
+    if not run_vid:
+        Path(".skip_video").write_text("1")
+        send_tg(f"✅ تم تنفيذ التعديل وحفظه في المستودع بنجاح:\n{result.get('summary', '')}")
+    else:
+        send_tg(f"✅ تم تحديث المستودع:\n{result.get('summary', '')}\n\n🎬 جاري الآن إنتاج الفيديو وإرساله لك...")
+
+if __name__ == "__main__":
+    main()
