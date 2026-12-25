@@ -106,25 +106,29 @@ def main():
   "delete_files": []
 }}"""
 
-    available = [m.name.replace("models/", "") for m in client.models.list() if "gemini" in m.name and ("flash" in m.name or "pro" in m.name) and "2.5" not in m.name]
+        available = [m.name.replace("models/", "") for m in client.models.list() if "gemini" in m.name and ("flash" in m.name or "pro" in m.name) and "2.5" not in m.name]
     candidates = [m for m in reversed(available) if "flash" in m and "lite" not in m] + [m for m in reversed(available) if "lite" in m] + list(reversed(available))
     resp = None
     for m_name in dict.fromkeys(candidates):
         try:
             print(f"Trying model: {m_name}")
-            resp = client.models.generate_content(model=m_name, contents=prompt)
+            resp = client.models.generate_content(
+                model=m_name,
+                contents=prompt,
+                config={"response_mime_type": "application/json"}
+            )
             break
         except Exception as e:
             print(f"Model {m_name} failed ({e}), trying next...")
     if not resp:
         raise RuntimeError("All models failed.")
-    
-    
+
     raw = resp.text.strip()
     if raw.startswith("```"):
         raw = raw.split("\n", 1)[1].rsplit("```", 1)[0].strip()
 
-    result = json.loads(raw)
+    result = json.loads(raw, strict=False)
+
 
     for del_path in result.get("delete_files", []):
         p = Path(del_path)
