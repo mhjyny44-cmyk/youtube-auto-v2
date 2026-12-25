@@ -18,16 +18,32 @@ import '@fontsource/cairo/arabic-900.css';
 import '@fontsource/cairo/latin-700.css';
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'};
+const SUB_SHOT_FRAMES = 90; // تبديل المشاهد وحركة الكاميرا كل 3 ثوانٍ
 
-// حركة الكاميرا الديناميكية المستمرة (Zoom & Pan)
+// حركة الكاميرا المستمرة وتبديل اللقطات كل 3 ثوانٍ دون إيقاف السرد
 const Background = ({sc}) => {
   const f = useCurrentFrame();
-  const isEven = sc.id % 2 === 0;
-  const zoomStart = isEven ? 1.05 : 1.18;
-  const zoomEnd = isEven ? 1.18 : 1.05;
-  const scale = interpolate(f, [0, sc.frames], [zoomStart, zoomEnd], clamp);
-  const panX = interpolate(f, [0, sc.frames], [isEven ? -15 : 15, isEven ? 15 : -15], clamp);
-  const panY = interpolate(f, [0, sc.frames], [isEven ? -10 : 10, isEven ? 10 : -10], clamp);
+  const subIndex = Math.floor(f / SUB_SHOT_FRAMES);
+  const localFrame = f % SUB_SHOT_FRAMES;
+
+  const medias = sc.medias && sc.medias.length > 0 ? sc.medias : (sc.media ? [sc.media] : []);
+  const currentMedia = medias.length > 0 ? medias[subIndex % medias.length] : null;
+
+  // تنويع زوايا وزووم الكاميرا كل 3 ثوانٍ
+  const mode = (sc.id + subIndex) % 4;
+  let zStart = 1.05, zEnd = 1.18, pXStart = -15, pXEnd = 15, pYStart = -8, pYEnd = 8;
+  if (mode === 1) {
+    zStart = 1.18; zEnd = 1.05; pXStart = 15; pXEnd = -15; pYStart = 8; pYEnd = -8;
+  } else if (mode === 2) {
+    zStart = 1.08; zEnd = 1.20; pXStart = -20; pXEnd = 5; pYStart = 10; pYEnd = -10;
+  } else if (mode === 3) {
+    zStart = 1.20; zEnd = 1.08; pXStart = 20; pXEnd = -5; pYStart = -10; pYEnd = 10;
+  }
+
+  const scale = interpolate(localFrame, [0, SUB_SHOT_FRAMES], [zStart, zEnd], clamp);
+  const panX = interpolate(localFrame, [0, SUB_SHOT_FRAMES], [pXStart, pXEnd], clamp);
+  const panY = interpolate(localFrame, [0, SUB_SHOT_FRAMES], [pYStart, pYEnd], clamp);
+  const opacity = interpolate(localFrame, [0, 8], [0.65, 1], clamp);
 
   const style = {
     width: '100%',
@@ -35,10 +51,11 @@ const Background = ({sc}) => {
     objectFit: 'cover',
     filter: 'contrast(1.15) brightness(0.85)',
     transform: `scale(${scale}) translate(${panX}px, ${panY}px)`,
-    transition: 'filter 0.3s ease',
+    opacity,
+    transition: 'opacity 0.2s ease-in',
   };
 
-  if (!sc.media) {
+  if (!currentMedia) {
     return (
       <AbsoluteFill
         style={{
@@ -48,14 +65,14 @@ const Background = ({sc}) => {
     );
   }
 
-  return sc.media.endsWith('.mp4') ? (
-    <OffthreadVideo muted src={staticFile(sc.media)} style={style} />
+  return currentMedia.endsWith('.mp4') ? (
+    <OffthreadVideo key={currentMedia} muted src={staticFile(currentMedia)} style={style} />
   ) : (
-    <Img src={staticFile(sc.media)} style={style} />
+    <Img key={currentMedia} src={staticFile(currentMedia)} style={style} />
   );
 };
 
-// ظهور وضعيات شخصية القناة الست في الجانب الأيسر مع حركة عائمة وانبثاق ناعم
+// ظهور وضعيات شخصية القناة في الجانب الأيسر مع حركة عائمة وانبثاق ناعم
 const Character = ({pose, tall}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -85,7 +102,7 @@ const Character = ({pose, tall}) => {
   );
 };
 
-// تحديد وضعية الشخصية تلقائياً حسب نوع المشهد والسياق
+// تحديد وضعية الشخصية حسب السياق والدراما
 const getCharacterPose = (sc, index) => {
   if (sc.character_pose) return sc.character_pose;
   const text = (sc.text || '').toLowerCase();
@@ -177,10 +194,10 @@ const ShockBadge = ({shock, date, tall}) => {
   );
 };
 
-// العناوين التوضيحية (Captions) الملونة والديناميكية
+// العناوين التوضيحية (Captions) المتصلة والديناميكية
 const Captions = ({words, tall}) => {
   const t = useCurrentFrame() / useVideoConfig().fps;
-  const size = tall ? 4 : 6;
+  const size = tall ? 5 : 7;
   let now = words.findIndex((w, i) => !words[i + 1] || t < words[i + 1].s);
   const start = Math.floor(Math.max(now, 0) / size) * size;
 
@@ -224,7 +241,7 @@ const Captions = ({words, tall}) => {
   );
 };
 
-// الخريطة التوضيحية (عند الحاجة)
+// الخريطة التوضيحية
 const MapView = ({map, tall}) => {
   const f = useCurrentFrame();
   const [a, b] = map.points;
@@ -297,11 +314,10 @@ export const Video = ({data, scenes}) => {
         const offset = from;
         from += sc.frames;
 
-        // يظهر الراوي / وضعية الشخصية بنسبة 25% تقريباً من مشاهد الحلقة ولحظات التأثير الكبرى
         const showCharacter =
           sc.show_character !== undefined
             ? sc.show_character
-            : index % 4 === 0 || sc.highlight || sc.shock || sc.interactive;
+            : index % 3 === 0 || sc.highlight || sc.shock || sc.interactive;
 
         const pose = getCharacterPose(sc, index);
 

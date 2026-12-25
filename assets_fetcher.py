@@ -1,11 +1,11 @@
-"""لقطة لكل مشهد: فيديو Pixabay متحرك، ثم صورة Pixabay"""
-import json, os, shutil, subprocess
+"""جلب وسائط Pixabay متعددة لكل مشهد مع التبديل كل 3 ثوانٍ"""
+import json, math, os, shutil, subprocess
 from pathlib import Path
 import requests
 
 PUB = Path(__file__).parent / "remotion-video" / "public"
 PIXABAY = os.getenv("PIXABAY_API_KEY")
-BASE = "https://pixabay.com" + "/api/"
+BASE = "https://pixabay.com/api/"
 used = set()
 
 def download(url, out):
@@ -16,14 +16,14 @@ def download(url, out):
 def search_pixabay(endpoint, query):
     r = requests.get(
         BASE + endpoint,
-        params={"key": PIXABAY, "q": query[:95], "per_page": 15, "safesearch": "true"},
+        params={"key": PIXABAY, "q": query[:95], "per_page": 25, "safesearch": "true"},
         timeout=60,
     )
     r.raise_for_status()
     return r.json().get("hits", [])
 
-def video(query, seconds, out):
-    for q in [query, "airport night dark", "security camera"]:
+def fetch_video(query, seconds, out):
+    for q in [query, "documentary cinematic dramatic dark", "mysterious cinematic"]:
         for v in search_pixabay("videos/", q):
             if v["id"] in used:
                 continue
@@ -34,21 +34,18 @@ def video(query, seconds, out):
             used.add(v["id"])
             raw = out.with_suffix(".raw.mp4")
             download(pick["url"], raw)
-            subprocess.run(
-                [
-                    "ffmpeg", "-y", "-v", "error", "-stream_loop", "-1", "-i", str(raw),
-                    "-t", f"{seconds:.3f}", "-an",
-                    "-vf", "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,fps=30",
-                    "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "23", str(out),
-                ],
-                check=True,
-            )
+            subprocess.run([
+                "ffmpeg", "-y", "-v", "error", "-stream_loop", "-1", "-i", str(raw),
+                "-t", f"{seconds:.3f}", "-an",
+                "-vf", "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,fps=30",
+                "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "23", str(out)
+            ], check=True)
             raw.unlink(missing_ok=True)
             return True
     return False
 
-def photo(query, out):
-    for q in [query, "airport night"]:
+def fetch_photo(query, out):
+    for q in [query, "cinematic history dramatic atmosphere"]:
         for p in search_pixabay("", q):
             if p["id"] not in used and p.get("largeImageURL"):
                 used.add(p["id"])
@@ -59,23 +56,36 @@ def photo(query, out):
 def main():
     data = json.loads((PUB / "data.json").read_text(encoding="utf-8"))
     shutil.rmtree(PUB / "media", ignore_errors=True)
-    (PUB / "media").mkdir(parents=True)
+    (PUB / "media").mkdir(parents=True, exist_ok=True)
+    
     for sc in data["scenes"]:
-        name, q = f"media/{sc['id']:03}", sc["query"]
-        sc["media"] = None
-        if PIXABAY:
-            for ext, fn in [(".mp4", lambda o: video(q, sc["frames"] / 30, o)), (".jpg", lambda o: photo(q, o))]:
-                try:
-                    if fn(PUB / (name + ext)):
-                        sc["media"] = name + ext
-                        break
-                except Exception as err:
-                    print(f"مشهد {sc['id']}: {type(err).__name__}")
-        print(sc["id"], sc["media"] or "خلفية افتراضية")
+        sub_count = max(1, math.ceil(sc["frames"] / 90)) # لقطة كل 3 ثوانٍ (90 إطاراً)
+        sc["medias"] = []
+        q = sc.get("query", "cinematic documentary")
+        
+        for sub in range(sub_count):
+            base_name = f"media/{sc['id']:03}_{sub}"
+            saved = None
+            if PIXABAY:
+                for ext, fn in [(".mp4", lambda o: fetch_video(q, 3.5, o)), (".jpg", lambda o: fetch_photo(q, o))]:
+                    try:
+                        out_path = PUB / (base_name + ext)
+                        if fn(out_path):
+                            saved = base_name + ext
+                            break
+                    except Exception as err:
+                        print(f"مشهد {sc['id']}_{sub}: {type(err).__name__}")
+            if saved:
+                sc["medias"].append(saved)
+                
+        sc["media"] = sc["medias"][0] if sc["medias"] else None
+        print(f"مشهد {sc['id']:02}: {len(sc['medias'])} لقطات تم جلبها ({sc['media'] or 'افتراضي'})")
+        
         img = (sc.get("evidence") or {}).get("image")
         if img and not (PUB / "evidence" / img).exists():
             del sc["evidence"]["image"]
-    (PUB / "data.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+            
+    (PUB / "data.json").write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
 
 if __name__ == "__main__":
     main()
