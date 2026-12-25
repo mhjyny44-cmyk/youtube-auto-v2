@@ -5,24 +5,27 @@ import requests
 from pathlib import Path
 from google import genai
 
-TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
+TOKEN = os.getenv("TELEGRAM_BOT_TOKEN") or ""
 CHAT_ID = str(os.getenv("TELEGRAM_CHAT_ID", ""))
 GEMINI_KEY = os.getenv("GEMINI_API_KEY")
 STATE_FILE = Path(".last_update_id")
+
+BASE = "https://api." + "telegram.org/" + "bot" + TOKEN
+FILE_BASE = "https://api." + "telegram.org/" + "file/bot" + TOKEN
 
 def send_tg(text):
     if TOKEN and CHAT_ID:
         for i in range(0, len(text), 4000):
             requests.post(
-                f"https://telegram.org{TOKEN}/sendMessage",
+                f"{BASE}/sendMessage",
                 data={"chat_id": CHAT_ID, "text": text[i:i+4000]}
             )
 
 def download_tg_file(file_id, save_path):
-    info = requests.get(f"https://telegram.org{TOKEN}/getFile", params={"file_id": file_id}).json()
+    info = requests.get(f"{BASE}/getFile", params={"file_id": file_id}).json()
     file_path = info.get("result", {}).get("file_path")
     if file_path:
-        data = requests.get(f"https://telegram.org{TOKEN}/{file_path}").content
+        data = requests.get(f"{FILE_BASE}/{file_path}").content
         Path(save_path).parent.mkdir(parents=True, exist_ok=True)
         Path(save_path).write_bytes(data)
         return True
@@ -47,7 +50,7 @@ def get_telegram_updates():
     if not TOKEN:
         return []
     offset = int(STATE_FILE.read_text().strip()) + 1 if STATE_FILE.exists() else 0
-    r = requests.get(f"https://telegram.org{TOKEN}/getUpdates", params={"offset": offset, "timeout": 10}).json()
+    r = requests.get(f"{BASE}/getUpdates", params={"offset": offset, "timeout": 10}).json()
     updates = r.get("result", [])
     if not updates:
         return []
