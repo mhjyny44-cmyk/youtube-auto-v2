@@ -107,51 +107,50 @@ def main():
 }}"""
 
 available = [m.name.replace("models/", "") for m in client.models.list() if "gemini" in m.name and ("flash" in m.name or "pro" in m.name) and "2.5" not in m.name]
-    candidates = [m for m in reversed(available) if "flash" in m and "lite" not in m] + [m for m in reversed(available) if "lite" in m] + list(reversed(available))
-    resp = None
-    for m_name in dict.fromkeys(candidates):
-        try:
-            print(f"Trying model: {m_name}")
-            resp = client.models.generate_content(
-                model=m_name,
-                contents=prompt,
-                config={"response_mime_type": "application/json"}
-            )
-            break
-        except Exception as e:
-            print(f"Model {m_name} failed ({e}), trying next...")
-    if not resp:
-        raise RuntimeError("All models failed.")
+candidates = [m for m in reversed(available) if "flash" in m and "lite" not in m] + [m for m in reversed(available) if "lite" in m] + list(reversed(available))
+resp = None
+for m_name in dict.fromkeys(candidates):
+try:
+print(f"Trying model: {m_name}")
+resp = client.models.generate_content(
+model=m_name,
+contents=prompt,
+config={"response_mime_type": "application/json"}
+)
+break
+except Exception as e:
+print(f"Model {m_name} failed ({e}), trying next...")
+if not resp:
+raise RuntimeError("All models failed.")
 
-    raw = resp.text.strip()
-    if raw.startswith("```"):
-        raw = raw.split("\n", 1)[1].rsplit("```", 1)[0].strip()
+raw = resp.text.strip()
+if raw.startswith("```"):
+raw = raw.split("\n", 1)[1].rsplit("```", 1)[0].strip()
 
-    result = json.loads(raw, strict=False)
+result = json.loads(raw, strict=False)
 
 
-    for del_path in result.get("delete_files", []):
-        p = Path(del_path)
-        if p.exists() and p.is_file():
-            p.unlink()
+for del_path in result.get("delete_files", []):
+p = Path(del_path)
+if p.exists() and p.is_file():
+p.unlink()
 
-    for path_str, content in result.get("files", {}).items():
-        p = Path(path_str)
-        p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(content, encoding="utf-8")
+for path_str, content in result.get("files", {}).items():
+p = Path(path_str)
+p.parent.mkdir(parents=True, exist_ok=True)
+p.write_text(content, encoding="utf-8")
+subprocess.run(["git", "config", "user.name", "Telegram-Master-Bot"], check=True)
+subprocess.run(["git", "config", "user.email", "bot@youtube-auto.local"], check=True)
+subprocess.run(["git", "add", "-A"], check=True)
+subprocess.run(["git", "commit", "-m", "Master update from Telegram"], check=False)
+subprocess.run(["git", "push"], check=True)
 
-    subprocess.run(["git", "config", "user.name", "Telegram-Master-Bot"], check=True)
-    subprocess.run(["git", "config", "user.email", "bot@youtube-auto.local"], check=True)
-    subprocess.run(["git", "add", "-A"], check=True)
-    subprocess.run(["git", "commit", "-m", "Master update from Telegram"], check=False)
-    subprocess.run(["git", "push"], check=True)
-
-    run_vid = result.get("run_video", True)
-    if not run_vid:
-        Path(".skip_video").write_text("1")
-        send_tg(f"✅ تم تنفيذ التعديل وحفظه في المستودع بنجاح:\n\n{result.get('summary', '')}")
-    else:
-        send_tg(f"✅ تم تحديث المستودع:\n\n{result.get('summary', '')}\n\n🎬 جاري الآن إنتاج الفيديو وإرساله لك...")
+run_vid = result.get("run_video", True)
+if not run_vid:
+Path(".skip_video").write_text("1")
+send_tg(f"✅ تم تنفيذ التعديل وحفظه في المستودع بنجاح:\n\n{result.get('summary', '')}")
+else:
+send_tg(f"✅ تم تحديث المستودع:\n\n{result.get('summary', '')}\n\n🎬 جاري الآن إنتاج الفيديو وإرساله لك...")
 
 if __name__ == "__main__":
     main()
