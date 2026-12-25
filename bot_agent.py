@@ -108,7 +108,11 @@ def main():
   "delete_files": []
 }}"""
 
-    resp = client.models.generate_content(model="gemini-3.0-flash", contents=prompt)
+    available = [m.name.replace("models/", "") for m in client.models.list() if "gemini" in m.name and ("flash" in m.name or "pro" in m.name)]
+    chosen_model = next((m for m in available if "pro" in m and "exp" not in m), next((m for m in available if "flash" in m and "lite" not in m), available[0]))
+    print(f"Using model: {chosen_model}")
+    resp = client.models.generate_content(model=chosen_model, contents=prompt)
+    
 
     raw = resp.text.strip()
     if raw.startswith("```"):
