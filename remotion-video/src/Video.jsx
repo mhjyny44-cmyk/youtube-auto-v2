@@ -1,97 +1,248 @@
 import React, {useEffect, useState} from 'react';
-import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, staticFile, interpolate,
-  useCurrentFrame, useVideoConfig, delayRender, continueRender} from 'remotion';
+import {
+  AbsoluteFill,
+  Audio,
+  Img,
+  OffthreadVideo,
+  Sequence,
+  staticFile,
+  interpolate,
+  spring,
+  useCurrentFrame,
+  useVideoConfig,
+  delayRender,
+  continueRender,
+} from 'remotion';
 import '@fontsource/cairo/arabic-700.css';
 import '@fontsource/cairo/arabic-900.css';
 import '@fontsource/cairo/latin-700.css';
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'};
-const panel = {background: 'rgba(8,12,10,.82)', border: '2px solid #7dffb0', borderRadius: 8, color: '#fff'};
 
+// حركة الكاميرا الديناميكية المستمرة (Zoom & Pan)
 const Background = ({sc}) => {
   const f = useCurrentFrame();
-  const style = {width: '100%', height: '100%', objectFit: 'cover',
-    filter: 'grayscale(.75) contrast(1.15) brightness(.75)',
-    transform: `scale(${interpolate(f, [0, sc.frames], [1.04, 1.14])})`};
-  if (!sc.media) return <AbsoluteFill style={{background: 'radial-gradient(circle,#26352d,#050706)'}} />;
-  return sc.media.endsWith('.mp4')
-    ? <OffthreadVideo muted src={staticFile(sc.media)} style={style} />
-    : <Img src={staticFile(sc.media)} style={style} />;
-};
+  const isEven = sc.id % 2 === 0;
+  const zoomStart = isEven ? 1.05 : 1.18;
+  const zoomEnd = isEven ? 1.18 : 1.05;
+  const scale = interpolate(f, [0, sc.frames], [zoomStart, zoomEnd], clamp);
+  const panX = interpolate(f, [0, sc.frames], [isEven ? -15 : 15, isEven ? 15 : -15], clamp);
+  const panY = interpolate(f, [0, sc.frames], [isEven ? -10 : 10, isEven ? 10 : -10], clamp);
 
-const CCTV = ({date, offset}) => {
-  const f = useCurrentFrame();
-  const t = Math.floor((offset + f) / 30);
-  const clock = [t / 3600, (t / 60) % 60, t % 60].map((v) => String(Math.floor(v)).padStart(2, '0')).join(':');
-  return (
-    <AbsoluteFill style={{color: '#fff', fontSize: 34, fontWeight: 700}}>
-      <AbsoluteFill style={{background: 'repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 2px,transparent 2px 5px)'}} />
-      <AbsoluteFill style={{boxShadow: 'inset 0 0 220px 60px #000'}} />
-      <div style={{position: 'absolute', left: 0, right: 0, height: 90, top: `${(f * 0.7) % 110}%`,
-        background: 'linear-gradient(transparent,rgba(180,255,210,.08),transparent)'}} />
-      <div style={{position: 'absolute', top: 60, left: 50}}>
-        <span style={{color: '#ff3b30', opacity: f % 30 < 18 ? 1 : 0.2}}>● </span>REC · CAM 04
-      </div>
-      <div style={{position: 'absolute', top: 60, right: 50, textAlign: 'right'}}>
-        <div>{date}</div><div>{clock}</div>
-        <div dir="rtl" style={{fontSize: 26, color: '#ffd60a'}}>مشهد تمثيلي</div>
-      </div>
-    </AbsoluteFill>
+  const style = {
+    width: '100%',
+    height: '100%',
+    objectFit: 'cover',
+    filter: 'contrast(1.15) brightness(0.85)',
+    transform: `scale(${scale}) translate(${panX}px, ${panY}px)`,
+    transition: 'filter 0.3s ease',
+  };
+
+  if (!sc.media) {
+    return (
+      <AbsoluteFill
+        style={{
+          background: 'radial-gradient(circle at center, #1e2638 0%, #080a10 100%)',
+        }}
+      />
+    );
+  }
+
+  return sc.media.endsWith('.mp4') ? (
+    <OffthreadVideo muted src={staticFile(sc.media)} style={style} />
+  ) : (
+    <Img src={staticFile(sc.media)} style={style} />
   );
 };
 
-const Evidence = ({ev, tall}) => {
+// ظهور شخصية القناة في الجانب الأيسر مع حركة عائمة
+const Character = ({tall}) => {
   const f = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const enter = spring({frame: f, fps, config: {damping: 12, mass: 0.6}});
+  const floatY = Math.sin(f / 10) * 8;
+  const width = tall ? 380 : 320;
+
   return (
-    <div dir="rtl" style={{...panel, position: 'absolute', right: tall ? 140 : 60, top: tall ? 330 : 280,
-      width: tall ? 800 : 500, padding: 28, textAlign: 'center',
-      transform: `translateX(${interpolate(f, [0, 14], [1100, 0], clamp)}px)`}}>
-      <div style={{fontSize: 28, color: '#7dffb0'}}>دليل</div>
-      {ev.image && <Img src={staticFile(`evidence/${ev.image}`)} style={{width: '100%', height: 280, objectFit: 'cover'}} />}
-      <div style={{fontSize: 42, fontWeight: 900}}>{ev.title}</div>
-      <div style={{fontSize: 30}}>{ev.note}</div>
+    <div
+      style={{
+        position: 'absolute',
+        left: tall ? 40 : 60,
+        bottom: tall ? 320 : 60,
+        width,
+        transform: `translateY(${(1 - enter) * 150 + floatY}px) scale(${enter})`,
+        transformOrigin: 'bottom left',
+        zIndex: 40,
+        filter: 'drop-shadow(0 15px 25px rgba(0,0,0,0.7))',
+        pointerEvents: 'none',
+      }}
+    >
+      <Img
+        src={staticFile('character.png')}
+        style={{width: '100%', height: 'auto', display: 'block'}}
+      />
     </div>
   );
 };
 
-// خريطة توضيحية مرسومة من الإحداثيات (بدون خدمة خرائط خارجية)
-const MapView = ({map, tall}) => {
+// بطاقة عرض الأرقام والتواريخ الصادمة
+const ShockBadge = ({shock, date, tall}) => {
   const f = useCurrentFrame();
-  const [a, b] = map.points;
-  const span = Math.max(Math.abs(a.lon - b.lon), Math.abs(a.lat - b.lat)) * 1.5;
-  const xy = (p) => [400 + ((p.lon - (a.lon + b.lon) / 2) / span) * 600,
-                     250 - ((p.lat - (a.lat + b.lat) / 2) / span) * 350];
-  const [p, q] = [xy(a), xy(b)];
-  const k = interpolate(f, [15, 90], [0, 1], clamp);
+  const {fps} = useVideoConfig();
+  const pop = spring({frame: f, fps, config: {damping: 14}});
+
   return (
-    <svg viewBox="0 0 800 500" style={{...panel, position: 'absolute', width: tall ? 940 : 900,
-      left: tall ? 70 : 60, top: tall ? 340 : 230}}>
-      {[...Array(9)].map((_, i) => <path key={i} d={`M${i * 100} 0V500M0 ${i * 70}H800`} stroke="#7dffb022" />)}
-      <line x1={p[0]} y1={p[1]} x2={p[0] + (q[0] - p[0]) * k} y2={p[1] + (q[1] - p[1]) * k}
-        stroke="#ff453a" strokeWidth="6" strokeDasharray="14 8" />
-      {[[p, a], [q, b]].map(([[x, y], pt], i) => (
-        <g key={i} opacity={i && k < 1 ? 0.3 : 1}>
-          <circle cx={x} cy={y} r={11 + (f % 20) / 4} fill="#ff453a" />
-          <text x={x} y={y - 30} fill="#fff" fontSize="30" textAnchor="middle" direction="rtl">{pt.name}</text>
-        </g>
-      ))}
-      <text x="400" y="480" fill="#7dffb0" fontSize="28" textAnchor="middle" direction="rtl">{map.title} (رسم توضيحي)</text>
-    </svg>
+    <div
+      dir="rtl"
+      style={{
+        position: 'absolute',
+        top: tall ? 120 : 60,
+        right: tall ? 40 : 70,
+        transform: `scale(${pop})`,
+        transformOrigin: 'top right',
+        background: 'rgba(10, 14, 24, 0.85)',
+        borderRight: '6px solid #e63946',
+        borderTop: '1px solid rgba(255,255,255,0.15)',
+        borderBottom: '1px solid rgba(255,255,255,0.15)',
+        borderLeft: '1px solid rgba(255,255,255,0.15)',
+        borderRadius: '16px',
+        padding: tall ? '18px 32px' : '14px 28px',
+        backdropFilter: 'blur(16px)',
+        boxShadow: '0 20px 40px rgba(0,0,0,0.6)',
+        zIndex: 35,
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'flex-start',
+        gap: '4px',
+      }}
+    >
+      {shock && (
+        <span
+          style={{
+            fontSize: tall ? 52 : 44,
+            fontWeight: 900,
+            color: '#f4a261',
+            textShadow: '0 2px 10px rgba(244,162,97,0.4)',
+            letterSpacing: '1px',
+          }}
+        >
+          {shock}
+        </span>
+      )}
+      {date && (
+        <span
+          style={{
+            fontSize: tall ? 34 : 26,
+            fontWeight: 700,
+            color: '#e0e1dd',
+            letterSpacing: '0.5px',
+          }}
+        >
+          📅 {date}
+        </span>
+      )}
+    </div>
   );
 };
 
+// العناوين التوضيحية (Captions) الملونة والديناميكية
 const Captions = ({words, tall}) => {
   const t = useCurrentFrame() / useVideoConfig().fps;
   const size = tall ? 4 : 6;
   let now = words.findIndex((w, i) => !words[i + 1] || t < words[i + 1].s);
   const start = Math.floor(Math.max(now, 0) / size) * size;
+
   return (
-    <div dir="rtl" style={{position: 'absolute', bottom: tall ? 430 : 70, left: 60, right: 60, textAlign: 'center',
-      fontSize: tall ? 76 : 62, fontWeight: 900, lineHeight: 1.6, color: '#fff', textShadow: '0 4px 12px #000, 0 0 6px #000'}}>
-      {words.slice(start, start + size).map((w, i) => (
-        <span key={start + i} style={{color: start + i === now ? '#ffd60a' : '#fff'}}>{w.w} </span>
-      ))}
+    <div
+      dir="rtl"
+      style={{
+        position: 'absolute',
+        bottom: tall ? 420 : 60,
+        left: tall ? 40 : 340,
+        right: 60,
+        textAlign: 'center',
+        fontSize: tall ? 64 : 50,
+        fontWeight: 900,
+        lineHeight: 1.5,
+        color: '#ffffff',
+        textShadow: '0 4px 16px rgba(0,0,0,0.95), 0 0 8px rgba(0,0,0,0.8)',
+        zIndex: 30,
+      }}
+    >
+      {words.slice(start, start + size).map((w, i) => {
+        const isCurrent = start + i === now;
+        return (
+          <span
+            key={start + i}
+            style={{
+              color: isCurrent ? '#ffe600' : '#ffffff',
+              display: 'inline-block',
+              transform: isCurrent ? 'scale(1.08)' : 'scale(1)',
+              margin: '0 6px',
+              transition: 'transform 0.1s ease',
+              textDecoration: isCurrent ? 'underline' : 'none',
+              textUnderlineOffset: '6px',
+            }}
+          >
+            {w.w}
+          </span>
+        );
+      })}
     </div>
+  );
+};
+
+// الخريطة التوضيحية (عند الحاجة)
+const MapView = ({map, tall}) => {
+  const f = useCurrentFrame();
+  const [a, b] = map.points;
+  const span = Math.max(Math.abs(a.lon - b.lon), Math.abs(a.lat - b.lat)) * 1.5 || 1;
+  const xy = (p) => [
+    400 + ((p.lon - (a.lon + b.lon) / 2) / span) * 600,
+    250 - ((p.lat - (a.lat + b.lat) / 2) / span) * 350,
+  ];
+  const [p, q] = [xy(a), xy(b)];
+  const k = interpolate(f, [10, 60], [0, 1], clamp);
+
+  return (
+    <svg
+      viewBox="0 0 800 500"
+      style={{
+        position: 'absolute',
+        width: tall ? '90%' : '55%',
+        left: tall ? '5%' : '22%',
+        top: tall ? '18%' : '14%',
+        background: 'rgba(10, 16, 28, 0.9)',
+        border: '2px solid rgba(244, 162, 97, 0.5)',
+        borderRadius: 16,
+        boxShadow: '0 20px 50px rgba(0,0,0,0.8)',
+        zIndex: 25,
+      }}
+    >
+      {[...Array(9)].map((_, i) => (
+        <path key={i} d={`M${i * 100} 0V500M0 ${i * 70}H800`} stroke="rgba(255,255,255,0.06)" />
+      ))}
+      <line
+        x1={p[0]}
+        y1={p[1]}
+        x2={p[0] + (q[0] - p[0]) * k}
+        y2={p[1] + (q[1] - p[1]) * k}
+        stroke="#e63946"
+        strokeWidth="6"
+        strokeDasharray="12 6"
+      />
+      {[[p, a], [q, b]].map(([[x, y], pt], i) => (
+        <g key={i} opacity={i && k < 1 ? 0.3 : 1}>
+          <circle cx={x} cy={y} r={12 + (f % 15) / 3} fill="#e63946" />
+          <text x={x} y={y - 25} fill="#fff" fontSize="26" fontWeight="700" textAnchor="middle">
+            {pt.name}
+          </text>
+        </g>
+      ))}
+      <text x="400" y="470" fill="#f4a261" fontSize="26" fontWeight="700" textAnchor="middle">
+        {map.title}
+      </text>
+    </svg>
   );
 };
 
@@ -99,25 +250,42 @@ export const Video = ({data, scenes}) => {
   const {width, height} = useVideoConfig();
   const tall = height > width;
   const [handle] = useState(() => delayRender('fonts'));
+
   useEffect(() => {
     Promise.all(['700', '900'].map((w) => document.fonts.load(`${w} 40px Cairo`, 'عربي')))
       .then(() => continueRender(handle));
   }, [handle]);
+
   let from = 0;
-  let date = data.date;
-  // التاريخ يستمر من آخر مشهد حدّده، حتى داخل الـShorts
-  const dates = data.scenes.map((s) => (date = s.date || date));
+
   return (
-    <AbsoluteFill style={{background: '#000', fontFamily: 'Cairo, sans-serif'}}>
-      <Audio src={staticFile('music.mp3')} volume={0.1} loop />
-      {scenes.map((sc) => {
+    <AbsoluteFill style={{background: '#040608', fontFamily: 'Cairo, sans-serif'}}>
+      <Audio src={staticFile('music.mp3')} volume={0.12} loop />
+      {scenes.map((sc, index) => {
         const offset = from;
         from += sc.frames;
+
+        // يظهر الراوي / الشخصية إما بشرط صريح في المشهد أو تلقائياً بنسبة 25%
+        const showCharacter =
+          sc.show_character !== undefined
+            ? sc.show_character
+            : sc.highlight || index % 4 === 0 || sc.shock || sc.interactive;
+
         return (
           <Sequence key={sc.id} from={offset} durationInFrames={sc.frames}>
             <Background sc={sc} />
-            <CCTV date={dates[sc.id - 1]} offset={offset} />
-            {sc.map ? <MapView map={sc.map} tall={tall} /> : sc.evidence && <Evidence ev={sc.evidence} tall={tall} />}
+            <AbsoluteFill
+              style={{
+                background:
+                  'radial-gradient(circle at center, transparent 40%, rgba(0,0,0,0.65) 100%)',
+                pointerEvents: 'none',
+              }}
+            />
+            {sc.map && <MapView map={sc.map} tall={tall} />}
+            {(sc.shock || sc.date) && (
+              <ShockBadge shock={sc.shock} date={sc.date} tall={tall} />
+            )}
+            {showCharacter && <Character tall={tall} />}
             <Captions words={sc.words} tall={tall} />
             <Audio src={staticFile(sc.audio)} />
           </Sequence>
