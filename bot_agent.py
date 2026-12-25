@@ -24,7 +24,7 @@ def send_tg(text):
 
 def download_tg_file(file_id, save_path):
     info = requests.get(f"{BASE}/getFile", params={"file_id": file_id}).json()
-        file_path = info.get("result", {}).get("file_path")
+    file_path = info.get("result", {}).get("file_path")
     if file_path:
         
    
