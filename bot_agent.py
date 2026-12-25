@@ -14,12 +14,12 @@ def send_tg(text):
     if TOKEN and CHAT_ID:
         for i in range(0, len(text), 4000):
             requests.post(
-                f"https://api.telegram.org/bot{TOKEN}/sendMessage",
+                f"https://telegram.org{TOKEN}/sendMessage",
                 data={"chat_id": CHAT_ID, "text": text[i:i+4000]}
             )
 
 def download_tg_file(file_id, save_path):
-    info = requests.get(f"https://api.telegram.org/bot{TOKEN}/getFile", params={"file_id": file_id}).json()
+    info = requests.get(f"https://telegram.org{TOKEN}/getFile", params={"file_id": file_id}).json()
     file_path = info.get("result", {}).get("file_path")
     if file_path:
         data = requests.get(f"https://telegram.org{TOKEN}/{file_path}").content
@@ -47,7 +47,7 @@ def get_telegram_updates():
     if not TOKEN:
         return []
     offset = int(STATE_FILE.read_text().strip()) + 1 if STATE_FILE.exists() else 0
-    r = requests.get(f"https://api.telegram.org/bot{TOKEN}/getUpdates", params={"offset": offset, "timeout": 10}).json()
+    r = requests.get(f"https://telegram.org{TOKEN}/getUpdates", params={"offset": offset, "timeout": 10}).json()
     updates = r.get("result", [])
     if not updates:
         return []
@@ -80,7 +80,7 @@ def main():
         return
 
     cmd = "\n".join(msgs)
-    send_tg(f"⏳ استلمت أمرك، جاري قراءة المستودع وتنفيذ المطلوب حرفيًا:\n{cmd}")
+    send_tg(f"⏳ استلمت أمرك، جاري قراءة المستودع وتنفيذ المطلوب حرفياً:\n{cmd}")
 
     client = genai.Client(api_key=GEMINI_KEY)
     repo_snapshot = get_all_repo_files()
@@ -93,9 +93,9 @@ def main():
 {repo_snapshot}
 
 المطلوب بدقة وصرامة:
-1. نفّذ أمر المستخدم حرفيًا بالكامل (تعديل تصميم/كود، إضافة شخصية، إنشاء ملفات جديدة، تحديث القصة `scripts/story.json`، أو تعديل الإعدادات).
-2. حدد قيمة `"run_video"` بـ `true` فقط إذا طلب المستخدم إنتاج فيديو/حلقة جديدة أو أمرًا يتطلب مشاهدة فيديو جديد، واجعلها `false` إذا كان الطلب مجرد تعديل برمجي أو استفسار أو حفظ ملفات فقط.
-3. أعد الرد بصيغة JSON صالحة فقط بدون أي نص إضافي خارج JSON:
+1. نفّذ أمر المستخدم حرفياً بالكامل (تحديث القصة، إنشاء ملفات جديدة، تعديل التصميم/الكود، إضافة شخصية، تعديل الإعدادات، أو تعديل `scripts/story.json`).
+2. حدد قيمة `"run_video"`: اجعلها `true` إذا طلب المستخدم إنتاج فيديو/حلقة جديدة أو أمراً يتطلب مشاهدة فيديو جديد، واجعلها `false` فقط إذا طلب تعديل ملفات وحفظها دون إنتاج فيديو الآن.
+3. يجب أن يكون الرد بصيغة JSON صالحة فقط بدون أي نص إضافي خارج JSON:
 {{
   "summary": "تقرير واضح ومفصل بالعربي للمستخدم بكل ما تم تعديله في المستودع",
   "run_video": true,
@@ -105,7 +105,7 @@ def main():
   "delete_files": []
 }}"""
 
-    resp = client.models.generate_content(model="gemini-2.5-flash", contents=prompt)
+    resp = client.models.generate_content(model="gemini-2.5-pro", contents=prompt)
     raw = resp.text.strip()
     if raw.startswith("```"):
         raw = raw.split("\n", 1)[1].rsplit("```", 1)[0].strip()
@@ -124,16 +124,17 @@ def main():
 
     subprocess.run(["git", "config", "user.name", "Telegram-Master-Bot"], check=True)
     subprocess.run(["git", "config", "user.email", "bot@youtube-auto.local"], check=True)
-    subprocess.run(["git", "add", "."], check=True)
+    subprocess.run(["git", "add", "-A"], check=True)
     subprocess.run(["git", "commit", "-m", "Master update from Telegram"], check=False)
     subprocess.run(["git", "push"], check=True)
 
     run_vid = result.get("run_video", True)
     if not run_vid:
         Path(".skip_video").write_text("1")
-        send_tg(f"✅ تم تنفيذ التعديل وحفظه في المستودع بنجاح:\n{result.get('summary', '')}")
+        send_tg(f"✅ تم تنفيذ التعديل وحفظه في المستودع بنجاح:\n\n{result.get('summary', '')}")
     else:
-        send_tg(f"✅ تم تحديث المستودع:\n{result.get('summary', '')}\n\n🎬 جاري الآن إنتاج الفيديو وإرساله لك...")
+        send_tg(f"✅ تم تحديث المستودع:\n\n{result.get('summary', '')}\n\n🎬 جاري الآن إنتاج الفيديو وإرساله لك...")
 
 if __name__ == "__main__":
     main()
+
