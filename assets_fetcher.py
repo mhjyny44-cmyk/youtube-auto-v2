@@ -1,4 +1,4 @@
-"""جلب وسائط Pixabay متعددة لكل مشهد مع التبديل كل 3 ثوانٍ"""
+"""جلب وسائط Pixabay متعددة لكل مشهد مع وتيرة ديناميكية (1.0 إلى 3.5 ثوانٍ)"""
 import json, math, os, shutil, subprocess
 from pathlib import Path
 import requests
@@ -53,13 +53,25 @@ def fetch_photo(query, out):
                 return True
     return False
 
+def get_shot_count(sc):
+    total_frames = sc.get("frames", 90)
+    t = (sc.get("text") or "").lower()
+    is_intense = (
+        bool(sc.get("shock")) or
+        bool(sc.get("interactive")) or
+        any(k in t for k in ["؟", "?", "كيف", "ماذا", "هل", "أين", "لماذا", "صدم", "مفاجأة", "كارثة", "رصاص", "موت", "اغتيال", "جحيم", "كابوس", "انفجار", "خطر", "هروب", "قنبلة", "صاعقة"])
+    )
+    # إيقاع سريع (متوسط ~1.25 ثانية = 38 إطاراً)، أو هادئ (متوسط ~3 ثوانٍ = 90 إطاراً)
+    avg_frames = 38 if is_intense else 90
+    return max(1, math.ceil(total_frames / avg_frames))
+
 def main():
     data = json.loads((PUB / "data.json").read_text(encoding="utf-8"))
     shutil.rmtree(PUB / "media", ignore_errors=True)
     (PUB / "media").mkdir(parents=True, exist_ok=True)
     
     for sc in data["scenes"]:
-        sub_count = max(1, math.ceil(sc["frames"] / 90)) # لقطة كل 3 ثوانٍ (90 إطاراً)
+        sub_count = get_shot_count(sc)
         sc["medias"] = []
         q = sc.get("query", "cinematic documentary")
         

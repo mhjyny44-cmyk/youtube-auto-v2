@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, {useEffect, useMemo, useState} from 'react';
 import {
   AbsoluteFill,
   Audio,
@@ -18,32 +18,128 @@ import '@fontsource/cairo/arabic-900.css';
 import '@fontsource/cairo/latin-700.css';
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'};
-const SUB_SHOT_FRAMES = 90; // تبديل المشاهد وحركة الكاميرا كل 3 ثوانٍ
 
-// حركة الكاميرا المستمرة وتبديل اللقطات كل 3 ثوانٍ دون إيقاف السرد
-const Background = ({sc}) => {
-  const f = useCurrentFrame();
-  const subIndex = Math.floor(f / SUB_SHOT_FRAMES);
-  const localFrame = f % SUB_SHOT_FRAMES;
+// تحديد الإيقاع ومدد اللقطات الديناميكية (من 1 ثانية إلى 3.5 ثوانٍ)
+const getShotSlices = (sc) => {
+  const totalFrames = sc.frames || 90;
+  const t = (sc.text || '').toLowerCase();
+  const isIntense =
+    Boolean(sc.shock) ||
+    Boolean(sc.interactive) ||
+    /[؟?]/.test(t) ||
+    [
+      'كيف',
+      'ماذا',
+      'هل',
+      'أين',
+      'لماذا',
+      'صدم',
+      'مفاجأة',
+      'كارثة',
+      'رصاص',
+      'موت',
+      'اغتيال',
+      'جحيم',
+      'كابوس',
+      'انفجار',
+      'خطر',
+      'هروب',
+      'قنبلة',
+      'صاعقة',
+    ].some((k) => t.includes(k));
 
-  const medias = sc.medias && sc.medias.length > 0 ? sc.medias : (sc.media ? [sc.media] : []);
-  const currentMedia = medias.length > 0 ? medias[subIndex % medias.length] : null;
+  // إيقاع سريع (1 إلى 1.5 ثانية = 30 إلى 45 إطاراً) في الأسئلة والمفاجآت والذروة
+  // إيقاع أهدأ (2.5 إلى 3.5 ثوانٍ = 75 إلى 105 إطارات) في الشرح والتفاصيل
+  const [minDur, maxDur] = isIntense ? [30, 45] : [75, 105];
 
-  // تنويع زوايا وزووم الكاميرا كل 3 ثوانٍ
-  const mode = (sc.id + subIndex) % 4;
-  let zStart = 1.05, zEnd = 1.18, pXStart = -15, pXEnd = 15, pYStart = -8, pYEnd = 8;
-  if (mode === 1) {
-    zStart = 1.18; zEnd = 1.05; pXStart = 15; pXEnd = -15; pYStart = 8; pYEnd = -8;
-  } else if (mode === 2) {
-    zStart = 1.08; zEnd = 1.20; pXStart = -20; pXEnd = 5; pYStart = 10; pYEnd = -10;
-  } else if (mode === 3) {
-    zStart = 1.20; zEnd = 1.08; pXStart = 20; pXEnd = -5; pYStart = -10; pYEnd = 10;
+  const slices = [];
+  let remaining = totalFrames;
+  let cursor = 0;
+  let idx = 0;
+
+  while (remaining > 0) {
+    if (remaining <= maxDur) {
+      slices.push({start: cursor, duration: remaining, index: idx});
+      break;
+    }
+
+    // تنويع طفيف في مدة اللقطات داخل النطاق لمحاكاة المونتاج السينمائي البشري
+    const varianceFactor = ((idx * 37) % 100) / 100;
+    let dur = Math.round(minDur + (maxDur - minDur) * varianceFactor);
+    dur = Math.max(minDur, Math.min(dur, maxDur));
+
+    if (remaining - dur < minDur) {
+      dur = Math.floor(remaining / 2);
+    }
+
+    slices.push({start: cursor, duration: dur, index: idx});
+    cursor += dur;
+    remaining -= dur;
+    idx++;
   }
 
-  const scale = interpolate(localFrame, [0, SUB_SHOT_FRAMES], [zStart, zEnd], clamp);
-  const panX = interpolate(localFrame, [0, SUB_SHOT_FRAMES], [pXStart, pXEnd], clamp);
-  const panY = interpolate(localFrame, [0, SUB_SHOT_FRAMES], [pYStart, pYEnd], clamp);
-  const opacity = interpolate(localFrame, [0, 8], [0.65, 1], clamp);
+  return slices;
+};
+
+// حركة الكاميرا المستمرة وتبديل اللقطات بإيقاع حر وديناميكي (1 إلى 3.5 ثوانٍ)
+const Background = ({sc}) => {
+  const f = useCurrentFrame();
+  const slices = useMemo(() => getShotSlices(sc), [sc]);
+
+  const activeSlice =
+    slices.find((s) => f >= s.start && f < s.start + s.duration) ||
+    slices[slices.length - 1];
+
+  const subIndex = activeSlice ? activeSlice.index : 0;
+  const shotStart = activeSlice ? activeSlice.start : 0;
+  const shotDur = Math.max(1, activeSlice ? activeSlice.duration : 90);
+  const localFrame = Math.max(0, f - shotStart);
+
+  const medias =
+    sc.medias && sc.medias.length > 0 ? sc.medias : sc.media ? [sc.media] : [];
+  const currentMedia =
+    medias.length > 0 ? medias[subIndex % medias.length] : null;
+
+  // تنويع زوايا وزووم الكاميرا حسب اللقطة
+  const mode = (sc.id + subIndex) % 4;
+  let zStart = 1.05,
+    zEnd = 1.18,
+    pXStart = -15,
+    pXEnd = 15,
+    pYStart = -8,
+    pYEnd = 8;
+  if (mode === 1) {
+    zStart = 1.18;
+    zEnd = 1.05;
+    pXStart = 15;
+    pXEnd = -15;
+    pYStart = 8;
+    pYEnd = -8;
+  } else if (mode === 2) {
+    zStart = 1.08;
+    zEnd = 1.2;
+    pXStart = -20;
+    pXEnd = 5;
+    pYStart = 10;
+    pYEnd = -10;
+  } else if (mode === 3) {
+    zStart = 1.2;
+    zEnd = 1.08;
+    pXStart = 20;
+    pXEnd = -5;
+    pYStart = -10;
+    pYEnd = 10;
+  }
+
+  const scale = interpolate(localFrame, [0, shotDur], [zStart, zEnd], clamp);
+  const panX = interpolate(localFrame, [0, shotDur], [pXStart, pXEnd], clamp);
+  const panY = interpolate(localFrame, [0, shotDur], [pYStart, pYEnd], clamp);
+  const opacity = interpolate(
+    localFrame,
+    [0, Math.min(8, Math.floor(shotDur * 0.25))],
+    [0.65, 1],
+    clamp
+  );
 
   const style = {
     width: '100%',
@@ -107,19 +203,58 @@ const getCharacterPose = (sc, index) => {
   if (sc.character_pose) return sc.character_pose;
   const text = (sc.text || '').toLowerCase();
 
-  if (sc.shock || text.includes('صدم') || text.includes('مليار') || text.includes('كابوس') || text.includes('كارثة') || text.includes('رصاصة')) {
+  if (
+    sc.shock ||
+    text.includes('صدم') ||
+    text.includes('مليار') ||
+    text.includes('كابوس') ||
+    text.includes('كارثة') ||
+    text.includes('رصاصة')
+  ) {
     return 'char_shock.png';
   }
-  if (text.includes('غضب') || text.includes('حرب') || text.includes('رصاص') || text.includes('انتقام') || text.includes('جحيم') || text.includes('إعدام') || text.includes('اغتال') || text.includes('فجر')) {
+  if (
+    text.includes('غضب') ||
+    text.includes('حرب') ||
+    text.includes('رصاص') ||
+    text.includes('انتقام') ||
+    text.includes('جحيم') ||
+    text.includes('إعدام') ||
+    text.includes('اغتال') ||
+    text.includes('فجر')
+  ) {
     return 'char_angry.png';
   }
-  if (text.includes('كيف') || text.includes('ماذا لو') || text.includes('فكرة') || text.includes('حسابات') || text.includes('سؤال') || text.includes('هل') || text.includes('تفكير')) {
+  if (
+    text.includes('كيف') ||
+    text.includes('ماذا لو') ||
+    text.includes('فكرة') ||
+    text.includes('حسابات') ||
+    text.includes('سؤال') ||
+    text.includes('هل') ||
+    text.includes('تفكير')
+  ) {
     return 'char_think.png';
   }
-  if (sc.date || sc.map || text.includes('هنا') || text.includes('انظر') || text.includes('أول') || text.includes('رقم') || sc.interactive) {
+  if (
+    sc.date ||
+    sc.map ||
+    text.includes('هنا') ||
+    text.includes('انظر') ||
+    text.includes('أول') ||
+    text.includes('رقم') ||
+    sc.interactive
+  ) {
     return 'char_point.png';
   }
-  if (text.includes('شرح') || text.includes('بداية') || text.includes('قصة') || text.includes('أدرك') || text.includes('تاريخ') || text.includes('قانون')) {
+  if (
+    text.includes('شرح') ||
+    text.includes('بداية') ||
+    text.includes('قصة') ||
+    text.includes('أدرك') ||
+    text.includes('تاريخ') ||
+    text.includes('قانون')
+  ) {
     return 'char_explain.png';
   }
 
