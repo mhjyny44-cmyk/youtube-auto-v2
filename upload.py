@@ -5,7 +5,10 @@ import requests
 
 ROOT = Path(__file__).parent
 OUT = ROOT / "out"
-FILES = [OUT / f"{n}.mp4" for n in ("Long", "Short1", "Short2", "Short3")]
+FILES = [f for f in [OUT / "Long.mp4", OUT / "Short1.mp4", OUT / "Short2.mp4", OUT / "Short3.mp4"] if f.exists()]
+if not FILES:
+    FILES = [OUT / "Long.mp4"]
+
 STORY = json.loads((ROOT / "scripts/story.json").read_text(encoding="utf-8"))
 
 def fit(path, limit_mb=48):
@@ -26,6 +29,8 @@ def send_telegram():
     if not token or not chat:
         raise SystemExit("أضف TELEGRAM_BOT_TOKEN و TELEGRAM_CHAT_ID")
     for path in FILES:
+        if not path.exists():
+            continue
         video = fit(path)
         with open(video, "rb") as f:
             try:
@@ -35,7 +40,7 @@ def send_telegram():
                                   files={"video": f}, timeout=600)
                 ok = r.json().get("ok")
                 reason = r.json().get("description")
-            except requests.RequestException as err:  # لا نطبع الرابط لأنه يحوي التوكن
+            except requests.RequestException as err:
                 ok, reason = False, type(err).__name__
         if not ok:
             raise SystemExit(f"فشل إرسال {path.name}: {reason}")
@@ -58,6 +63,8 @@ def upload_youtube():
     token.write_text(creds.to_json())
     yt = build("youtube", "v3", credentials=creds)
     for path in FILES:
+        if not path.exists():
+            continue
         suffix = "" if path.stem == "Long" else f" #{path.stem[-1]} #Shorts"
         body = {"snippet": {"title": STORY["title"][:100 - len(suffix)] + suffix,
                             "description": STORY["description"], "tags": STORY["tags"], "categoryId": "24"},

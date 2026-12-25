@@ -55,8 +55,8 @@ const Background = ({sc}) => {
   );
 };
 
-// ظهور شخصية القناة في الجانب الأيسر مع حركة عائمة
-const Character = ({tall}) => {
+// ظهور وضعيات شخصية القناة الست في الجانب الأيسر مع حركة عائمة وانبثاق ناعم
+const Character = ({pose, tall}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const enter = spring({frame: f, fps, config: {damping: 12, mass: 0.6}});
@@ -78,11 +78,43 @@ const Character = ({tall}) => {
       }}
     >
       <Img
-        src={staticFile('character.png')}
+        src={staticFile(pose || 'character.png')}
         style={{width: '100%', height: 'auto', display: 'block'}}
       />
     </div>
   );
+};
+
+// تحديد وضعية الشخصية تلقائياً حسب نوع المشهد والسياق
+const getCharacterPose = (sc, index) => {
+  if (sc.character_pose) return sc.character_pose;
+  const text = (sc.text || '').toLowerCase();
+
+  if (sc.shock || text.includes('صدم') || text.includes('مليار') || text.includes('كابوس') || text.includes('كارثة') || text.includes('رصاصة')) {
+    return 'char_shock.png';
+  }
+  if (text.includes('غضب') || text.includes('حرب') || text.includes('رصاص') || text.includes('انتقام') || text.includes('جحيم') || text.includes('إعدام') || text.includes('اغتال') || text.includes('فجر')) {
+    return 'char_angry.png';
+  }
+  if (text.includes('كيف') || text.includes('ماذا لو') || text.includes('فكرة') || text.includes('حسابات') || text.includes('سؤال') || text.includes('هل') || text.includes('تفكير')) {
+    return 'char_think.png';
+  }
+  if (sc.date || sc.map || text.includes('هنا') || text.includes('انظر') || text.includes('أول') || text.includes('رقم') || sc.interactive) {
+    return 'char_point.png';
+  }
+  if (text.includes('شرح') || text.includes('بداية') || text.includes('قصة') || text.includes('أدرك') || text.includes('تاريخ') || text.includes('قانون')) {
+    return 'char_explain.png';
+  }
+
+  const poses = [
+    'character.png',
+    'char_point.png',
+    'char_shock.png',
+    'char_think.png',
+    'char_angry.png',
+    'char_explain.png',
+  ];
+  return poses[index % poses.length];
 };
 
 // بطاقة عرض الأرقام والتواريخ الصادمة
@@ -265,11 +297,13 @@ export const Video = ({data, scenes}) => {
         const offset = from;
         from += sc.frames;
 
-        // يظهر الراوي / الشخصية إما بشرط صريح في المشهد أو تلقائياً بنسبة 25%
+        // يظهر الراوي / وضعية الشخصية بنسبة 25% تقريباً من مشاهد الحلقة ولحظات التأثير الكبرى
         const showCharacter =
           sc.show_character !== undefined
             ? sc.show_character
-            : sc.highlight || index % 4 === 0 || sc.shock || sc.interactive;
+            : index % 4 === 0 || sc.highlight || sc.shock || sc.interactive;
+
+        const pose = getCharacterPose(sc, index);
 
         return (
           <Sequence key={sc.id} from={offset} durationInFrames={sc.frames}>
@@ -285,7 +319,7 @@ export const Video = ({data, scenes}) => {
             {(sc.shock || sc.date) && (
               <ShockBadge shock={sc.shock} date={sc.date} tall={tall} />
             )}
-            {showCharacter && <Character tall={tall} />}
+            {showCharacter && <Character pose={pose} tall={tall} />}
             <Captions words={sc.words} tall={tall} />
             <Audio src={staticFile(sc.audio)} />
           </Sequence>
