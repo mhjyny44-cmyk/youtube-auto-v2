@@ -26,7 +26,7 @@ def download_tg_file(file_id, save_path):
     info = requests.get(f"{BASE}/getFile", params={"file_id": file_id}).json()
     
    
-                url = "https://" + "api.telegram.org" + "/file/bot" + TOKEN + "/" + file_path
+        url = "https://" + "api.telegram.org" + "/file/bot" + TOKEN + "/" + file_path
 
 
         
