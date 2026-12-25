@@ -10,24 +10,32 @@ CHAT_ID = str(os.getenv("TELEGRAM_CHAT_ID", ""))
 GEMINI_KEY = os.getenv("GEMINI_API_KEY")
 STATE_FILE = Path(".last_update_id")
 
-BASE = f"https://api.telegram.org/bot{TOKEN}"
+BASE = "https://" + "api.telegram.org" + "/bot" + TOKEN
+
+
+
+
 
 def send_tg(text):
     if TOKEN and CHAT_ID:
         for i in range(0, len(text), 4000):
             requests.post(f"{BASE}/sendMessage", data={"chat_id": CHAT_ID, "text": text[i:i+4000]})
 
+
 def download_tg_file(file_id, save_path):
     info = requests.get(f"{BASE}/getFile", params={"file_id": file_id}).json()
-    file_path = info.get("result", {}).get("file_path")
-    if file_path:
-        # رابط تحميل الملف من تيليجرام
-        url = f"https://api.telegram.org/file/bot{TOKEN}/{file_path}"
+    
+   
+                url = "https://" + "api.telegram.org" + "/file/bot" + TOKEN + "/" + file_path
+
+
+        
         data = requests.get(url).content
         Path(save_path).parent.mkdir(parents=True, exist_ok=True)
         Path(save_path).write_bytes(data)
         return True
     return False
+
 
 def get_all_repo_files():
     ignore_dirs = {".git", "node_modules", "__pycache__", ".gemini", "out", "build", "dist"}
@@ -44,15 +52,16 @@ def get_all_repo_files():
                 pass
     return "".join(context)
 
+
 def get_telegram_updates():
     if not TOKEN:
-        return []
+        return [], None
     offset = int(STATE_FILE.read_text().strip()) + 1 if STATE_FILE.exists() else 0
     r = requests.get(f"{BASE}/getUpdates", params={"offset": offset, "timeout": 10}).json()
     updates = r.get("result", [])
     if not updates:
-        return []
-    STATE_FILE.write_text(str(updates[-1]["update_id"]))
+        return [], None
+    last_id = str(updates[-1]["update_id"])
     msgs = []
     for u in updates:
         m = u.get("message", {})
@@ -71,17 +80,18 @@ def get_telegram_updates():
             msgs.append(m["caption"])
         if "text" in m:
             msgs.append(m["text"])
-    return msgs
+    return msgs, last_id
+
 
 def main():
-    msgs = get_telegram_updates()
+    msgs, last_id = get_telegram_updates()
     if not msgs:
         Path(".skip_video").write_text("1")
         print("لا توجد رسائل جديدة.")
         return
 
     cmd = "\n".join(msgs)
-    send_tg(f"⏳ استلمت أمرك، جاري قراءة المستودع وتنفيذ المطلوب حرفياً:\n{cmd}")
+    send_tg(f"⏳ استلمت أمرك، جاري قراءة المستودع وتنفيذ المطلوب حرفياً:\n{cmd[:300]}...")
 
     client = genai.Client(api_key=GEMINI_KEY)
     repo_snapshot = get_all_repo_files()
@@ -94,8 +104,8 @@ def main():
 {repo_snapshot}
 
 المطلوب بدقة وصرامة:
-1. نفّذ أمر المستخدم حرفياً بالكامل (تحديث القصة، إنشاء ملفات جديدة، تعديل التصميم/الكود، إضافة شخصية، تعديل الإعدادات، أو تعديل `scripts/story.json`).
-2. حدد قيمة `"run_video"`: اجعلها `true` إذا طلب المستخدم إنتاج فيديو/حلقة جديدة أو أمراً يتطلب مشاهدة فيديو جديد، واجعلها `false` فقط إذا طلب تعديل ملفات وحفظها دون إنتاج فيديو الآن.
+1. نفّذ أمر المستخدم حرفياً بالكامل (تعديل القصة، إنشاء ملفات جديدة، تعديل التصميم/الكود، إضافة شخصية، تعديل الإعدادات، أو تعديل scripts/story.json).
+2. حدد قيمة "run_video": اجعلها "true" إذا طلب المستخدم إنتاج فيديو/حلقة جديدة أو أمراً يتطلب مشاهدة فيديو جديد، واجعلها "false" إذا طلب تعديل ملفات وحفظها دون إنتاج فيديو الآن.
 3. يجب أن يكون الرد بصيغة JSON صالحة فقط بدون أي نص إضافي خارج JSON:
 {{
   "summary": "تقرير واضح ومفصل بالعربي للمستخدم بكل ما تم تعديله في المستودع",
@@ -106,51 +116,55 @@ def main():
   "delete_files": []
 }}"""
 
-available = [m.name.replace("models/", "") for m in client.models.list() if "gemini" in m.name and ("flash" in m.name or "pro" in m.name) and "2.5" not in m.name]
-candidates = [m for m in reversed(available) if "flash" in m and "lite" not in m] + [m for m in reversed(available) if "lite" in m] + list(reversed(available))
-resp = None
-for m_name in dict.fromkeys(candidates):
-try:
-print(f"Trying model: {m_name}")
-resp = client.models.generate_content(
-model=m_name,
-contents=prompt,
-config={"response_mime_type": "application/json"}
-)
-break
-except Exception as e:
-print(f"Model {m_name} failed ({e}), trying next...")
-if not resp:
-raise RuntimeError("All models failed.")
+    available = [m.name.replace("models/", "") for m in client.models.list() if "gemini" in m.name and ("flash" in m.name or "pro" in m.name) and "2.5" not in m.name]
+    candidates = [m for m in reversed(available) if "flash" in m and "lite" not in m] + [m for m in reversed(available) if "lite" in m] + list(reversed(available))
+    resp = None
+    for m_name in dict.fromkeys(candidates):
+        try:
+            print(f"Trying model: {m_name}")
+            resp = client.models.generate_content(
+                model=m_name,
+                contents=prompt,
+                config={"response_mime_type": "application/json"}
+            )
+            break
+        except Exception as e:
+            print(f"Model {m_name} failed ({e}), trying next...")
+    if not resp:
+        raise RuntimeError("All models failed.")
 
-raw = resp.text.strip()
-if raw.startswith("```"):
-raw = raw.split("\n", 1)[1].rsplit("```", 1)[0].strip()
+    raw = resp.text.strip()
+    if raw.startswith("```"):
+        raw = raw.split("\n", 1)[1].rsplit("```", 1)[0].strip()
 
-result = json.loads(raw, strict=False)
+    result = json.loads(raw, strict=False)
 
+    if last_id:
+        STATE_FILE.write_text(last_id)
 
-for del_path in result.get("delete_files", []):
-p = Path(del_path)
-if p.exists() and p.is_file():
-p.unlink()
+    for del_path in result.get("delete_files", []):
+        p = Path(del_path)
+        if p.exists() and p.is_file():
+            p.unlink()
 
-for path_str, content in result.get("files", {}).items():
-p = Path(path_str)
-p.parent.mkdir(parents=True, exist_ok=True)
-p.write_text(content, encoding="utf-8")
-subprocess.run(["git", "config", "user.name", "Telegram-Master-Bot"], check=True)
-subprocess.run(["git", "config", "user.email", "bot@youtube-auto.local"], check=True)
-subprocess.run(["git", "add", "-A"], check=True)
-subprocess.run(["git", "commit", "-m", "Master update from Telegram"], check=False)
-subprocess.run(["git", "push"], check=True)
+    for path_str, content in result.get("files", {}).items():
+        p = Path(path_str)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(content, encoding="utf-8")
 
-run_vid = result.get("run_video", True)
-if not run_vid:
-Path(".skip_video").write_text("1")
-send_tg(f"✅ تم تنفيذ التعديل وحفظه في المستودع بنجاح:\n\n{result.get('summary', '')}")
-else:
-send_tg(f"✅ تم تحديث المستودع:\n\n{result.get('summary', '')}\n\n🎬 جاري الآن إنتاج الفيديو وإرساله لك...")
+    subprocess.run(["git", "config", "user.name", "Telegram-Master-Bot"], check=True)
+    subprocess.run(["git", "config", "user.email", "bot@youtube-auto.local"], check=True)
+    subprocess.run(["git", "add", "-A"], check=True)
+    subprocess.run(["git", "commit", "-m", "Master update from Telegram"], check=False)
+    subprocess.run(["git", "push"], check=True)
+
+    run_vid = result.get("run_video", True)
+    if not run_vid:
+        Path(".skip_video").write_text("1")
+        send_tg(f"✅ تم تنفيذ التعديل وحفظه في المستودع بنجاح:\n\n{result.get('summary', '')}")
+    else:
+        send_tg(f"✅ تم تحديث المستودع:\n\n{result.get('summary', '')}\n\n🎬 جاري الآن إنتاج الفيديو وإرساله لك...")
+
 
 if __name__ == "__main__":
     main()
