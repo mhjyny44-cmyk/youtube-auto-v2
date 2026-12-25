@@ -5,13 +5,13 @@ import {Video} from './Video';
 const load = async () => (await fetch(staticFile('data.json'))).json();
 const total = (s) => s.reduce((a, x) => a + x.frames, 0);
 
-// مقاطع Shorts: تبدأ من كل مشهد highlight وتمتد حتى 40 ثانية كحد أقصى
+// مقاطع Shorts: تبدأ من كل مشهد highlight وتمتد من 45 إلى 58 ثانية (~1750 إطاراً)
 const clip = (scenes, n) => {
   let i = scenes.findIndex((s) => s.highlight === n);
   if (i < 0) i = Math.floor(((n - 1) * scenes.length) / 3);
   const out = [];
   for (const s of scenes.slice(i)) {
-    if (total(out) + s.frames > 1200) break;
+    if (total(out) + s.frames > 1750) break;
     out.push(s);
   }
   return out;
