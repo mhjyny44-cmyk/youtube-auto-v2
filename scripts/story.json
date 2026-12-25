@@ -1,280 +1,234 @@
 {
   "title": "كيف ستكون حياتك داخل كل مستوى في المافيا الإيطالية؟",
-  "description": "وثائقي سينمائي غامر يأخذك في تجربة شخصية بصيغة المخاطب: كيف تبدأ كشريك مهان في قاع المافيا الإيطالية، ثم تصعد عبر طقوس الدم والنار لتصبح جندياً، فكابو يقود عصابة، وصولاً إلى قمة عرش الزعامة وثمنها الدموي الفادح.",
+  "description": "وثائقي سينمائي غامر بأسلوب المؤرخ الصغير: 1 جملة = 1 صورة حصرية مطابقة 100% بنمط الرسوم التوضيحية الوثائقية، يعرض تفاصيل التدرج من الشريك المسحوق حتى عرش الدون وسجن العزلة.",
   "tags": [
     "المافيا الإيطالية",
     "كوزا نوسترا",
     "وثائقي",
-    "قصص تاريخية",
-    "ماذا لو",
     "المؤرخ الصغير",
-    "جرائم منظمة",
-    "تاريخ"
+    "رسوم توضيحية",
+    "قصص تاريخية"
   ],
   "date": "1931-09-10",
   "scenes": [
     {
       "id": 1,
-      "text": "تَخَيَّلْ أَنَّكَ تَسِيرُ وَحِيدًا فِي أَزِقَّةِ نِيُويُورْك أَو أَرْيَافِ صِقِلِّيَةَ المُظْلِمَة. لَا اسْمَ لَكَ، وَلَا حِمَايَة، وَأَيُّ خَطَأٍ تَرْتَكِبُهُ هُنَا لَا يَعْنِي سِوَى رَصَاصَةٍ بَارِدَةٍ فِي الرَّأْس!",
-      "query": "dark alley 1930s vintage mafia silhouette rain coat cinematic",
+      "text": "تَخَيَّلْ أَنَّكَ تَسِيرُ وَحِيدًا فِي أَزِقَّةِ نِيُويُورْك المُظْلِمَة.",
+      "image_prompt": "2D flat documentary illustration of a solitary man walking alone in a dark vintage New York rainy brick alley at night, dim street lamps, clean vector style, warm dramatic lighting",
       "shock": "عالم كوزا نوسترا",
       "show_character": true
     },
     {
       "id": 2,
-      "text": "أَنْتَ تَقِفُ الآنَ عَلَى أَعْتَابِ العَالَمِ السُّفْلِيِّ الأَكْثَرِ سِرِّيَّةً وَرُعْبًا فِي التَّارِيخ: المَافْيَا الإِيطَالِيَّة؛ حَيْثُ يُكْتَبُ الوَلَاءُ بِالدَّم، وَقَانُونُ الصَّمْتِ الأَوْمِيرْتَا يَعْلُو فَوْقَ كُلِّ قَانُون.",
-      "query": "men in vintage suits smoke dark secret room meeting dramatic",
-      "date": "1931-09-10",
-      "shock": "ميثاق الأوميرتا"
+      "text": "لَا اسْمَ لَكَ، وَلَا حِمَايَةَ تَمْلِكُهَا هُنَا.",
+      "image_prompt": "2D flat documentary illustration of an isolated young man standing helpless against a cold stone city wall, shadowy silhouettes around, clean vector art",
+      "show_character": false
     },
     {
       "id": 3,
-      "text": "كَيْفَ سَتَكُونُ حَيَاتُكَ إِذَا دَخَلْتَ هَذَا الكِيَانَ المُرْعِبَ وَتَدَرَّجْتَ فِيهِ خُطْوَةً بِخُطْوَة؟ كَيْفَ سَيَتَبَدَّلُ دَخْلُكَ، مَلَابِسُكَ، وَدَرَجَةُ الخَوْفِ الَّتِي تُطَارِدُكَ فِي كُلِّ لَحْظَة؟",
-      "query": "thoughtful dramatic man vintage shadow gangster mysterious",
-      "show_character": true
+      "text": "وَأَيُّ خَطَأٍ تَرْتَكِبُهُ يَعْنِي رَصَاصَةً بَارِدَةً فِي الرَّأْس!",
+      "image_prompt": "2D flat documentary illustration of a dramatic close-up of a vintage revolver pointed in dark shadows, gunsmoke, intense cinematic red and black vector tone",
+      "shock": "رصاصة باردة",
+      "show_character": false
     },
     {
       "id": 4,
-      "text": "لِكَيْ نَفْهَمَ مَصِيرَكَ، عَلَيْنَا أَنْ نَصْعَدَ هَرَمَ السُّلْطَةِ الدَّمَوِيَّ مِنْ قَاعِهِ السَّحِيقِ حَتَّى قِمَّتِهِ الخَانِقَة؛ فَهَلْ أَنْتَ مُسْتَعِدٌّ لِمَعْرِفَةِ الحَقِيقَة؟",
-      "query": "pyramid hierarchy dark golden architecture mafia throne cinematic",
-      "shock": "هرم المافيا الإيطالية"
+      "text": "أَنْتَ تَقِفُ الآنَ عَلَى أَعْتَابِ المَافْيَا الإِيطَالِيَّة.",
+      "image_prompt": "2D flat documentary illustration of heavy ornate wooden doors slightly open leading into a smoky dimly lit vintage mafia room, men in suits inside, clean graphic art",
+      "level": "المستوى: البداية",
+      "show_character": false
     },
     {
       "id": 5,
-      "text": "المُسْتَوَى الأَوَّل: الشَّرِيكُ أَوِ الأَسُوشْيِيت. هُنَا تَبْدَأُ رِحْلَتُكَ فِي قَاعِ الهَرَم. أَنْتَ لَسْتَ عُضْوًا رَسْمِيًّا بَعْد، بَلْ مُجَرَّدُ مُتَعَاوِنٍ تَحْتَ الِاخْتِبَارِ الدَّائِمِ وَبِلَا أَيِّ حُقُوق!",
-      "query": "street thug vintage leather jacket dark alley rough fight",
-      "shock": "المستوى 1: الشريك (Associate)",
+      "text": "حَيْثُ يُكْتَبُ الوَلَاءُ بِالدَّم، وَقَانُونُ الصَّمْتِ يَعْلُو فَوْقَ الجَمِيع.",
+      "image_prompt": "2D flat documentary illustration of an antique letter signed with a crimson wax seal and ink pen next to an Italian dagger on a wooden desk, clean vector art",
+      "shock": "ميثاق الأوميرتا",
       "show_character": true
     },
     {
       "id": 6,
-      "text": "حَيَاتُكَ اليَوْمِيَّةُ عِبَارَةٌ عَنِ الجَحِيمِ بِعَيْنِه؛ تُكَلَّفُ بِأَقْذَرِ المَهَامِّ وَأَخْطَرِهَا: جَمْعُ الدُّيُونِ مِنَ المَتَاجِرِ المَرْعُوبَة، إِحْرَاقُ مُمْتَلَكَاتِ الخُصُوم، وَنَقْلُ الطُّرُودِ المَشْبُوهَة.",
-      "query": "extortion money envelope burning building street gangster vintage",
-      "shock": "جمع الإتاوات بالقوة"
+      "text": "المُسْتَوَى الأَوَّل: الشَّرِيكُ أَوِ الأَسُوشْيِيت.",
+      "image_prompt": "2D flat documentary illustration of a hierarchical pyramid diagram glowing with historical mafia tiers, bottom tier highlighted, clean minimal vector infographic",
+      "level": "المستوى 1: الشريك (Associate)",
+      "show_character": false
     },
     {
       "id": 7,
-      "text": "لَيْسَ لَدَيْكَ أَيُّ حِمَايَةٍ حَقِيقِيَّة. إِذَا أَلْقَتِ الشُّرْطَةُ القَبْضَ عَلَيْك، فَلَنْ يَعْرِفَكَ أَحَد. وَإِذَا ارْتَكَبْتَ أَبْسَطَ خَطَأٍ مَعَ عُضْوٍ رَسْمِيّ، فَسَيَتِمُّ التَّخَلُّصُ مِنْكَ بِرَصَاصَةٍ دُونَ أَنْ تَرِفَّ لَهُمْ جَفْن!",
-      "query": "interrogation room dark light handcuffs police detective",
-      "show_character": true
+      "text": "هُنَا تَبْدَأُ رِحْلَتُكَ فِي قَاعِ الهَرَمِ المُرْعِب.",
+      "image_prompt": "2D flat documentary illustration of a rough young street recruit standing in the rain looking up at huge stone skyscraper steps, flat graphic style",
+      "show_character": false
     },
     {
       "id": 8,
-      "text": "أَمَّا مِنَ النَّاحِيَةِ المَالِيَّة، فَأَنْتَ تَكْدَحُ كَالعَبْدِ وَتَأْكُلُ الفُتَات! ثَمَانُونَ بِالمِائَةِ مِنْ كُلِّ دُولَارٍ تَجْمَعُهُ تَذْهَبُ مُبَاشَرَةً لِرَئِيسِك، بَيْنَمَا تَعِيشُ أَنْتَ فِي غُرْفَةٍ مُتَهَالِكَةٍ مَذْعُورًا مِنْ كُلِّ طَرْقَةِ بَاب.",
-      "query": "counting small cash dirty apartment gloomy vintage desk",
-      "shock": "80% يذهب للرتب الأعلى"
+      "text": "أَنْتَ لَسْتَ عُضْوًا رَسْمِيًّا، بَلْ مُتَعَاوِنٌ بِلَا حُقُوق.",
+      "image_prompt": "2D flat documentary illustration of a young man waiting nervously outside a closed door while powerful mobsters talk inside, clean flat illustration",
+      "show_character": false
     },
     {
       "id": 9,
-      "text": "لِكَيْ تَنْتَقِلَ لِلْمَرْحَلَةِ التَّالِيَة، يَطْلُبُونَ مِنْكَ إِثْبَاتَ الوَلَاءِ المُطْلَقِ بِطَرِيقَةٍ لَا رَجْعَةَ فِيهَا: الضَّغْطُ عَلَى الزِّنَادِ لِتَصْفِيَةِ خَصْمٍ، لِتُصْبِحَ رَقَبَتُكَ رَهِينَةً فِي أَيْدِيهِمْ إِلَى الأَبَد!",
-      "query": "hand holding revolver pistol shadow smoke dark street assassination",
-      "shock": "تذكرة الدخول بالدم",
+      "text": "تُكَلَّفُ بِجَمْعِ الدُّيُونِ مِنَ المَتَاجِرِ المَرْعُوبَة.",
+      "image_prompt": "2D flat documentary illustration of a vintage grocery shop counter where a terrified merchant hands over a money envelope to an aggressive collector, clean vector",
+      "shock": "ابتزاز وإتاوات",
       "show_character": true
     },
     {
       "id": 10,
-      "text": "إِمَّا أَنْ تَمُوتَ فِي سُكُونِ اللَّيْلِ كَمُجَرَّدِ رَقَمٍ مَنْسِيّ، أَوْ تَصِلَكَ الرِّسَالَةُ السِّرِّيَّةُ الَّتِي طَالَ انْتِظَارُهَا: لَقَدْ تَقَرَّرَ ضَمُّكَ رَسْمِيًّا إِلَى العَائِلَة!",
-      "query": "black vintage car pulling over dark street mysterious meeting",
-      "shock": "النداء السري"
+      "text": "وَإِحْرَاقِ مُمْتَلَكَاتِ الخُصُومِ فِي جُنْحِ الظَّلَام.",
+      "image_prompt": "2D flat documentary illustration of a warehouse burning with fierce bright orange flames at midnight with silhouette fleeing, clean vector illustration",
+      "show_character": false
     },
     {
       "id": 11,
-      "text": "المُسْتَوَى الثَّانِي: الجُنْدِيُّ أَوْ المَيْد مَان. وَفَجْأَةً، تُسْتَدْعَى لَيْلًا إِلَى مَبْنًى مَهْجُورٍ أَوْ غُرْفَةٍ سِرِّيَّةٍ مُعْتِمَة؛ يَقِفُ قَادَةُ العَائِلَةِ بِوُجُوهٍ صَارِمَة، وَيَبْدَأُ أَخْطَرُ طَقْسٍ فِي حَيَاتِك!",
-      "query": "mafia initiation ceremony candles dark basement men suits",
-      "shock": "المستوى 2: الجندي (Made Man)",
+      "text": "ثَمَانُونَ بِالمِائَةِ مِنْ كُلِّ دُولَارٍ تَجْمَعُهُ تَذْهَبُ لِرَئِيسِك.",
+      "image_prompt": "2D flat documentary illustration of hands dividing stacks of vintage dollar bills, 80 percent pushed away to an unseen boss, clean flat style",
+      "shock": "80% للرتب الأعلى",
+      "show_character": false
+    },
+    {
+      "id": 12,
+      "text": "لِكَيْ تَتَرَقَّى، يَطْلُبُونَ مِنْكَ الضَّغْطَ عَلَى الزِّنَادِ لِتَصْفِيَةِ خَصْم.",
+      "image_prompt": "2D flat documentary illustration of a silhouette pulling a trigger in a shadowy vintage doorway, decisive assassination moment, dramatic vector style",
+      "shock": "تذكرة الدخول بالدم",
+      "show_character": false
+    },
+    {
+      "id": 13,
+      "text": "المُسْتَوَى الثَّانِي: الجُنْدِيُّ أَوْ المَيْد مَان.",
+      "image_prompt": "2D flat documentary illustration of an initiation chamber with candles and elder mafia bosses sitting at a table, vintage secret society atmosphere",
+      "level": "المستوى 2: الجندي (Made Man)",
       "highlight": 1,
       "show_character": true
     },
     {
-      "id": 12,
-      "text": "يُوخَزُ إِصْبَعُكَ بِإِبْرَةٍ حَادَّةٍ حَتَّى يَسِيلَ دَمُكَ عَلَى صُورَةِ قِدِّيس، ثُمَّ تُشْعَلُ النَّارُ فِي الصُّورَةِ وَتُوضَعُ بَيْنَ يَدَيْكَ لِتُحْرِقَ رَاحَتَيْكَ بَيْنَمَا تُرَدِّدُ القَسَم: إِذَا خُنْتُ العَائِلَة، فَلْتَحْتَرِقْ رُوحِي فِي نَارِ الجَحِيمِ كَهَذَا القِدِّيس!",
-      "query": "burning paper holy card fire in hands candle ritual dark",
-      "shock": "قسم الدم والنار"
-    },
-    {
-      "id": 13,
-      "text": "مُنْذُ هَذِهِ الثَّانِيَة، أَنْتَ رَجُلٌ مُصَانٌ لَا يُمَس! قَانُونُ المَافْيَا يُعْلِنُهَا صَرِيحَة: مَنْ يَلْمِسُ شَعْرَةً مِنْكَ دُونَ إِذْنِ اللَّجْنَةِ العُلْيَا، فَمَصِيرُهُ المَوْتُ المُحَتَّمُ فِي نَفْسِ اللَّيْلَة.",
-      "query": "gangster luxury suit fedora cigar confident walking street",
-      "shock": "رجل لا يُمَس (Untouchable)",
-      "show_character": true
-    },
-    {
       "id": 14,
-      "text": "تَتَبَدَّلُ حَيَاتُكَ كُلِّيًّا؛ تَرْتَدِي بَدَلَاتٍ إِيطَالِيَّةً فَاخِرَة، تَقُودُ سَيَّارَةَ كَادِيلَاك سَوْدَاء، وَتُعْطَى لَكَ إِدَارَةُ أَعْمَالِكَ الخَاصَّةِ فِي المُرَاهَنَاتِ وَالقِمَارِ وَحِمَايَةِ المَطَاعِمِ الكُبْرَى.",
-      "query": "vintage black cadillac luxury 1940s 1950s driving night city neon",
-      "shock": "حياة الترف والوجاهة"
+      "text": "يُوخَزُ إِصْبَعُكَ بِإِبْرَةٍ حَتَّى يَسِيلَ دَمُكَ عَلَى صُورَةِ قِدِّيس.",
+      "image_prompt": "2D flat documentary illustration of a needle pricking a finger with a single vivid red drop of blood dripping onto a vintage paper holy card, clean vector art",
+      "shock": "طقس وخز الدم",
+      "show_character": false
     },
     {
       "id": 15,
-      "text": "يَقْفِزُ دَخْلُكَ لِعَشَرَاتِ آلَافِ الدُّولَارَاتِ أُسْبُوعِيًّا، وَيَنْحَنِي لَكَ رِجَالُ الحَيِّ احْتِرَامًا. لَكِنْ لَا تَنْسَ أَبَدًا: الدُّخُولُ كَانَ بِالدَّم، وَالخُرُوجُ مِنْ هَذَا العَالَمِ مُسْتَحِيلٌ إِلَّا فِي كَفَنٍ أَبْيَض!",
-      "query": "briefcase full of dollar bills mafia bar cocktail glasses",
-      "shock": "الخروج بالدم فقط!"
+      "text": "وَتَضَعُ نَارًا فِي يَدَيْكَ وَتَحْرِقُ كَفَّيْكَ بَيْنَمَا تُرَدِّدُ القَسَم.",
+      "image_prompt": "2D flat documentary illustration of two cupped hands holding a burning paper holy card with bright orange flames, dark dramatic background, clean vector style",
+      "shock": "قسم النار والرماد",
+      "show_character": false
     },
     {
       "id": 16,
-      "text": "هَلْ كُنْتَ تَتَخَيَّلُ رُعْبَ هَذَا القَسَمِ الصَّادِم؟ تَابِعِ الحَلْقَةَ الكَامِلَةَ عَلَى قَنَاتِنَا لِتَكْتَشِفَ أَسْرَارَ بَقِيَّةِ الرُّتَبِ وَكَيْفَ يَنْتَهِي هَذَا الجَبَرُوت!",
-      "query": "cinematic subscribe screen dramatic dark mafia mystery",
-      "shock": "شاهد الحلقة الكاملة",
-      "show_character": true
+      "text": "مُنْذُ هَذِهِ اللَّحْظَة، أَنْتَ رَجُلٌ مُصَانٌ لَا يُمَس!",
+      "image_prompt": "2D flat documentary illustration of an elegant Italian mobster in sharp dark tailored suit walking boldly through city streets, onlookers stepping back, flat art",
+      "shock": "رجل لا يُمَس",
+      "show_character": false
     },
     {
       "id": 17,
-      "text": "المُسْتَوَى الثَّالِث: الكَابُو أَوْ الكَابُورِيجِيم. بَعْدَ سَنَوَاتٍ مِنَ الوَلَاءِ وَجَلْبِ الأَمْوَالِ الطَّائِلَة، تَنْتَقِلُ مِنْ مُجَرَّدِ مُنَفِّذٍ إِلَى قَائِدِ كَتِيبَةٍ كَامِلَةٍ تَحْتَ إِمْرَتِك.",
-      "query": "mafia boss leader briefing soldiers warehouse secret meeting",
-      "shock": "المستوى 3: الكابو (Caporegime)",
+      "text": "تَقُودُ سَيَّارَةَ كَادِيلَاك سَوْدَاءَ وَتَمْلِكُ مَطَاعِمَ وَنَوَادِيَ خَاصَّة.",
+      "image_prompt": "2D flat documentary illustration of a sleek black vintage 1940s Cadillac parked outside a glowing luxury Italian restaurant at night, clean vector style",
       "show_character": true
     },
     {
       "id": 18,
-      "text": "الفَرْقُ بَيْنَ حَيَاتِكَ كَشَرِيكٍ وَحَيَاتِكَ كَكَابُو يُعَدُّ صَدْمَةً حَقِيقِيَّة! كَشَرِيك، كُنْتَ تَرْتَجِفُ فِي الشَّوَارِعِ لِتَسْرِقَ الفُتَات، أَمَّا كَكَابُو، فَأَنْتَ تَقُودُ جَيْشًا مُصَغَّرًا مِنْ عِشْرِينَ جُنْدِيًّا وَمِئَاتِ الشُّرَكَاءِ يَأْتَمِرُونَ بِأَمْرِك!",
-      "query": "gangster group walking confident powerful suits sunglasses vintage",
-      "shock": "شريك مسحوق مقابل كابو جبار",
+      "text": "المُسْتَوَى الثَّالِث: الكَابُو أَوْ الكَابُورِيجِيم.",
+      "image_prompt": "2D flat documentary illustration of a mafia captain sitting behind an executive wooden desk pointing at tactical street maps surrounded by crew, clean vector art",
+      "level": "المستوى 3: الكابو (Capo)",
       "highlight": 2,
-      "show_character": true
+      "show_character": false
     },
     {
       "id": 19,
-      "text": "لَمْ تَعُدْ تُلَوِّثُ يَدَيْكَ بِنَفْسِك؛ مُهِمَّتُكَ أَنْ تَجْلِسَ كَالمَلِكِ فِي نَادِيكَ الخَاصّ، تُخَطِّطُ لِلسَّيْطَرَةِ عَلَى نِقَابَاتِ العُمَّال، وَتَفْرِضُ هَيْمَنَتَكَ عَلَى مَشَارِيعِ البِنَاءِ وَالمَوَانِئِ الكُبْرَى.",
-      "query": "mafia captain luxury office smoking cigar desk telephone retro",
-      "shock": "إدارة الملايين والنقابات"
+      "text": "أَنْتَ الآنَ تَقُودُ جَيْشًا مِنْ عِشْرِينَ جُنْدِيًّا وَمِئَاتِ الشُّرَكَاء.",
+      "image_prompt": "2D flat documentary illustration of a powerful squad of vintage suited mobsters standing behind their confident commander, vector documentary art",
+      "shock": "كتيبة تحت إمرتك",
+      "show_character": false
     },
     {
       "id": 20,
-      "text": "فِي كُلِّ أُسْبُوع، يَصْطَفُّ جُنُودُكَ فِي طَابُورٍ لِيُقَدِّمُوا لَكَ مَغَالِيفَ الأَمْوَالِ الضَّخْمَة. تَحْتَفِظُ بِنَصِيبِكَ المَلَكِيّ، وَتُرْسِلُ الحِصَّةَ الكُبْرَى لِلأَعْلَى، لِيَبْدَأَ حِسَابُكَ فِي البُنُوكِ السِّرِّيَّةِ بِالتَّضَخُّمِ الخَيَالِيّ!",
-      "query": "stacks of hundred dollar bills envelopes counting cash vault",
-      "shock": "ملايين الدولارات تتدفق"
+      "text": "تَجْلِسُ كَالمَلِكِ فِي نَادِيك، وَتَسْتَلِمُ مَغَالِيفَ المَلَايِينِ أُسْبُوعِيًّا.",
+      "image_prompt": "2D flat documentary illustration of leather lounge chairs with stacks of fat money envelopes and a glass of scotch on the marble table, clean vector",
+      "shock": "ملايين أسبوعياً",
+      "show_character": false
     },
     {
       "id": 21,
-      "text": "لَكِنَّ هَذَا المَجْدَ لَهُ ثَمَنٌ مُمِيت! أَنْتَ الآنَ فِي فُوَّهَةِ المِدْفَع؛ عُيُونُ المَبَاحِثِ الفِيدِرَالِيَّةِ الإِفْ بِي آي تُحَاصِرُكَ بِأَجْهِزَةِ التَّنَصُّت، وَخَطَأٌ وَاحِدٌ مِنْ أَحَدِ رِجَالِكَ كَفِيلٌ بِإِرْسَالِكَ خَلْفَ القُضْبَانِ لِمِائَةِ عَام!",
-      "query": "fbi wiretap surveillance audio tape reel reels listening headphones dark",
-      "shock": "أجهزة تنصت FBI",
+      "text": "لَكِنَّ عُيُونَ الإِفْ بِي آي تُحَاصِرُكَ بِأَجْهِزَةِ التَّنَصُّتِ لَيْلَ نَهَار!".",
+      "image_prompt": "2D flat documentary illustration of vintage FBI reel to reel audio tape recorders with headphones and surveillance photos pinned on a dark board, clean vector",
+      "shock": "تنصت FBI الصارم",
       "show_character": true
     },
     {
       "id": 22,
-      "text": "وَالأَخْطَرُ مِنْ ذَلِكَ هِيَ خِيَانَاتُ الدَّاخِل؛ فَزُمَلَاؤُكَ الكَابُوهَات يَتَمَنَّوْنَ سُقُوطَكَ لِابْتِلَاعِ نُفُوذِك، وَأَيُّ شَكٍّ مِنْ زَعِيمِكَ فِي أَمَانَتِكَ يَعْنِي انْتِهَاءَ حَيَاتِكَ فَوْرًا! شَاهِدِ الحَلْقَةَ الكَامِلَةَ لِتَرَى الصِّرَاعَ الأَعْنَف!",
-      "query": "shadowy figure aiming gun back of head betrayal dark room",
-      "shock": "شاهد الحلقة الكاملة الآن",
-      "show_character": true
+      "text": "المُسْتَوَى الرَّابِع: نَائِبُ الزَّعِيمِ وَالمُسْتَشَار.",
+      "image_prompt": "2D flat documentary illustration of two senior advisors in luxury suits whispering in a private ornate mansion library by the fireplace, flat vector style",
+      "level": "المستوى 4: الدائرة الضيقة",
+      "show_character": false
     },
     {
       "id": 23,
-      "text": "المُسْتَوَى الرَّابِع: نَائِبُ الزَّعِيمِ وَالمُسْتَشَار؛ الأَنْدَر بُوس وَالكُونْسِيلْيِيرِي. أَنْتَ الآنَ فِي الدَّائِرَةِ المُغْلَقَةِ جِدًّا حَيْثُ تُصْنَعُ القَرَارَاتُ الَّتِي تُهَدِّمُ إِمْبِرَاطُورِيَّاتٍ وَتَبْنِي أُخْرَى!",
-      "query": "two powerful men luxury mansion fireplace dark suits discussing",
-      "shock": "المستوى 4: الدائرة الضيقة",
-      "show_character": true
+      "text": "المُسْتَشَارُ يَشْتَرِي القُضَاة، وَنَائِبُ الزَّعِيمِ يُصْدِرُ أَوَامِرَ الإِعْدَام.",
+      "image_prompt": "2D flat documentary illustration of a judge gavel with a bribe envelope on one side, and an execution death warrant on the other, flat graphic art",
+      "shock": "نفوذ سياسي وميداني",
+      "show_character": false
     },
     {
       "id": 24,
-      "text": "إِذَا كُنْتَ المُسْتَشَار، فَأَنْتَ العَقْلُ البَارِدُ وَصَوْتُ الحِكْمَةِ فِي العَائِلَة؛ رَجُلٌ مُثَقَّفٌ يَرْتَدِي ثَوْبَ رِجَالِ الأَعْمَال، وَالشَّخْصُ الوَحِيدُ الَّذِي يَحِقُّ لَهُ مُعَارَضَةُ الزَّعِيمِ وَتَوْجِيهِهِ دَاخِلَ الغُرَفِ المُغْلَقَة.",
-      "query": "distinguished older gentleman lawyer diplomat reading documents desk",
-      "shock": "المستشار (Consigliere)"
+      "text": "لَكِنَّكَ أَقْرَبُ شَخْصٍ لِلرَّصَاصَةِ فِي أَيِّ لَحْظَةِ غَدْر!".",
+      "image_prompt": "2D flat documentary illustration of a sniper scope reticle centered on a passenger in a luxury vintage car through night rain, clean vector art",
+      "show_character": false
     },
     {
       "id": 25,
-      "text": "مُهِمَّتُكَ هِيَ حِمَايَةُ العَائِلَةِ مِنَ التَّدْمِيرِ الذَّاتِيّ؛ تُدِيرُ العَلَاقَاتِ مَعَ القُضَاةِ وَالسِّيَاسِيِّينَ المُرْتَشِين، وَتَفُضُّ النِّزَاعَاتِ الحَسَّاسَةَ بَيْنَ العَائِلَاتِ الخَمْسِ قَبْلَ أَنْ تَتَحَوَّلَ إِلَى حَرْبِ شَوَارِعَ دَمَوِيَّة.",
-      "query": "judge gavel courtroom handshake secret envelope bribery vintage",
-      "shock": "شراء القضاة والسياسيين",
-      "show_character": true
-    },
-    {
-      "id": 26,
-      "text": "أَمَّا إِذَا كُنْتَ نَائِبَ الزَّعِيمِ الأَنْدَر بُوس، فَأَنْتَ السَّيْفُ القَاطِعُ وَالقَائِدُ المَيْدَانِيُّ الأَعْلَى؛ تُشْرِفُ عَلَى كُلِّ الكَابُوهَات، وَكَلِمَتُكَ هِيَ الأَمْرُ النِّهَائِيُّ الَّذِي يَرْتَجِفُ مِنْهُ كُلُّ جُنْدِيّ.",
-      "query": "underboss giving brutal orders warehouse dark shadows grim",
-      "shock": "نائب الزعيم (Underboss)"
-    },
-    {
-      "id": 27,
-      "text": "لَكِنَّ حَيَاتَكَ فِي هَذَا المَنْصِبِ عِبَارَةٌ عَنْ رُعْبٍ مُسْتَمِرّ؛ فَأَنْتَ أَقْرَبُ النَّاسِ إِلَى العَرْش، وَبِالتَّالِي أَنْتَ أَقْرَبُ شَخْصٍ لِلرَّصَاصَةِ دَائِمًا!",
-      "query": "man checking rearview mirror paranoia car night headlights",
-      "shock": "الأقرب للعرش والأقرب للرصاصة",
-      "show_character": true
-    },
-    {
-      "id": 28,
-      "text": "الزَّعِيمُ يَرْقُبُ خُطُوَاتِكَ خَوْفًا مِنْ أَنْ تَنْقَلِبَ عَلَيْهِ لِتَأْخُذَ مَكَانَهُ، وَالكَابُوهَاتُ يَتَرَبَّصُونَ بِكَ لِلصُّعُودِ بَدَلًا عَنْك، وَمُحَقِّقُو الحُكُومَةِ يَضَعُونَ رَأْسَكَ كَهَدَفٍ أَوَّلَ لِإِسْقَاطِ العَائِلَة.",
-      "query": "sniper crosshair targeting luxury car city street rain dark",
-      "shock": "محاصر من كل الجبهات"
-    },
-    {
-      "id": 29,
-      "text": "تَعِيشُ حَيَاةَ البَارَانُويَا المُطْلَقَة؛ لَا تَأْكُلُ فِي مَطْعَمٍ دُونَ أَنْ يَتَذَوَّقَ حَارِسُكَ الطَّعَام، وَتُغَيِّرُ مَسَارَ سَيَّارَتِكَ كُلَّ يَوْم؛ فَكُلُّ خُطْوَةٍ قَدْ تَكُونُ الأَخِيرَةَ قَبْلَ أَنْ تَفْقِدَ رُوحَك!",
-      "query": "bodyguards opening door luxury limousine convoy security armed",
-      "show_character": true
-    },
-    {
-      "id": 30,
-      "text": "المُسْتَوَى الخَامِس: الزَّعِيمُ الأَعْلَى؛ الدُّون أَوْ البُوس. لَقَدْ وَصَلْتَ إِلَى قِمَّةِ الهَرَم، وَتَرَبَّعْتَ عَلَى العَرْشِ الَّذِي يُرْعِبُ القَارَّةَ بِأَكْمَلِهَا!",
-      "query": "the godfather mafia boss sitting in grand dark chair throne ring",
-      "shock": "المستوى 5: الزعيم الأعلى (The Don)",
-      "show_character": true
-    },
-    {
-      "id": 31,
-      "text": "إِيمَاءَةٌ وَاحِدَةٌ مِنْ إِصْبَعِكَ كَفِيلَةٌ بِإِشْعَالِ حَرْبٍ تَمْحُو عَائِلَةً بِأَكْمَلِهَا، أَوْ إِعْدَامِ أَقْوَى رِجَالِ الأَعْمَال، أَوْ حَتَّى تَعْيِينِ عُمْدَةِ المَدِينَةِ مِنْ خَلْفِ السِّتَار.",
-      "query": "hand wearing ruby ring kissing ring respect loyalty mafia",
-      "shock": "سلطة مطلقة ونفوذ جبار"
-    },
-    {
-      "id": 32,
-      "text": "ثَرْوَتُكَ الشَّخْصِيَّةُ تُقَدَّرُ بِمِئَاتِ المَلَايِينِ مِنَ الدُّولَارَات؛ مَزَارِعُ فَاخِرَة، قُصُورٌ مَنِيعَة، وَمَطَاعِمُ سِيَاحِيَّةٌ فِي كُلِّ زَاوِيَة، وَالجَمِيعُ يَنْحَنُونَ لِتَقْبِيلِ خَاتَمِكَ طَلَبًا لِلرِّضَا.",
-      "query": "massive luxury mansion estate aerial view golden gates dark night",
-      "shock": "ثروة طائلة بالمليارات",
-      "show_character": true
-    },
-    {
-      "id": 33,
-      "text": "لَكِنَّ هُنَا تَظْهَرُ الحَقِيقَةُ السَّوْدَاءُ الَّتِي لَا تَعْرِضُهَا هُولِيوُود! حَيَاةُ الدُّون لَيْسَتْ حَيَاةَ مَلِكٍ مُنَعَّم، بَلْ هِيَ جَحِيمٌ مُقْبِضٌ مِنَ العُزْلَةِ القَاتِلَةِ وَالرُّعْبِ الَّذِي لَا يَهْدَأُ لَحْظَةً وَاحِدَة!",
-      "query": "lonely old mafia boss sitting alone dark window whiskey glass rain",
-      "shock": "حقيقة كابوس العزلة",
+      "text": "المُسْتَوَى الخَامِس: الزَّعِيمُ الأَعْلَى؛ الدُّون أَوْ البُوس.",
+      "image_prompt": "2D flat documentary illustration of an imposing godfather figure sitting on a grand leather throne chair holding a cigar in a dimly lit office, clean vector art",
+      "level": "المستوى 5: الدون (The Don)",
       "highlight": 3,
       "show_character": true
     },
     {
-      "id": 34,
-      "text": "أَنْتَ لَا تَسْتَطِيعُ الوُثُوقَ فِي كَائِنٍ حَيّ؛ لَا فِي أَصْدِقَاءِ طُفُولَتِك، وَلَا فِي حُرَّاسِكَ الشَّخْصِيِّين، وَلَا حَتَّى فِي أَقْرَبِ أَقْرِبَائِكَ الَّذِينَ يَنْتَظِرُونَ لَحْظَةَ ضَعْفِكَ لِيَغْرِسُوا خِنْجَرًا فِي ظَهْرِك!",
-      "query": "whispering conspiracy dark hallway shadow plotting treason",
-      "shock": "الطعنة تأتي من الأقرباء"
+      "id": 26,
+      "text": "إِيمَاءَةٌ مِنْ إِصْبَعِكَ تَمْحُو عَائِلَةً بِأَكْمَلِهَا مِنْ كَوْكَبِ الأَرْض.",
+      "image_prompt": "2D flat documentary illustration of a close up hand wearing an antique gold lion ring gesturing subtly, commanding massive power, vector illustration",
+      "shock": "سلطة مطلقة",
+      "show_character": false
     },
     {
-      "id": 35,
-      "text": "تَعِيشُ سَجِينًا فِي قَصْرِكَ المُحَصَّن؛ لَا تَنَامُ فِي نَفْسِ الغُرْفَةِ لَيْلَتَيْنِ مُتَتَالِيَتَيْن، لَا تَتَحَدَّثُ فِي أَيِّ هَاتِفٍ مَهْمَا حَدَث، وَتَرْتَجِفُ مَعَ كُلِّ صَوْتِ فِرَامِلِ سَيَّارَةٍ فِي اللَّيْلِ خَوْفًا مِنِ اقْتِحَامِ الإِفْ بِي آي أَوْ رَصَاصَاتِ الاغْتِيَال!",
-      "query": "vintage television radar surveillance monitors security guards dark",
-      "shock": "سجين القصر المحصن"
+      "id": 27,
+      "text": "ثَرْوَتُكَ الشَّخْصِيَّةُ تُقَدَّرُ بِمِئَاتِ المَلَايِينِ وَالقُصُورِ المَنِيعَة.",
+      "image_prompt": "2D flat documentary illustration of a massive gated neoclassical estate mansion at twilight with private guards, clean graphic novel style",
+      "show_character": false
     },
     {
-      "id": 36,
-      "text": "تَارِيخُ المَافْيَا يُؤَكِّدُ أَنَّ جَمِيعَ الزُّعَمَاءِ يَنْتَهُونَ بِطَرِيقَيْنِ لَا ثَالِثَ لَهُمَا: إِمَّا المَوْتُ غَدْرًا عَلَى رَصِيفِ مَطْعَمٍ إِيطَالِيّ، أَوْ التَّعَفُّنُ فِي زِنْزَانَةٍ ضَيِّقَةٍ حَتَّى نِهَايَةِ العُمْر! شَاهِدِ الحَلْقَةَ الكَامِلَةَ عَلَى قَنَاتِنَا لِتَكْتَشِفَ النِّهَايَةَ الكَامِلَة!",
-      "query": "prison cell bars slam dark corridor concrete shadow cinematic",
-      "shock": "الموت أو السجن المؤبد",
+      "id": 28,
+      "text": "لَكِنَّ الحَقِيقَةَ هِيَ كَابُوسُ العُزْلَةِ القَاتِلَة!".",
+      "image_prompt": "2D flat documentary illustration of an aged lonely mafia boss sitting in total dark shadow beside a large rainy window, looking empty and defeated, clean vector",
+      "shock": "جحيم العزلة",
+      "show_character": false
+    },
+    {
+      "id": 29,
+      "text": "لَا تَثِقُ فِي كَائِنٍ حَيّ، وَلَا تَنَامُ فِي نَفْسِ الغُرْفَةِ مَرَّتَيْن.",
+      "image_prompt": "2D flat documentary illustration of a paranoid mobster checking bedroom locks with a pistol under the pillow in a shadowy fortress, clean vector art",
       "show_character": true
     },
     {
-      "id": 37,
-      "text": "هَذِهِ هِيَ الدَّائِرَةُ الكَامِلَةُ لِهَرَمِ المَافْيَا الإِيطَالِيَّة؛ رِحْلَةٌ تَبْدَأُ مِنَ الإِهَانَةِ وَالخَوْفِ فِي الشَّوَارِع، وَتَنْتَهِي فِي قِمَّةِ العَرْشِ بِمَزِيدٍ مِنَ الرُّعْبِ وَالعُزْلَةِ القَاتِلَة.",
-      "query": "clock ticking time rewind cinematic mafia history photos black white",
-      "shock": "نهاية الوهم الدموي"
+      "id": 30,
+      "text": "وَمَصِيرُ جَمِيعِ الزُّعَمَاءِ هُوَ الاغْتِيَالُ أَوْ المَوْتُ خَلْفَ القُضْبَان!",
+      "image_prompt": "2D flat documentary illustration of a split scene: assassination chalk outline on a sidewalk versus cold dark prison cell iron bars, clean flat vector",
+      "shock": "الرصاص أو الزنزانة",
+      "show_character": false
     },
     {
-      "id": 38,
-      "text": "إِمْبِرَاطُورِيَّةٌ هَائِلَةٌ بُنِيَتْ عَلَى الدِّمَاءِ وَالجَرَائِم، لَكِنَّهَا لَمْ تَمْنَحْ صَانِعِيهَا سِوَى حَيَاةٍ خَالِيَةٍ مِنَ الأَمَان، وَمَصِيرٍ أَسْوَدَ كَتَبَهُ التَّارِيخُ بِحُرُوفٍ مِنْ نَار.",
-      "query": "dramatic cemetery tombstones marble crosses dark sunset fog",
-      "shock": "ثمن السلطة"
-    },
-    {
-      "id": 39,
-      "text": "وَالآن، بَعْدَ أَنْ خُضْتَ مَعَنَا تَفَاصِيلَ كُلِّ مُسْتَوًى فِي كُوزَا نُوسْتْرَا... لَوْ كُنْتَ هُنَاك، فِي أَيِّ مُسْتَوًى تَعْتَقِدُ أَنَّكَ كُنْتَ سَتَتَوَقَّفُ أَوْ تَنْجُو بِحَيَاتِكَ قَبْلَ فَوَاتِ الأَوَان؟",
-      "query": "man silhouette at crossroads sunset dramatic decision thinking",
-      "interactive": true,
+      "id": 31,
+      "text": "لَوْ كُنْتَ هُنَاك، فِي أَيِّ مُسْتَوًى كُنْتَ سَتَتَوَقَّفُ لِتَنْجُوَ بِحَيَاتِك؟",
+      "image_prompt": "2D flat documentary illustration of a silhouette standing at a dramatic crossroads under a stormy vintage sky, thinking deep, clean vector style",
+      "shock": "سؤال المشاهدين",
       "show_character": true
     },
     {
-      "id": 40,
-      "text": "شَارِكْنَا إِجَابَتَكَ بِصَرَاحَةٍ فِي التَّعْلِيقَاتِ الآن، وَلَا تَنْسَ الِاشْتِرَاكَ فِي القَنَاةِ وَتَفْعِيلَ جَرَسِ التَّنْبِيهَاتِ لِتُسَافِرَ مَعَنَا فِي رِحْلَتِنَا الوَثَائِقِيَّةِ القَادِمَة!",
-      "query": "cinematic subscribe button bell notification like and share",
-      "interactive": true,
-      "show_character": true
+      "id": 32,
+      "text": "اُكْتُبْ لَنَا إِجَابَتَكَ فِي التَّعْلِيقَات، وَاشْتَرِكْ فِي القَنَاةِ لِمُتَابَعَةِ المَزِيد!",
+      "image_prompt": "2D flat documentary illustration of a vintage typewriter and historical film reel with glowing golden bell notification symbol, clean graphic art",
+      "level": "اشترك للمزيد",
+      "show_character": false
     }
   ]
 }
