@@ -108,7 +108,8 @@ def main():
   "delete_files": []
 }}"""
 
-    resp = client.models.generate_content(model="gemini-2.5-pro", contents=prompt)
+    resp = client.models.generate_content(model="gemini-3.0-flash", contents=prompt)
+
     raw = resp.text.strip()
     if raw.startswith("```"):
         raw = raw.split("\n", 1)[1].rsplit("```", 1)[0].strip()
