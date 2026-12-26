@@ -18,28 +18,48 @@ import '@fontsource/cairo/latin-700.css';
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'};
 
-// خلفية الرسم التوضيحي المطابق مع حركة كاميرا ناعمة (Zoom & Pan)
+// خلفية الرسم التوضيحي مع دخول حركي سريع (Spring Pop) وتفاعل صوتي وتحريك كاميرا مستمر
 const SceneIllustration = ({sc}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const totalFrames = Math.max(1, sc.frames || 90);
+  const currentTime = f / fps;
 
-  // تنويع زوايا الكاميرا بين الجمل
+  // 1. دخول ديناميكي سريع (Spring Pop / Slide) خلال أول 0.3 ثانية (~9 إطارات)
+  const enterSpring = spring({
+    frame: f,
+    fps,
+    config: {damping: 14, mass: 0.7, stiffness: 180},
+  });
+  const popScale = interpolate(enterSpring, [0, 1], [1.08, 1.0], clamp);
+  const slideY = interpolate(enterSpring, [0, 1], [18, 0], clamp);
+
+  // 2. تحريك كاميرا مستمر طوال الجملة (Ken Burns: Zoom In / Pan)
   const mode = (sc.id || 1) % 4;
-  let zStart = 1.04, zEnd = 1.15, pXStart = -10, pXEnd = 10, pYStart = -5, pYEnd = 5;
+  let zStart = 1.0, zEnd = 1.12, pXStart = -8, pXEnd = 8, pYStart = -4, pYEnd = 4;
   if (mode === 1) {
-    zStart = 1.15; zEnd = 1.04; pXStart = 10; pXEnd = -10; pYStart = 5; pYEnd = -5;
+    zStart = 1.12; zEnd = 1.02; pXStart = 8; pXEnd = -8; pYStart = 4; pYEnd = -4;
   } else if (mode === 2) {
-    zStart = 1.06; zEnd = 1.18; pXStart = -15; pXEnd = 5; pYStart = 8; pYEnd = -6;
+    zStart = 1.02; zEnd = 1.15; pXStart = -12; pXEnd = 4; pYStart = 6; pYEnd = -4;
   } else if (mode === 3) {
-    zStart = 1.18; zEnd = 1.06; pXStart = 15; pXEnd = -5; pYStart = -6; pYEnd = 8;
+    zStart = 1.14; zEnd = 1.04; pXStart = 12; pXEnd = -4; pYStart = -5; pYEnd = 6;
   }
 
-  const scale = interpolate(f, [0, totalFrames], [zStart, zEnd], clamp);
+  const baseScale = interpolate(f, [0, totalFrames], [zStart, zEnd], clamp);
   const panX = interpolate(f, [0, totalFrames], [pXStart, pXEnd], clamp);
   const panY = interpolate(f, [0, totalFrames], [pYStart, pYEnd], clamp);
-  const fadeIn = interpolate(f, [0, 6], [0.75, 1], clamp);
 
+  // 3. تفاعل نبض ذروة الصوت (Audio-Reactive Pulse: Scale 1.00 to 1.03 وتوهج خفيف)
+  // نحسب ما إذا كان المعلق ينطق كلمة في الإطار الحالي مع نبض إيقاعي متزامن
+  const words = sc.words || [];
+  const isSpeaking = words.some(
+    (w) => currentTime >= w.s - 0.04 && currentTime <= w.e + 0.04
+  );
+  const pulseSin = Math.sin((f * Math.PI) / 6); // نبض دوري سريع مع ضربات الكلمات
+  const voicePulse = isSpeaking ? interpolate(pulseSin, [-1, 1], [1.0, 1.025]) : 1.0;
+  const glowBrightness = isSpeaking ? interpolate(pulseSin, [-1, 1], [1.0, 1.08]) : 1.0;
+
+  const finalScale = popScale * baseScale * voicePulse;
   const mediaSrc = sc.media || (sc.medias && sc.medias[0]) || null;
 
   return (
@@ -52,38 +72,50 @@ const SceneIllustration = ({sc}) => {
             width: '100%',
             height: '100%',
             objectFit: 'cover',
-            filter: 'contrast(1.12) brightness(0.92) saturate(1.1)',
-            transform: `scale(${scale}) translate(${panX}px, ${panY}px)`,
-            opacity: fadeIn,
+            filter: `contrast(1.15) brightness(${0.92 * glowBrightness}) saturate(1.12)`,
+            transform: `scale(${finalScale}) translate(${panX}px, ${panY + slideY}px)`,
+            transformOrigin: 'center center',
           }}
         />
       ) : (
         <AbsoluteFill
           style={{
-            background: 'radial-gradient(circle at center, #242b3b 0%, #0d111a 100%)',
+            background: 'radial-gradient(circle at center, #2b3345 0%, #111520 100%)',
           }}
         />
       )}
 
-      {/* ملمس ورقي ووثائقي خفيف يحاكي أسلوب المؤرخ الصغير */}
+      {/* توهج خفيف للإطار يتفاعل مع الصوت */}
+      {isSpeaking && (
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            boxShadow: 'inset 0 0 50px rgba(244, 162, 97, 0.18)',
+            pointerEvents: 'none',
+          }}
+        />
+      )}
+
+      {/* ملمس ورقي محبب ووثائقي */}
       <div
         style={{
           position: 'absolute',
           inset: 0,
           background:
-            'radial-gradient(circle at center, rgba(230, 215, 185, 0.04) 0%, rgba(10, 14, 22, 0.6) 100%)',
+            'radial-gradient(circle at center, rgba(245, 230, 200, 0.03) 0%, rgba(8, 12, 18, 0.55) 100%)',
           mixBlendMode: 'multiply',
           pointerEvents: 'none',
         }}
       />
 
-      {/* تدرج سينمائي لضمان وضوح النصوص والشخصية */}
+      {/* تدرج سينمائي لضمان وضوح وقراءة النصوص */}
       <div
         style={{
           position: 'absolute',
           inset: 0,
           background:
-            'linear-gradient(to top, rgba(5,7,12,0.92) 0%, rgba(5,7,12,0.15) 45%, rgba(5,7,12,0.65) 100%)',
+            'linear-gradient(to top, rgba(5,7,12,0.92) 0%, rgba(5,7,12,0.12) 45%, rgba(5,7,12,0.6) 100%)',
           pointerEvents: 'none',
         }}
       />
@@ -91,7 +123,7 @@ const SceneIllustration = ({sc}) => {
   );
 };
 
-// ظهور شخصية القناة الكرتونية بالشاص والوضعيات الست بنسبة 25% في يسار الشاشة
+// ظهور شخصية القناة بالشاص والوضعيات الست بنسبة 25% في يسار الشاشة
 const CharacterBadge = ({pose, tall}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -121,7 +153,7 @@ const CharacterBadge = ({pose, tall}) => {
   );
 };
 
-// تحديد وضعية الشخصية حسب المعنى الدرامي للجملة
+// تحديد وضعية الشخصية حسب المعنى الدرامي للقطة
 const pickCharacterPose = (sc, index) => {
   if (sc.character_pose) return sc.character_pose;
   const t = (sc.text || '').toLowerCase();
@@ -144,11 +176,11 @@ const pickCharacterPose = (sc, index) => {
   return poses[index % poses.length];
 };
 
-// شريط عنوان الفصل / المستوى والملاحظات البارزة (Chapter & Level Banner)
-const ChapterHeader = ({level, shock, date, tall}) => {
+// ملصق عنوان ورقي (White Sticker Badge) مع حواف بيضاء وظل ناعم بارز
+const PaperStickerHeader = ({level, shock, date, tall}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const pop = spring({frame: f, fps, config: {damping: 14}});
+  const pop = spring({frame: f, fps, config: {damping: 12, stiffness: 160}});
 
   const titleText = level || shock;
   if (!titleText && !date) return null;
@@ -158,49 +190,62 @@ const ChapterHeader = ({level, shock, date, tall}) => {
       dir="rtl"
       style={{
         position: 'absolute',
-        top: tall ? 90 : 45,
+        top: tall ? 85 : 45,
         right: tall ? 35 : 60,
-        transform: `scale(${pop})`,
+        transform: `scale(${pop}) rotate(-1.5deg)`,
         transformOrigin: 'top right',
-        background: 'rgba(12, 17, 28, 0.92)',
-        borderRight: '6px solid #e76f51',
-        borderTop: '1px solid rgba(244, 162, 97, 0.3)',
-        borderBottom: '1px solid rgba(244, 162, 97, 0.3)',
-        borderLeft: '1px solid rgba(244, 162, 97, 0.3)',
-        borderRadius: '14px',
-        padding: tall ? '14px 26px' : '10px 22px',
-        backdropFilter: 'blur(14px)',
-        boxShadow: '0 16px 36px rgba(0,0,0,0.7)',
+        background: '#ffffff',
+        border: '3px solid #f8f9fa',
+        borderRadius: '16px',
+        padding: tall ? '12px 28px' : '9px 24px',
+        boxShadow: '0 10px 25px rgba(0,0,0,0.35), 0 3px 8px rgba(0,0,0,0.22)',
         zIndex: 35,
         display: 'flex',
-        flexDirection: 'column',
-        gap: '4px',
+        alignItems: 'center',
+        gap: '12px',
       }}
     >
-      {titleText && (
-        <span
-          style={{
-            fontSize: tall ? 44 : 32,
-            fontWeight: 900,
-            color: '#f4a261',
-            textShadow: '0 2px 10px rgba(244,162,97,0.3)',
-            letterSpacing: '0.5px',
-          }}
-        >
-          {titleText}
-        </span>
-      )}
-      {date && (
-        <span
-          style={{
-            fontSize: tall ? 28 : 22,
-            fontWeight: 700,
-            color: '#e0e1dd',
-          }}
-        >
-          📅 {date}
-        </span>
-      )}
+      {/* شارة أيقونة صغيرة */}
+      <div
+        style={{
+          background: '#e76f51',
+          color: '#ffffff',
+          borderRadius: '8px',
+          padding: '2px 8px',
+          fontSize: tall ? 24 : 18,
+          fontWeight: 900,
+        }}
+      >
+        {shock ? '⚠️' : '📌'}
+      </div>
+
+      <div style={{display: 'flex', flexDirection: 'column'}}>
+        {titleText && (
+          <span
+            style={{
+              fontSize: tall ? 38 : 28,
+              fontWeight: 900,
+              color: '#1a1f2c',
+              lineHeight: 1.2,
+              letterSpacing: '-0.3px',
+            }}
+          >
+            {titleText}
+          </span>
+        )}
+        {date && (
+          <span
+            style={{
+              fontSize: tall ? 22 : 17,
+              fontWeight: 700,
+              color: '#6c757d',
+              marginTop: '2px',
+            }}
+          >
+            📅 {date}
+          </span>
+        )}
+      </div>
     </div>
   );
 };
@@ -221,7 +266,7 @@ const Captions = ({words, tall}) => {
         left: tall ? 35 : 330,
         right: 45,
         textAlign: 'center',
-        fontSize: tall ? 62 : 46,
+        fontSize: tall ? 60 : 45,
         fontWeight: 900,
         lineHeight: 1.45,
         color: '#ffffff',
@@ -237,9 +282,9 @@ const Captions = ({words, tall}) => {
             style={{
               color: isCurrent ? '#f4a261' : '#ffffff',
               display: 'inline-block',
-              transform: isCurrent ? 'scale(1.08)' : 'scale(1)',
+              transform: isCurrent ? 'scale(1.1)' : 'scale(1)',
               margin: '0 6px',
-              transition: 'transform 0.1s ease',
+              transition: 'transform 0.08s ease',
               textDecoration: isCurrent ? 'underline' : 'none',
               textUnderlineOffset: '6px',
             }}
@@ -271,7 +316,7 @@ export const Video = ({data, scenes}) => {
         const offset = from;
         from += sc.frames;
 
-        // ظهور الشخصية بنسبة 25% من الجمل (كل 4 جمل أو عند التحديد المباشر)
+        // ظهور شخصية القناة بالشاص بنسبة 25% (كل 4 لقطات أو بالتعيين)
         const showCharacter =
           sc.show_character !== undefined ? sc.show_character : index % 4 === 0;
 
@@ -280,7 +325,7 @@ export const Video = ({data, scenes}) => {
         return (
           <Sequence key={sc.id} from={offset} durationInFrames={sc.frames}>
             <SceneIllustration sc={sc} />
-            <ChapterHeader
+            <PaperStickerHeader
               level={sc.level}
               shock={sc.shock}
               date={sc.date}

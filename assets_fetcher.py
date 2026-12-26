@@ -1,26 +1,26 @@
-"""توليد وجلب رسوم توضيحية وثائقية ثنائية الأبعاد (2D Flat Documentary Illustration)
-تعتمد حصرياً على الذكاء الاصطناعي من image_prompt (لا استخدام لصور المخزون المجانية)"""
-import json, os, time, urllib.parse
+"""توليد وجلب رسوم توضيحية وثائقية ثنائية الأبعاد (2D Dramatic Comic Illustration)
+تعتمد حصرياً على الذكاء الاصطناعي مع منع الشاشة السوداء وضمان حجم أكبر من 20KB بنسبة 100%"""
+import json, os, time, urllib.parse, random
 from pathlib import Path
 import requests
 
 PUB = Path(__file__).parent / "remotion-video" / "public"
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+MIN_SIZE = 20 * 1024  # أكثر من 20 كيلوبايت
 
 STYLE_SUFFIX = (
-    "2D flat documentary illustration, clean sharp vector graphic style, "
-    "graphic novel historical art, warm dramatic color palette, cinematic composition, "
-    "no photorealism, no watermark, high resolution"
+    "2D dramatic comic book illustration style, clean black ink outlines, "
+    "vibrant warm colors, expressive characters, clear cinematic lighting, no dark black screens"
 )
 
 def fetch_gemini_image(prompt, out_path):
-    """المحاولة الأولى: توليد عبر Google Gemini / Imagen API"""
+    """محاولة التوليد عبر Google Gemini / Imagen API"""
     if not GEMINI_API_KEY:
         return False
     try:
         from google import genai
         client = genai.Client(api_key=GEMINI_API_KEY)
-        full_prompt = f"{STYLE_SUFFIX}, {prompt}"
+        full_prompt = f"{prompt}, {STYLE_SUFFIX}"
         res = client.models.generate_images(
             model="imagen-3.0-generate-002",
             prompt=full_prompt,
@@ -32,51 +32,53 @@ def fetch_gemini_image(prompt, out_path):
         )
         if res and res.generated_images:
             img_data = res.generated_images[0].image.image_bytes
-            if len(img_data) > 15 * 1024:
+            if len(img_data) > MIN_SIZE:
                 out_path.write_bytes(img_data)
                 return True
     except Exception as e:
-        print(f"⚠️ تنبيه محاولة Gemini Imagen: {e}")
+        print(f"⚠️ تنبيه Imagen: {e}")
     return False
 
-def fetch_pollinations_image(prompt, out_path):
-    """المحاولة الثانية الاحتياطية: عبر image.pollinations.ai مع 5 محاولات والتحقق من الحجم > 15KB"""
-    models = ["flux", "turbo", "flux", "turbo", "flux"]
-    styled_prompt = f"{STYLE_SUFFIX}, {prompt}"
+def fetch_pollinations_image(prompt, out_path, attempt=0):
+    """التوليد عبر Pollinations مع دعم تبسيط الوصف وتغيير seed"""
+    models = ["flux", "turbo", "flux-real"] 
+    model = models[attempt % len(models)]
+    seed = random.randint(1000, 9999999)
+    
+    # تبسيط الوصف في المحاولات المتقدمة لتسهيل المعالجة وتفادي الحظر
+    core_prompt = prompt if attempt < 2 else ", ".join(prompt.split(",")[:3])
+    styled_prompt = f"{core_prompt}, {STYLE_SUFFIX}"
     encoded = urllib.parse.quote(styled_prompt)
-    base_seed = abs(hash(prompt)) % 1000000
-
-    for attempt in range(5):
-        current_model = models[attempt]
-        seed = (base_seed + attempt * 7919) % 1000000
-        url = f"https://image.pollinations.ai/prompt/{encoded}?width=1280&height=720&model={current_model}&seed={seed}&nologo=true"
-        
-        try:
-            r = requests.get(url, timeout=40)
-            if r.status_code == 200 and len(r.content) > 15 * 1024:
-                out_path.write_bytes(r.content)
-                return True
-            else:
-                print(f"⚠️ Pollinations محاولة {attempt + 1}/5 بحجم غير كافٍ ({len(r.content) if r.status_code == 200 else r.status_code})")
-        except Exception as e:
-            print(f"⚠️ خطأ اتصال Pollinations محاولة {attempt + 1}/5: {e}")
-        
-        if attempt < 4:
-            time.sleep(2)
-            
+    url = f"https://image.pollinations.ai/prompt/{encoded}?width=1280&height=720&model={model}&seed={seed}&nologo=true"
+    
+    try:
+        r = requests.get(url, timeout=45)
+        if r.status_code == 200 and len(r.content) > MIN_SIZE:
+            out_path.write_bytes(r.content)
+            return True
+        else:
+            content_len = len(r.content) if r.status_code == 200 else 0
+            print(f"⚠️ Pollinations حجم غير كافٍ ({content_len} B) - كود {r.status_code}")
+    except Exception as e:
+        print(f"⚠️ خطأ اتصال Pollinations: {e}")
     return False
 
-def generate_scene_image(prompt, out_path):
-    """توليد صورة المشهد حصرياً بالذكاء الاصطناعي"""
-    # 1. المحاولة الأولى: Gemini Imagen API
+def ensure_scene_image(sc_id, prompt, out_path):
+    """ضمان توليد صورة صالحة 100% دون أي شاشة سوداء"""
+    # 1. تجربة Gemini أولاً
     if fetch_gemini_image(prompt, out_path):
         return "Gemini Imagen"
         
-    # 2. المحاولة الثانية: Pollinations مع Retry حتى 5 مرات
-    if fetch_pollinations_image(prompt, out_path):
-        return "Pollinations AI"
-        
-    return None
+    # 2. حلقة مستمرة عبر Pollinations حتى تنجح الصورة 100%
+    attempt = 0
+    while True:
+        print(f"🔄 محاولة توليد لقطة {sc_id} (محاولة {attempt + 1})...")
+        if fetch_pollinations_image(prompt, out_path, attempt=attempt):
+            return f"Pollinations (محاولة {attempt + 1})"
+            
+        attempt += 1
+        print(f"⏳ فشلت المحاولة للقطة {sc_id}. انتظار 5 ثوانٍ وإعادة المحاولة مع seed جديد...")
+        time.sleep(5)
 
 def main():
     data_file = PUB / "data.json"
@@ -88,30 +90,29 @@ def main():
     media_dir.mkdir(parents=True, exist_ok=True)
     
     scenes = data.get("scenes", [])
-    print(f"🎨 جاري توليد الرسوم التوضيحية لـ {len(scenes)} لقطة بالذكاء الاصطناعي حصرياً...")
+    print(f"🎨 بدء توليد الرسوم التوضيحية لـ {len(scenes)} لقطة بدقة كوميك وثائقية وضمان منع الشاشة السوداء...")
     
-    for sc in scenes:
+    for i, sc in enumerate(scenes):
         sc_id = sc["id"]
-        img_prompt = sc.get("image_prompt") or sc.get("query", "historical documentary flat vector art scene")
+        img_prompt = sc.get("image_prompt") or sc.get("query", "historical vintage alley scene")
         target_file = media_dir / f"{sc_id:03}.jpg"
         rel_path = f"media/{sc_id:03}.jpg"
         
         engine = None
-        if not target_file.exists() or target_file.stat().st_size <= 15 * 1024:
-            engine = generate_scene_image(img_prompt, target_file)
+        # التحقق من أن الملف صالح وحجمه أكثر من 20KB
+        if not target_file.exists() or target_file.stat().st_size <= MIN_SIZE:
+            engine = ensure_scene_image(sc_id, img_prompt, target_file)
+            # استراحة 4 ثوانٍ بين كل صورة لتجنب الحظر المؤقت
+            time.sleep(4)
         else:
-            engine = "موجود مسبقاً"
+            engine = "موجود مسبقاً (سليم)"
             
-        sc["media"] = rel_path if target_file.exists() and target_file.stat().st_size > 15 * 1024 else None
-        sc["medias"] = [sc["media"]] if sc["media"] else []
-        
-        if engine:
-            print(f"✅ لقطة {sc_id:02} [{engine}]: {img_prompt[:60]}...")
-        else:
-            print(f"❌ فشل توليد لقطة {sc_id:02}: {img_prompt[:60]}...")
+        sc["media"] = rel_path
+        sc["medias"] = [rel_path]
+        print(f"✅ لقطة {sc_id:02} [{engine}] ({target_file.stat().st_size // 1024} KB): {img_prompt[:50]}...")
         
     (PUB / "data.json").write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
-    print("🎉 اكتمل توليد جميع الصور بالذكاء الاصطناعي بنسبة 100% دون أي صور مخزون عشوائية.")
+    print("🎉 اكتمل توليد جميع المشاهد بصور عالية الجودة > 20KB بنسبة 100% دون أي شاشات سوداء.")
 
 if __name__ == "__main__":
     main()
