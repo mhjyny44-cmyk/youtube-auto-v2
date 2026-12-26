@@ -173,8 +173,9 @@ def main():
     subprocess.run(["git", "config", "pull.rebase", "false"], check=False)
     subprocess.run(["git", "add", "-A"], check=True)
     subprocess.run(["git", "commit", "-m", "Master update with Khaam Motion standards"], check=False)
-    subprocess.run(["git", "pull", "--no-rebase", "-X", "ours", "--no-edit"], check=False)
-    subprocess.run(["git", "push"], check=True)
+    
+    subprocess.run(["git", "push", "-f", "origin", "main"], check=True)
+    
 
     run_vid = result.get("run_video", True)
     if not run_vid:
