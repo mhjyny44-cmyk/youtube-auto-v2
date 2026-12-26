@@ -1,5 +1,5 @@
-"""توليد وجلب رسوم توضيحية وثائقية ثنائية الأبعاد (2D Dramatic Comic Illustration)
-تعتمد حصرياً على الذكاء الاصطناعي مع منع الشاشة السوداء وضمان حجم أكبر من 20KB بنسبة 100%"""
+"""توليد وجلب رسوم توضيحية كرتونية مضيئة وثابتة البطل (2D Cartoon Stickman Illustration)
+تعتمد حصرياً على الذكاء الاصطناعي مع منع الشاشة السوداء والصور المظلمة وضمان حجم أكبر من 20KB بنسبة 100%"""
 import json, os, time, urllib.parse, random
 from pathlib import Path
 import requests
@@ -8,10 +8,15 @@ PUB = Path(__file__).parent / "remotion-video" / "public"
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 MIN_SIZE = 20 * 1024  # أكثر من 20 كيلوبايت
 
-STYLE_SUFFIX = (
-    "2D dramatic comic book illustration style, clean black ink outlines, "
-    "vibrant warm colors, expressive characters, clear cinematic lighting, no dark black screens"
+STYLE_PREFIX = (
+    "2D cartoon stickman comic book illustration style like TeLoPintoFacil, "
+    "featuring a stickman protagonist with a round white head, red headband, and sleeveless white shirt, "
+    "thick clean black ink outlines, bright warm vibrant daytime colors, flat cel-shaded cartoon style, clear bright lighting"
 )
+STYLE_SUFFIX = "bright daytime illumination, clear bright scene, no dark scenes, no shadows, no night, no black background"
+
+def build_full_prompt(prompt):
+    return f"{STYLE_PREFIX}, {prompt}, {STYLE_SUFFIX}"
 
 def fetch_gemini_image(prompt, out_path):
     """محاولة التوليد عبر Google Gemini / Imagen API"""
@@ -20,7 +25,7 @@ def fetch_gemini_image(prompt, out_path):
     try:
         from google import genai
         client = genai.Client(api_key=GEMINI_API_KEY)
-        full_prompt = f"{prompt}, {STYLE_SUFFIX}"
+        full_prompt = build_full_prompt(prompt)
         res = client.models.generate_images(
             model="imagen-3.0-generate-002",
             prompt=full_prompt,
@@ -45,9 +50,8 @@ def fetch_pollinations_image(prompt, out_path, attempt=0):
     model = models[attempt % len(models)]
     seed = random.randint(1000, 9999999)
     
-    # تبسيط الوصف في المحاولات المتقدمة لتسهيل المعالجة وتفادي الحظر
     core_prompt = prompt if attempt < 2 else ", ".join(prompt.split(",")[:3])
-    styled_prompt = f"{core_prompt}, {STYLE_SUFFIX}"
+    styled_prompt = build_full_prompt(core_prompt)
     encoded = urllib.parse.quote(styled_prompt)
     url = f"https://image.pollinations.ai/prompt/{encoded}?width=1280&height=720&model={model}&seed={seed}&nologo=true"
     
@@ -64,12 +68,10 @@ def fetch_pollinations_image(prompt, out_path, attempt=0):
     return False
 
 def ensure_scene_image(sc_id, prompt, out_path):
-    """ضمان توليد صورة صالحة 100% دون أي شاشة سوداء"""
-    # 1. تجربة Gemini أولاً
+    """ضمان توليد صورة صالحة 100% دون أي شاشة سوداء أو مظلمة"""
     if fetch_gemini_image(prompt, out_path):
         return "Gemini Imagen"
         
-    # 2. حلقة مستمرة عبر Pollinations حتى تنجح الصورة 100%
     attempt = 0
     while True:
         print(f"🔄 محاولة توليد لقطة {sc_id} (محاولة {attempt + 1})...")
@@ -90,19 +92,17 @@ def main():
     media_dir.mkdir(parents=True, exist_ok=True)
     
     scenes = data.get("scenes", [])
-    print(f"🎨 بدء توليد الرسوم التوضيحية لـ {len(scenes)} لقطة بدقة كوميك وثائقية وضمان منع الشاشة السوداء...")
+    print(f"🎨 بدء توليد الرسوم التوضيحية المضيئة لـ {len(scenes)} لقطة وضمان ثبات البطل والأسلوب الكوميدي...")
     
     for i, sc in enumerate(scenes):
         sc_id = sc["id"]
-        img_prompt = sc.get("image_prompt") or sc.get("query", "historical vintage alley scene")
+        img_prompt = sc.get("image_prompt") or sc.get("query", "stickman hero in bright daytime scene")
         target_file = media_dir / f"{sc_id:03}.jpg"
         rel_path = f"media/{sc_id:03}.jpg"
         
         engine = None
-        # التحقق من أن الملف صالح وحجمه أكثر من 20KB
         if not target_file.exists() or target_file.stat().st_size <= MIN_SIZE:
             engine = ensure_scene_image(sc_id, img_prompt, target_file)
-            # استراحة 4 ثوانٍ بين كل صورة لتجنب الحظر المؤقت
             time.sleep(4)
         else:
             engine = "موجود مسبقاً (سليم)"
@@ -112,7 +112,7 @@ def main():
         print(f"✅ لقطة {sc_id:02} [{engine}] ({target_file.stat().st_size // 1024} KB): {img_prompt[:50]}...")
         
     (PUB / "data.json").write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
-    print("🎉 اكتمل توليد جميع المشاهد بصور عالية الجودة > 20KB بنسبة 100% دون أي شاشات سوداء.")
+    print("🎉 اكتمل توليد جميع المشاهد بصور عالية الجودة > 20KB بنسبة 100% دون أي شاشات سوداء أو مظلمة.")
 
 if __name__ == "__main__":
     main()

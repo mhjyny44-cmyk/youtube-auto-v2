@@ -1,93 +1,99 @@
 {
-  "title": "حياتك داخل كل مستوى في المافيا الإيطالية: المستوى 1 (الشريك)",
-  "description": "تجربة وثائقية غامرة تستعرض المستوى الأول في المافيا الإيطالية (الشريك - Associate) بأسلوب الرسوم التوضيحية الوثائقية.",
+  "title": "مغامرات البطل ذي العصابة الحمراء: التحدي الكرتوني الكبير",
+  "description": "مقطع اختبار وثائقي كرتوني مضيء يستعرض البطل ذي العصابة الحمراء في مواقف حماسية ومرحة.",
   "tags": [
-    "المافيا الإيطالية",
-    "كوزا نوسترا",
-    "المستوى الأول",
-    "وثائقي",
-    "المؤرخ الصغير"
+    "كوميك مضيء",
+    "ستيكمان",
+    "مغامرة كرتونية",
+    "العصابة الحمراء",
+    "اختبار المحرك"
   ],
-  "date": "1930",
   "scenes": [
     {
       "id": 1,
-      "text": "تَخَيَّلْ أَنَّكَ تَبْدَأُ مِنْ الصِّفْرِ فِي شَوَارِعِ نِيُويُورْك المُظْلِمَةِ عَامَ 1930.",
-      "image_prompt": "2D flat documentary illustration of a solitary vintage silhouette walking in dark rainy 1930s New York cobblestone alley, glowing street lamp, warm dramatic lighting, clean vector style",
-      "shock": "نيويورك 1930",
+      "text": "مَرْحَبًا بِكُمْ! أَنَا البَطَلُ ذُو العِصَابَةِ الحَمْرَاءِ، وَاليَوْمَ سَنَخُوضُ مَغَامَرَةً كَرْتُونِيَّةً مُذْهِلَة!",
+      "image_prompt": "stickman protagonist with round white head, red headband, sleeveless white shirt waving happily in a sunlit green park with bright blue sky and colorful flowers",
+      "center_word": "مغامرة جديدة!",
+      "level": "المغامرة الكرتونية",
       "show_character": true
     },
     {
       "id": 2,
-      "text": "عَالَمُ المَافْيَا الإِيطَالِيَّةِ لَا يَرْحَمُ الضُّعَفَاء، وَقَانُونُهُ الأَوَّلُ هُوَ البَقَاء.",
-      "image_prompt": "2D flat documentary illustration of shadowy mobsters in fedora hats standing at a vintage street corner under streetlights, clean vector art style, noir atmosphere",
+      "text": "بَدَأَتْ قِصَّتِي عِنْدَمَا قَرَّرْتُ بِنَاءَ أَسْرَعِ سَيَّارَةٍ كَرْتُونِيَّةٍ فِي العَالَمِ بِجُهْدِي الشَّخْصِيّ!",
+      "image_prompt": "stickman protagonist with round white head, red headband, sleeveless white shirt working in a bright sunny garage with tools, building a yellow sports car",
+      "center_word": "السيارة الخارقة!",
       "show_character": false
     },
     {
       "id": 3,
-      "text": "مَرْحَبًا بِكَ فِي كُوزَا نُوسْتْرَا، الإِمْبِرَاطُورِيَّةِ الَّتِي تَحْكُمُهَا عَائِلَاتُ الدَّم.",
-      "image_prompt": "2D flat documentary illustration of a grand antique mafia mansion entrance with heavy wrought iron gates and black vintage cars, warm cinematic lighting",
-      "level": "كوزا نوسترا",
-      "show_character": true
-    },
-    {
-      "id": 4,
-      "text": "المُسْتَوَى الأَوَّل: الشَّرِيكُ أَوِ الأَسُوشْيِيت، حَيْثُ يَبْدَأُ كُلُّ شَيْءٍ مِنَ القَاع.",
-      "image_prompt": "2D flat documentary illustration of a hierarchical pyramid diagram showing the lowest mafia rank highlighted in crimson gold, clean vector infographic art",
-      "level": "المستوى 1: الشريك (Associate)",
+      "text": "لَكِنَّ المُفَاجَأَةَ كَانَتْ عِنْدَمَا انْطَلَقَتِ المُنَوَّرَاتُ بِسُرْعَةٍ خَيَالِيَّةٍ لَمْ يَتَوَقَّعْهَا أَحَد!",
+      "image_prompt": "stickman protagonist with round white head, red headband, sleeveless white shirt driving a fast yellow cartoon racecar under bright blue skies on a sunny track",
+      "shock": "سرعة خيالية!",
+      "center_word": "سرعة خيالية!",
       "show_character": false
     },
     {
+      "id": 4,
+      "text": "وَفَجْأَةً ظَهَرَ عِمْلَاقٌ صَخْرِيٌّ مَرِحٌ يَسُدُّ الطَّرِيقَ وَيَطْلُبُ تَحَدِّيًا فِي اللَّعِب!",
+      "image_prompt": "stickman protagonist with round white head, red headband, sleeveless white shirt facing a friendly giant rock monster on a sunny brightly lit road",
+      "center_word": "تحدي العملاق!",
+      "show_character": true
+    },
+    {
       "id": 5,
-      "text": "فِي هَذِهِ المَرْحَلَة، أَنْتَ لَسْتَ عُضْوًا رَسْمِيًّا فِي العَائِلَةِ بَعْد.",
-      "image_prompt": "2D flat documentary illustration of an eager young Italian recruit standing outside a smoke-filled private mafia club door, clean graphic novel style",
+      "text": "فَكَّرْتُ بِسُرْعَةٍ وَاسْتَخْدَمْتُ الخُطَّةَ ب: قَفْزَةً اسْتِعْرَاضِيَّةً مُذْهِلَةً فَوْقَ العَوَائِق!",
+      "image_prompt": "stickman protagonist with round white head, red headband, sleeveless white shirt doing a high leap over obstacles in a bright colorful cartoon arena",
+      "center_word": "قفزة مذهلة!",
       "show_character": false
     },
     {
       "id": 6,
-      "text": "وَظِيفَتُكَ الأَسَاسِيَّةُ هِيَ تَنْفِيذُ أَقْذَرِ المَهَامِّ وَأَكْثَرِهَا خُطُورَةً فِي الشَّارِع.",
-      "image_prompt": "2D flat documentary illustration of two mob enforcers intimidating a shopkeeper in a dark vintage butcher shop, clean vector art, gritty documentary look",
-      "shock": "مهام الشارع الخطيرة",
-      "show_character": true
-    },
-    {
-      "id": 7,
-      "text": "جَمْعُ الإِتَاوَاتِ وَالدُّيُونِ بِالقُوَّةِ مِنَ المَتَاجِرِ المَرْعُوبَةِ فِي الحَيّ.",
-      "image_prompt": "2D flat documentary illustration of trembling hands handing over a thick brown money envelope across a wooden counter, clean vector style",
+      "text": "وَنَجَحَتِ الخُطَّةُ وَسَطَ تَصْفِيقِ وَرَقْصِ الجَمِيعِ فِي السَّاحَةِ المُضِيئَة!",
+      "image_prompt": "stickman protagonist with round white head, red headband, sleeveless white shirt celebrating victorious under bright confetti and sunshine",
+      "center_word": "نجاح باهر!",
       "show_character": false
     },
     {
+      "id": 7,
+      "text": "ثُمَّ انْتَقَلْنَا إِلَى البَحْثِ عَنِ الكَنْزِ الذَّهَبِيِّ المَفْقُودِ فِي جَزِيرَةِ الأُسْطُورَة!",
+      "image_prompt": "stickman protagonist with round white head, red headband, sleeveless white shirt examining a treasure map on a bright sunny tropical island beach",
+      "center_word": "جزيرة الكنز!",
+      "show_character": true
+    },
+    {
       "id": 8,
-      "text": "حِرَاسَةُ الشِّحْنَاتِ المُهَرَّبَةِ فِي المَوَانِئِ تَحْتَ جُنْحِ الظَّلَامِ وَالضَّبَاب.",
-      "image_prompt": "2D flat documentary illustration of a misty vintage harbor at midnight with crates and mobsters loading cargo onto trucks, atmospheric vector art",
+      "text": "وَعَثَرْنَا عَلَى صُنْدُوقِ مَجْوَهَرَاتٍ لَامِعٍ يَتَلأْلأُ تَحْتَ أَطْبَاقِ شَمْسِ الظَّهِيرَة!",
+      "image_prompt": "stickman protagonist with round white head, red headband, sleeveless white shirt opening a glowing golden chest filled with jewels on a sunlit beach",
+      "shock": "الكنز الذهبي!",
+      "center_word": "الكنز الذهبي!",
       "show_character": false
     },
     {
       "id": 9,
-      "text": "وَثَمَانُونَ بِالمِائَةِ مِنْ كُلِّ مَا تَجْمَعُهُ يَذْهَبُ مُبَاشَرَةً إِلَى جَيْبِ رَئِيسِك!",
-      "image_prompt": "2D flat documentary illustration of hands counting stacks of 1930s dollar bills, passing the lion share to a mob boss wearing gold cufflinks, clean vector art",
-      "shock": "80% لرئيسك!",
-      "show_character": true
-    },
-    {
-      "id": 10,
-      "text": "إِذَا وَقَعْتَ فِي قَبْضَةِ الشُّرْطَة، فَالقَانُونُ الصَّارِمُ هُوَ الصَّمْتُ المُطْلَق.",
-      "image_prompt": "2D flat documentary illustration of a harsh police interrogation room with a single overhead bulb illuminating a defiant young suspect, clean vector style",
-      "shock": "الصمت المطلق",
+      "text": "لَكِنَّ القِرْشَ الكَرْتُونِيَّ الوَدُودَ أَرَادَ مُشَارَكَتَنَا الضَّحِكَ وَالاِحْتِفَالَ بِالكَنْز!",
+      "image_prompt": "stickman protagonist with round white head, red headband, sleeveless white shirt laughing alongside a smiling blue cartoon shark near bright shallow waters",
+      "center_word": "صديق جديد!",
       "show_character": false
     },
     {
-      "id": 11,
-      "text": "وَلِإِثْبَاتِ وَلَائِكَ التَّامّ، يَطْلُبُونَ مِنْكَ تَنْفِيذَ أَوَّلِ عَمَلِيَّةِ تَصْفِيَةٍ دَمَوِيَّة.",
-      "image_prompt": "2D flat documentary illustration of a dark silhouette holding a gun in a rainy vintage alley doorway, cinematic tension, clean vector art",
-      "shock": "اختبار الدم والولاء",
+      "id": 10,
+      "text": "فَقَرَّرْنَا تَوْزِيعَ الهَدَايَا عَلَى كُلِّ سُكَّانِ القَرْيَةِ المُضِيئَةِ وَالمُبْهِجَة!",
+      "image_prompt": "stickman protagonist with round white head, red headband, sleeveless white shirt sharing gold coins and gifts with happy cartoon village residents under bright sunshine",
+      "center_word": "مشاركة الفرحة!",
       "show_character": true
     },
     {
+      "id": 11,
+      "text": "وَالآنَ أَصْبَحْتُ أُسْطُورَةَ السُّرْعَةِ وَالمَغَامَرَةِ فِي كُلِّ أَنْحَاءِ المَدِينَةِ الكَرْتُونِيَّة!",
+      "image_prompt": "stickman protagonist with round white head, red headband, sleeveless white shirt standing proudly on a podium in a bright colorful cartoon city",
+      "center_word": "بطل المدينة!",
+      "show_character": false
+    },
+    {
       "id": 12,
-      "text": "فَهَلْ كُنْتَ سَتَتَحَمَّلُ جَحِيمَ الشَّرِيكِ لِتَصِلَ إِلَى القِمَّةِ أَمْ سَتَنْسَحِبُ مُبَكِّرًا؟",
-      "image_prompt": "2D flat documentary illustration of a man standing at a dramatic crossroad in the city rain, looking up at looming skyscrapers, clean vector art",
-      "shock": "هل كنت ستصمد؟",
+      "text": "اشْتَرِكْ فِي القَنَاةِ وَانْضَمَّ لِمَغَامَرَتِنَا القَادِمَةِ المَلِيئَةِ بِالحَمَاسِ وَالمَرَح!",
+      "image_prompt": "stickman protagonist with round white head, red headband, sleeveless white shirt pointing at a big golden subscribe button in a bright cheerful room",
+      "center_word": "اشترك الآن!",
       "show_character": false
     }
   ]

@@ -18,14 +18,14 @@ import '@fontsource/cairo/latin-700.css';
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'};
 
-// خلفية الرسم التوضيحي مع دخول حركي سريع (Spring Pop) وتفاعل صوتي وتحريك كاميرا مستمر
-const SceneIllustration = ({sc}) => {
+// خلفية الرسم التوضيحي الكرتوني مع حركات كاميرا متناوبة ودخول مرن وتفاعل صوتي
+const SceneIllustration = ({sc, index}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const totalFrames = Math.max(1, sc.frames || 90);
   const currentTime = f / fps;
 
-  // 1. دخول ديناميكي سريع (Spring Pop / Slide) خلال أول 0.3 ثانية (~9 إطارات)
+  // 1. دخول ديناميكي سريع (Spring Pop) خلال أول 0.3 ثانية
   const enterSpring = spring({
     frame: f,
     fps,
@@ -34,28 +34,44 @@ const SceneIllustration = ({sc}) => {
   const popScale = interpolate(enterSpring, [0, 1], [1.08, 1.0], clamp);
   const slideY = interpolate(enterSpring, [0, 1], [18, 0], clamp);
 
-  // 2. تحريك كاميرا مستمر طوال الجملة (Ken Burns: Zoom In / Pan)
-  const mode = (sc.id || 1) % 4;
-  let zStart = 1.0, zEnd = 1.12, pXStart = -8, pXEnd = 8, pYStart = -4, pYEnd = 4;
-  if (mode === 1) {
-    zStart = 1.12; zEnd = 1.02; pXStart = 8; pXEnd = -8; pYStart = 4; pYEnd = -4;
+  // 2. تنويع حركات الكاميرا الـ 5 المبرمجة بحيث لا تتكرر حركتان متتاليتان
+  const mode = (index !== undefined ? index : (sc.id || 1) - 1) % 5;
+  let baseScale = 1.0;
+  let panX = 0;
+  let panY = 0;
+  let rotateDeg = 0;
+
+  if (mode === 0) {
+    // 1. تقريب ناعم (Zoom In) من 1.0 إلى 1.12
+    baseScale = interpolate(f, [0, totalFrames], [1.0, 1.12], clamp);
+  } else if (mode === 1) {
+    // 2. تبعيد كاشف (Zoom Out) من 1.14 إلى 1.0
+    baseScale = interpolate(f, [0, totalFrames], [1.14, 1.0], clamp);
   } else if (mode === 2) {
-    zStart = 1.02; zEnd = 1.15; pXStart = -12; pXEnd = 4; pYStart = 6; pYEnd = -4;
+    // 3. تحريك أفقي (Pan Left / Right) مع تكبير 1.08 لتجنب الحواف السوداء
+    baseScale = 1.08;
+    const isEven = index % 2 === 0;
+    panX = interpolate(f, [0, totalFrames], isEven ? [-22, 22] : [22, -22], clamp);
   } else if (mode === 3) {
-    zStart = 1.14; zEnd = 1.04; pXStart = 12; pXEnd = -4; pYStart = -5; pYEnd = 6;
+    // 4. دفعة صدمة سريعة (Impact Punch) من 1.12 إلى 1.02 في أول 0.25 ثانية (~8 إطارات)
+    const punchFrames = Math.min(8, totalFrames);
+    if (f <= punchFrames) {
+      baseScale = interpolate(f, [0, punchFrames], [1.12, 1.02], clamp);
+    } else {
+      baseScale = interpolate(f, [punchFrames, totalFrames], [1.02, 1.06], clamp);
+    }
+  } else if (mode === 4) {
+    // 5. انجراف مائل خفيف (Subtle Tilt Drift) بزاوية -1.5 إلى +1.5 درجة
+    baseScale = 1.06;
+    rotateDeg = interpolate(f, [0, totalFrames], [-1.5, 1.5], clamp);
   }
 
-  const baseScale = interpolate(f, [0, totalFrames], [zStart, zEnd], clamp);
-  const panX = interpolate(f, [0, totalFrames], [pXStart, pXEnd], clamp);
-  const panY = interpolate(f, [0, totalFrames], [pYStart, pYEnd], clamp);
-
-  // 3. تفاعل نبض ذروة الصوت (Audio-Reactive Pulse: Scale 1.00 to 1.03 وتوهج خفيف)
-  // نحسب ما إذا كان المعلق ينطق كلمة في الإطار الحالي مع نبض إيقاعي متزامن
+  // 3. تفاعل نبض ذروة الصوت (Audio-Reactive Pulse)
   const words = sc.words || [];
   const isSpeaking = words.some(
     (w) => currentTime >= w.s - 0.04 && currentTime <= w.e + 0.04
   );
-  const pulseSin = Math.sin((f * Math.PI) / 6); // نبض دوري سريع مع ضربات الكلمات
+  const pulseSin = Math.sin((f * Math.PI) / 6);
   const voicePulse = isSpeaking ? interpolate(pulseSin, [-1, 1], [1.0, 1.025]) : 1.0;
   const glowBrightness = isSpeaking ? interpolate(pulseSin, [-1, 1], [1.0, 1.08]) : 1.0;
 
@@ -63,7 +79,7 @@ const SceneIllustration = ({sc}) => {
   const mediaSrc = sc.media || (sc.medias && sc.medias[0]) || null;
 
   return (
-    <AbsoluteFill style={{overflow: 'hidden', background: '#0e1117'}}>
+    <AbsoluteFill style={{overflow: 'hidden', background: '#fffbeb'}}>
       {mediaSrc ? (
         <Img
           key={mediaSrc}
@@ -72,50 +88,38 @@ const SceneIllustration = ({sc}) => {
             width: '100%',
             height: '100%',
             objectFit: 'cover',
-            filter: `contrast(1.15) brightness(${0.92 * glowBrightness}) saturate(1.12)`,
-            transform: `scale(${finalScale}) translate(${panX}px, ${panY + slideY}px)`,
+            filter: `contrast(1.08) brightness(${1.0 * glowBrightness}) saturate(1.15)`,
+            transform: `scale(${finalScale}) translate(${panX}px, ${panY + slideY}px) rotate(${rotateDeg}deg)`,
             transformOrigin: 'center center',
           }}
         />
       ) : (
         <AbsoluteFill
           style={{
-            background: 'radial-gradient(circle at center, #2b3345 0%, #111520 100%)',
+            background: 'radial-gradient(circle at center, #fef08a 0%, #fde047 100%)',
           }}
         />
       )}
 
-      {/* توهج خفيف للإطار يتفاعل مع الصوت */}
+      {/* توهج ضوئي مبهج يتفاعل مع الصوت */}
       {isSpeaking && (
         <div
           style={{
             position: 'absolute',
             inset: 0,
-            boxShadow: 'inset 0 0 50px rgba(244, 162, 97, 0.18)',
+            boxShadow: 'inset 0 0 45px rgba(255, 183, 3, 0.25)',
             pointerEvents: 'none',
           }}
         />
       )}
 
-      {/* ملمس ورقي محبب ووثائقي */}
+      {/* تدرج سينمائي لطيف لضمان وضوح قراءة النصوص مع عدم إظلام المشهد */}
       <div
         style={{
           position: 'absolute',
           inset: 0,
           background:
-            'radial-gradient(circle at center, rgba(245, 230, 200, 0.03) 0%, rgba(8, 12, 18, 0.55) 100%)',
-          mixBlendMode: 'multiply',
-          pointerEvents: 'none',
-        }}
-      />
-
-      {/* تدرج سينمائي لضمان وضوح وقراءة النصوص */}
-      <div
-        style={{
-          position: 'absolute',
-          inset: 0,
-          background:
-            'linear-gradient(to top, rgba(5,7,12,0.92) 0%, rgba(5,7,12,0.12) 45%, rgba(5,7,12,0.6) 100%)',
+            'linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.05) 45%, rgba(0,0,0,0.3) 100%)',
           pointerEvents: 'none',
         }}
       />
@@ -123,7 +127,53 @@ const SceneIllustration = ({sc}) => {
   );
 };
 
-// ظهور شخصية القناة بالشاص والوضعيات الست بنسبة 25% في يسار الشاشة
+// كلمة التأثير المركزية الكبيرة (Center Impact Word)
+const CenterImpactWord = ({sc, tall}) => {
+  const f = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const word = sc.center_word || sc.shock;
+  if (!word) return null;
+
+  const pop = spring({
+    frame: f,
+    fps,
+    config: {damping: 10, mass: 0.5, stiffness: 200},
+  });
+
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        top: '42%',
+        left: '50%',
+        transform: `translate(-50%, -50%) scale(${pop})`,
+        zIndex: 38,
+        textAlign: 'center',
+        pointerEvents: 'none',
+        width: '90%',
+      }}
+    >
+      <span
+        style={{
+          fontFamily: 'Cairo, sans-serif',
+          fontSize: tall ? 72 : 60,
+          fontWeight: 900,
+          color: '#ffb703',
+          WebkitTextStroke: '3px #000000',
+          textShadow: '0 8px 24px rgba(0,0,0,0.9), 4px 4px 0px #000, -4px -4px 0px #000, 4px -4px 0px #000, -4px 4px 0px #000',
+          display: 'inline-block',
+          padding: '6px 20px',
+          letterSpacing: '1px',
+          lineHeight: 1.2,
+        }}
+      >
+        {word}
+      </span>
+    </div>
+  );
+};
+
+// ظهور شخصية القناة بالشاص بنسبة 25% في يسار الشاشة
 const CharacterBadge = ({pose, tall}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -153,36 +203,35 @@ const CharacterBadge = ({pose, tall}) => {
   );
 };
 
-// تحديد وضعية الشخصية حسب المعنى الدرامي للقطة
 const pickCharacterPose = (sc, index) => {
   if (sc.character_pose) return sc.character_pose;
   const t = (sc.text || '').toLowerCase();
-  if (sc.shock || t.includes('صدم') || t.includes('مليار') || t.includes('رصاص') || t.includes('حرق')) {
+  if (sc.shock || t.includes('صدم') || t.includes('مفاجأة') || t.includes('سرعة')) {
     return 'char_shock.png';
   }
-  if (t.includes('غضب') || t.includes('حرب') || t.includes('قتل') || t.includes('جحيم') || t.includes('إعدام')) {
+  if (t.includes('غضب') || t.includes('عملاق') || t.includes('تحدي')) {
     return 'char_angry.png';
   }
-  if (t.includes('كيف') || t.includes('ماذا') || t.includes('تفكير') || t.includes('سؤال') || t.includes('هل')) {
+  if (t.includes('كيف') || t.includes('فكرت') || t.includes('سؤال')) {
     return 'char_think.png';
   }
-  if (sc.date || sc.level || t.includes('هنا') || t.includes('انظر') || t.includes('المستوى')) {
+  if (sc.date || sc.level || t.includes('مرحبا') || t.includes('انظر')) {
     return 'char_point.png';
   }
-  if (t.includes('شرح') || t.includes('أدرك') || t.includes('قانون') || t.includes('حقيقة')) {
+  if (t.includes('خطة') || t.includes('نجح') || t.includes('بطل')) {
     return 'char_explain.png';
   }
   const poses = ['character.png', 'char_point.png', 'char_shock.png', 'char_think.png', 'char_angry.png', 'char_explain.png'];
   return poses[index % poses.length];
 };
 
-// ملصق عنوان ورقي (White Sticker Badge) مع حواف بيضاء وظل ناعم بارز
+// بطاقة العنوان أعلى الشاشة بتصميم ملصق ورقي أبيض (White Sticker Badge)
 const PaperStickerHeader = ({level, shock, date, tall}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const pop = spring({frame: f, fps, config: {damping: 12, stiffness: 160}});
 
-  const titleText = level || shock;
+  const titleText = level || (shock && !level ? shock : null);
   if (!titleText && !date) return null;
 
   return (
@@ -195,9 +244,9 @@ const PaperStickerHeader = ({level, shock, date, tall}) => {
         transform: `scale(${pop}) rotate(-1.5deg)`,
         transformOrigin: 'top right',
         background: '#ffffff',
-        border: '3px solid #f8f9fa',
+        border: '4px solid #ffffff',
         borderRadius: '16px',
-        padding: tall ? '12px 28px' : '9px 24px',
+        padding: tall ? '10px 24px' : '8px 20px',
         boxShadow: '0 10px 25px rgba(0,0,0,0.35), 0 3px 8px rgba(0,0,0,0.22)',
         zIndex: 35,
         display: 'flex',
@@ -205,29 +254,27 @@ const PaperStickerHeader = ({level, shock, date, tall}) => {
         gap: '12px',
       }}
     >
-      {/* شارة أيقونة صغيرة */}
       <div
         style={{
-          background: '#e76f51',
-          color: '#ffffff',
+          background: '#ffb703',
+          color: '#000000',
           borderRadius: '8px',
           padding: '2px 8px',
-          fontSize: tall ? 24 : 18,
+          fontSize: tall ? 22 : 18,
           fontWeight: 900,
         }}
       >
-        {shock ? '⚠️' : '📌'}
+        📌
       </div>
 
       <div style={{display: 'flex', flexDirection: 'column'}}>
         {titleText && (
           <span
             style={{
-              fontSize: tall ? 38 : 28,
+              fontSize: tall ? 34 : 26,
               fontWeight: 900,
               color: '#1a1f2c',
               lineHeight: 1.2,
-              letterSpacing: '-0.3px',
             }}
           >
             {titleText}
@@ -236,9 +283,9 @@ const PaperStickerHeader = ({level, shock, date, tall}) => {
         {date && (
           <span
             style={{
-              fontSize: tall ? 22 : 17,
+              fontSize: tall ? 20 : 16,
               fontWeight: 700,
-              color: '#6c757d',
+              color: '#555555',
               marginTop: '2px',
             }}
           >
@@ -250,7 +297,7 @@ const PaperStickerHeader = ({level, shock, date, tall}) => {
   );
 };
 
-// شريط الكلمات المنطوقة (Captions) المتصل والمتزامن بدقة
+// شريط الكلمات المنطوقة (Captions)
 const Captions = ({words, tall}) => {
   const t = useCurrentFrame() / useVideoConfig().fps;
   const size = tall ? 5 : 7;
@@ -280,9 +327,9 @@ const Captions = ({words, tall}) => {
           <span
             key={start + i}
             style={{
-              color: isCurrent ? '#f4a261' : '#ffffff',
+              color: isCurrent ? '#ffb703' : '#ffffff',
               display: 'inline-block',
-              transform: isCurrent ? 'scale(1.1)' : 'scale(1)',
+              transform: isCurrent ? 'scale(1.12)' : 'scale(1)',
               margin: '0 6px',
               transition: 'transform 0.08s ease',
               textDecoration: isCurrent ? 'underline' : 'none',
@@ -316,7 +363,7 @@ export const Video = ({data, scenes}) => {
         const offset = from;
         from += sc.frames;
 
-        // ظهور شخصية القناة بالشاص بنسبة 25% (كل 4 لقطات أو بالتعيين)
+        // ظهور شخصية القناة بالشاص بنسبة 25% (كل 4 لقطات)
         const showCharacter =
           sc.show_character !== undefined ? sc.show_character : index % 4 === 0;
 
@@ -324,13 +371,14 @@ export const Video = ({data, scenes}) => {
 
         return (
           <Sequence key={sc.id} from={offset} durationInFrames={sc.frames}>
-            <SceneIllustration sc={sc} />
+            <SceneIllustration sc={sc} index={index} />
             <PaperStickerHeader
               level={sc.level}
               shock={sc.shock}
               date={sc.date}
               tall={tall}
             />
+            <CenterImpactWord sc={sc} tall={tall} />
             {showCharacter && <CharacterBadge pose={pose} tall={tall} />}
             <Captions words={sc.words || []} tall={tall} />
             {sc.audio && <Audio src={staticFile(sc.audio)} />}
