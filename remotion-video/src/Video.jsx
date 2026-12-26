@@ -19,7 +19,7 @@ import '@fontsource/cairo/latin-700.css';
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'};
 
-// شريط التوثيق الوثائقي لكاميرات أجساد الشرطة (REC • BODYCAM)
+// شريط توثيق الكاميرا الواقعي (REC • BODYCAM)
 const BodycamOverlay = () => {
   const frame = useCurrentFrame();
   const blink = Math.floor(frame / 15) % 2 === 0;
@@ -27,22 +27,22 @@ const BodycamOverlay = () => {
     <div
       style={{
         position: 'absolute',
-        top: 45,
-        left: 50,
-        zIndex: 35,
+        top: 40,
+        left: 45,
+        zIndex: 45,
         display: 'flex',
         alignItems: 'center',
         gap: '10px',
-        background: 'rgba(0, 0, 0, 0.65)',
+        background: 'rgba(0, 0, 0, 0.70)',
         padding: '8px 16px',
         borderRadius: '8px',
         border: '1px solid rgba(255, 255, 255, 0.25)',
         color: '#ffffff',
         fontFamily: 'monospace, sans-serif',
-        fontSize: '22px',
+        fontSize: '20px',
         fontWeight: 'bold',
         letterSpacing: '2px',
-        boxShadow: '0 4px 12px rgba(0,0,0,0.5)',
+        boxShadow: '0 4px 14px rgba(0,0,0,0.6)',
       }}
     >
       <div
@@ -50,9 +50,9 @@ const BodycamOverlay = () => {
           width: '14px',
           height: '14px',
           borderRadius: '50%',
-          backgroundColor: '#ff0000',
-          opacity: blink ? 1 : 0.25,
-          boxShadow: blink ? '0 0 10px #ff0000' : 'none',
+          backgroundColor: '#ff1e1e',
+          opacity: blink ? 1 : 0.2,
+          boxShadow: blink ? '0 0 10px #ff1e1e' : 'none',
         }}
       />
       <span>REC • BODYCAM</span>
@@ -60,36 +60,35 @@ const BodycamOverlay = () => {
   );
 };
 
-// عرض مقاطع فيديو الشرطة الحقيقية بملء الشاشة مع حركات الكاميرا الكودية
+// حركة الكاميرا المتغيرة وفق معيار موشن خام (P4: Zoom/Pan/Drift)
 const SceneIllustration = ({sc, index}) => {
   const f = useCurrentFrame();
-  const {fps} = useVideoConfig();
   const totalFrames = Math.max(1, sc.frames || 90);
-
-  const mode = (index !== undefined ? index : (sc.id || 1) - 1) % 5;
+  const mode = (index !== undefined ? index : 0) % 4;
+  
   let baseScale = 1.0;
   let panX = 0;
   let panY = 0;
 
   if (mode === 0) {
-    baseScale = interpolate(f, [0, totalFrames], [1.0, 1.10], clamp);
+    // Zoom-in تدريجي
+    baseScale = interpolate(f, [0, totalFrames], [1.0, 1.12], clamp);
   } else if (mode === 1) {
-    baseScale = interpolate(f, [0, totalFrames], [1.12, 1.0], clamp);
+    // Zoom-out تدريجي
+    baseScale = interpolate(f, [0, totalFrames], [1.14, 1.02], clamp);
   } else if (mode === 2) {
-    baseScale = 1.06;
-    const isEven = index % 2 === 0;
-    panX = interpolate(f, [0, totalFrames], isEven ? [-15, 15] : [15, -15], clamp);
-  } else if (mode === 3) {
-    const punchFrames = Math.min(8, totalFrames);
-    baseScale = f <= punchFrames ? interpolate(f, [0, punchFrames], [1.1, 1.02], clamp) : 1.04;
-  } else if (mode === 4) {
-    baseScale = 1.05;
+    // Pan أفقي سلس
+    baseScale = 1.08;
+    panX = interpolate(f, [0, totalFrames], [-20, 20], clamp);
+  } else {
+    // Punch-in سريع ثم ثبات سينمائي
+    baseScale = f < 10 ? interpolate(f, [0, 10], [1.15, 1.05], clamp) : 1.05;
   }
 
   const mediaSrc = sc.media || (sc.medias && sc.medias[0]) || null;
 
   return (
-    <AbsoluteFill style={{overflow: 'hidden', background: '#000000'}}>
+    <AbsoluteFill style={{overflow: 'hidden', background: '#05070a'}}>
       {mediaSrc ? (
         <OffthreadVideo
           key={mediaSrc}
@@ -103,16 +102,16 @@ const SceneIllustration = ({sc, index}) => {
           muted
         />
       ) : (
-        <AbsoluteFill style={{background: '#111827'}} />
+        <AbsoluteFill style={{background: '#0d131f'}} />
       )}
 
-      {/* تدرج سينمائي لطيف لضمان وضوح النصوص */}
+      {/* تدرج سينمائي لحماية وضوح النصوص والتيبوغرافيا العربية */}
       <div
         style={{
           position: 'absolute',
           inset: 0,
           background:
-            'linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.4) 100%)',
+            'linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.5) 100%)',
           pointerEvents: 'none',
         }}
       />
@@ -120,7 +119,7 @@ const SceneIllustration = ({sc, index}) => {
   );
 };
 
-// كلمة التأثير المركزية الكبيرة (Center Impact Word)
+// كلمة التأثير المركزية (Center Impact Word) لحظات الذروة والمفاجأة
 const CenterImpactWord = ({sc, tall}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -130,17 +129,18 @@ const CenterImpactWord = ({sc, tall}) => {
   const pop = spring({
     frame: f,
     fps,
-    config: {damping: 10, mass: 0.5, stiffness: 200},
+    config: {damping: 10, mass: 0.5, stiffness: 220},
   });
 
   return (
     <div
+      dir="rtl"
       style={{
         position: 'absolute',
-        top: '42%',
+        top: '40%',
         left: '50%',
         transform: `translate(-50%, -50%) scale(${pop})`,
-        zIndex: 38,
+        zIndex: 40,
         textAlign: 'center',
         pointerEvents: 'none',
         width: '90%',
@@ -149,15 +149,14 @@ const CenterImpactWord = ({sc, tall}) => {
       <span
         style={{
           fontFamily: 'Cairo, sans-serif',
-          fontSize: tall ? 72 : 60,
+          fontSize: tall ? 68 : 56,
           fontWeight: 900,
-          color: '#ffb703',
+          color: '#ffc300',
           WebkitTextStroke: '3px #000000',
-          textShadow: '0 8px 24px rgba(0,0,0,0.9), 4px 4px 0px #000, -4px -4px 0px #000',
+          textShadow: '0 8px 30px rgba(0,0,0,0.95), 4px 4px 0px #000, -4px -4px 0px #000',
           display: 'inline-block',
           padding: '6px 20px',
-          letterSpacing: '1px',
-          lineHeight: 1.2,
+          lineHeight: 1.25,
         }}
       >
         {word}
@@ -166,25 +165,25 @@ const CenterImpactWord = ({sc, tall}) => {
   );
 };
 
-// ظهور شخصية القناة بالشاص بنسبة 25% في يسار الشاشة
+// حضور شخصية القناة بالشاص بنسبة 25% مع ارتداد وانبثاق متناسق
 const CharacterBadge = ({pose, tall}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const enter = spring({frame: f, fps, config: {damping: 12, mass: 0.6}});
-  const floatY = Math.sin(f / 12) * 6;
-  const width = tall ? 380 : 310;
+  const floatY = Math.sin(f / 12) * 5;
+  const width = tall ? 380 : 320;
 
   return (
     <div
       style={{
         position: 'absolute',
-        left: tall ? 30 : 50,
-        bottom: tall ? 280 : 40,
+        left: tall ? 30 : 60,
+        bottom: tall ? 260 : 40,
         width,
-        transform: `translateY(${(1 - enter) * 140 + floatY}px) scale(${enter})`,
+        transform: `translateY(${(1 - enter) * 120 + floatY}px) scale(${enter})`,
         transformOrigin: 'bottom left',
-        zIndex: 40,
-        filter: 'drop-shadow(0 14px 28px rgba(0,0,0,0.85))',
+        zIndex: 42,
+        filter: 'drop-shadow(0 16px 30px rgba(0,0,0,0.9))',
         pointerEvents: 'none',
       }}
     >
@@ -196,54 +195,37 @@ const CharacterBadge = ({pose, tall}) => {
   );
 };
 
-const pickCharacterPose = (sc, index) => {
-  if (sc.character_pose) return sc.character_pose;
-  const t = (sc.text || '').toLowerCase();
-  if (sc.shock || t.includes('صدم') || t.includes('مفاجأة') || t.includes('سرعة')) {
-    return 'char_shock.png';
-  }
-  if (t.includes('غضب') || t.includes('تحدي') || t.includes('خطر')) {
-    return 'char_angry.png';
-  }
-  if (t.includes('كيف') || t.includes('فكرت') || t.includes('سؤال')) {
-    return 'char_think.png';
-  }
-  const poses = ['character.png', 'char_point.png', 'char_shock.png', 'char_think.png', 'char_angry.png', 'char_explain.png'];
-  return poses[index % poses.length];
-};
-
-// بطاقة العنوان أعلى اليمين (White Sticker Badge)
-const PaperStickerHeader = ({level, shock, date, tall}) => {
+// بطاقة العنوان بالأعلى (Sticker Badge)
+const PaperStickerHeader = ({level, shock, tall}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const pop = spring({frame: f, fps, config: {damping: 12, stiffness: 160}});
+  const pop = spring({frame: f, fps, config: {damping: 12, stiffness: 180}});
 
-  const titleText = level || (shock && !level ? shock : null);
-  if (!titleText && !date) return null;
+  const titleText = level || shock || null;
+  if (!titleText) return null;
 
   return (
     <div
       dir="rtl"
       style={{
         position: 'absolute',
-        top: tall ? 85 : 45,
-        right: tall ? 35 : 60,
-        transform: `scale(${pop}) rotate(-1.5deg)`,
+        top: tall ? 80 : 40,
+        right: tall ? 30 : 50,
+        transform: `scale(${pop}) rotate(-1deg)`,
         transformOrigin: 'top right',
         background: '#ffffff',
-        border: '4px solid #ffffff',
-        borderRadius: '16px',
-        padding: tall ? '10px 24px' : '8px 20px',
-        boxShadow: '0 10px 25px rgba(0,0,0,0.35), 0 3px 8px rgba(0,0,0,0.22)',
-        zIndex: 35,
+        borderRadius: '14px',
+        padding: tall ? '10px 22px' : '8px 18px',
+        boxShadow: '0 12px 28px rgba(0,0,0,0.45)',
+        zIndex: 44,
         display: 'flex',
         alignItems: 'center',
-        gap: '12px',
+        gap: '10px',
       }}
     >
       <div
         style={{
-          background: '#e63946',
+          background: '#d90429',
           color: '#ffffff',
           borderRadius: '8px',
           padding: '2px 8px',
@@ -253,62 +235,89 @@ const PaperStickerHeader = ({level, shock, date, tall}) => {
       >
         🚨
       </div>
-
-      <div style={{display: 'flex', flexDirection: 'column'}}>
-        {titleText && (
-          <span
-            style={{
-              fontSize: tall ? 34 : 26,
-              fontWeight: 900,
-              color: '#1a1f2c',
-              lineHeight: 1.2,
-            }}
-          >
-            {titleText}
-          </span>
-        )}
-      </div>
+      <span
+        style={{
+          fontSize: tall ? 30 : 24,
+          fontWeight: 900,
+          color: '#111827',
+          fontFamily: 'Cairo, sans-serif',
+        }}
+      >
+        {titleText}
+      </span>
     </div>
   );
 };
 
-// شريط الكلمات المنطوقة (Captions)
-const Captions = ({words, tall}) => {
-  const t = useCurrentFrame() / useVideoConfig().fps;
-  const size = tall ? 5 : 7;
-  let now = words.findIndex((w, i) => !words[i + 1] || t < words[i + 1].s);
-  const start = Math.floor(Math.max(now, 0) / size) * size;
+// الكابشن المضيء كلمة بكلمة (Word-Lit Caption Composition)
+// يظهر كامل الجملة خافتة، ويضيء الكلمة المنطوقة بدقة عند نطقها
+const WordLitCaption = ({words, tall}) => {
+  const f = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const currentTime = f / fps;
+
+  if (!words || words.length === 0) return null;
+
+  // تقسيم الكلمات لمجموعات مقروءة تتناسب مع مساحة العرض
+  const wordsPerLine = tall ? 6 : 9;
+  let currentIndex = words.findIndex((w) => currentTime >= w.s && currentTime <= (w.e + 0.08));
+  if (currentIndex === -1) {
+    currentIndex = words.findIndex((w) => currentTime < w.s);
+    currentIndex = currentIndex === -1 ? words.length - 1 : Math.max(0, currentIndex - 1);
+  }
+
+  const chunkStart = Math.floor(currentIndex / wordsPerLine) * wordsPerLine;
+  const currentChunk = words.slice(chunkStart, chunkStart + wordsPerLine);
 
   return (
     <div
       dir="rtl"
       style={{
         position: 'absolute',
-        bottom: tall ? 390 : 55,
-        left: tall ? 35 : 330,
-        right: 45,
+        bottom: tall ? 370 : 60,
+        left: tall ? 30 : 360,
+        right: 40,
         textAlign: 'center',
-        fontSize: tall ? 60 : 45,
-        fontWeight: 900,
-        lineHeight: 1.45,
-        color: '#ffffff',
-        textShadow: '0 4px 18px rgba(0,0,0,0.98), 0 0 10px rgba(0,0,0,0.9)',
-        zIndex: 30,
+        zIndex: 43,
+        display: 'flex',
+        flexWrap: 'wrap',
+        justifyContent: 'center',
+        alignItems: 'center',
+        gap: tall ? '10px 14px' : '8px 12px',
+        fontFamily: 'Cairo, sans-serif',
+        fontFeatureSettings: '"liga" 1, "calt" 1',
       }}
     >
-      {words.slice(start, start + size).map((w, i) => {
-        const isCurrent = start + i === now;
+      {currentChunk.map((w, idx) => {
+        const realIdx = chunkStart + idx;
+        const isCurrent = currentTime >= w.s && currentTime <= (w.e + 0.05);
+        const isPast = currentTime > w.e + 0.05;
+
+        let color = 'rgba(255, 255, 255, 0.40)';
+        let scale = 1.0;
+        let textShadow = '0 2px 8px rgba(0,0,0,0.8)';
+
+        if (isCurrent) {
+          color = '#ffdd00';
+          scale = 1.15;
+          textShadow = '0 0 16px rgba(255, 221, 0, 0.85), 0 4px 14px rgba(0,0,0,0.95)';
+        } else if (isPast) {
+          color = '#ffffff';
+        }
+
         return (
           <span
-            key={start + i}
+            key={realIdx}
             style={{
-              color: isCurrent ? '#ffb703' : '#ffffff',
+              color,
+              fontSize: tall ? 52 : 44,
+              fontWeight: 900,
+              transform: `scale(${scale})`,
+              transition: 'transform 0.06s ease, color 0.06s ease',
               display: 'inline-block',
-              transform: isCurrent ? 'scale(1.12)' : 'scale(1)',
-              margin: '0 6px',
-              transition: 'transform 0.08s ease',
-              textDecoration: isCurrent ? 'underline' : 'none',
-              textUnderlineOffset: '6px',
+              textShadow,
+              letterSpacing: '0.5px',
+              lineHeight: 1.3,
             }}
           >
             {w.w}
@@ -339,25 +348,21 @@ export const Video = ({data, scenes}) => {
         const offset = from;
         from += sc.frames;
 
-        // ظهور شخصية القناة بالشاص بنسبة 25% (كل 4 لقطات)
+        // حضور شخصية الشاص بنسبة 25% (كل 4 لقطات)
         const showCharacter =
           sc.show_character !== undefined ? sc.show_character : index % 4 === 0;
 
-        const pose = pickCharacterPose(sc, index);
+        const poses = ['character.png', 'char_point.png', 'char_shock.png', 'char_think.png', 'char_angry.png', 'char_explain.png'];
+        const pose = sc.character_pose || poses[index % poses.length];
 
         return (
           <Sequence key={sc.id} from={offset} durationInFrames={sc.frames}>
             <SceneIllustration sc={sc} index={index} />
-            <PaperStickerHeader
-              level={sc.level}
-              shock={sc.shock}
-              date={sc.date}
-              tall={tall}
-            />
+            <PaperStickerHeader level={sc.level} shock={sc.shock} tall={tall} />
             <CenterImpactWord sc={sc} tall={tall} />
             {showCharacter && <CharacterBadge pose={pose} tall={tall} />}
-            <Captions words={sc.words || []} tall={tall} />
-            {sc.audio && <Audio src={staticFile(sc.audio)} />}
+            <WordLitCaption words={sc.words || []} tall={tall} />
+            {sc.audio && <Audio src={staticFile(sc.audio)} volume={1.0} />}
           </Sequence>
         );
       })}

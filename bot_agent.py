@@ -62,7 +62,6 @@ def get_telegram_updates():
             r = requests.get(f"{BASE}/getUpdates", params={"offset": offset, "timeout": 2}, timeout=5).json()
             updates = r.get("result", [])
             if updates:
-                # قراءة أحدث رسالة فقط (updates[-1]) وحفظ last_id فوراً
                 latest = updates[-1]
                 last_id = str(latest["update_id"])
                 STATE_FILE.write_text(last_id)
@@ -101,27 +100,34 @@ def main():
         return
 
     cmd = "\n".join(msgs)
-    send_tg(f"⏳ استلمت أمرك، جاري قراءة المستودع وتنفيذ المطلوب حرفياً:\n{cmd[:300]}...")
+    send_tg(f"⏳ استلمت أمرك، جاري قراءة المستودع وتنفيذ معايير موشن خام بالكامل:\n{cmd[:300]}...")
 
     client = genai.Client(api_key=GEMINI_KEY)
     repo_snapshot = get_all_repo_files()
 
     prompt = f"""أنت المهندس المسؤول عن مستودع (youtube-auto-v2) ولك صلاحية كاملة لتعديل أو إنشاء أو حذف أي ملف فيه.
+تلتزم حرفياً بتطبيق معايير ودليل 'موشن خام' (الموجود في khaam_skill/ و GEMINI.md):
+1. التيبوغرافيا والخط العربي: عدم تكسير الحروف، ضبط التشكيل، اتجاه RTL سليم.
+2. إيقاع الحركة (P1-P13): بداية فورية بأقل من 0.1 ثانية، سرعة 1.9-2.4 كلمة/ثانية، تغيير بصري كل 2 إلى 4.5 ثانية.
+3. كابشن مضيء كلمة بكلمة (Word-Lit).
+4. هندسة صوتية واقعية بدون فوضى.
+5. ظهور شخصية القناة بالشاص بنسبة 25% من اللقطات.
+
 أمر المستخدم عبر تليجرام:
 \"\"\"{cmd}\"\"\"
 
 جميع ملفات المستودع الحالية:
 {repo_snapshot}
 
-المطلوب بدقة وصرامة:
-1. نفّذ أمر المستخدم حرفياً بالكامل (تعديل القصة، إنشاء ملفات جديدة، تعديل التصميم/الكود، إضافة شخصية، تعديل الإعدادات، أو تعديل scripts/story.json).
-2. حدد قيمة \"run_video\": اجعلها \"true\" إذا طلب المستخدم إنتاج فيديو/حلقة جديدة أو أمراً يتطلب مشاهدة فيديو جديد، واجعلها \"false\" إذا طلب تعديل ملفات وحفظها دون إنتاج فيديو الآن.
-3. يجب أن يكون الرد بصيغة JSON صالحة فقط بدون أي نص إضافي خارج JSON:
+المطلوب بدقة:
+1. نفّذ أمر المستخدم بالكامل.
+2. حدد قيمة \"run_video\": اجعلها \"true\" لإنتاج فيديو جديد، أو \"false\" إذا كان تعديلاً برمجياً فقط.
+3. يجب أن يكون الرد بصيغة JSON صالحة فقط:
 {{
-  \"summary\": \"تقرير واضح ومفصل بالعربي للمستخدم بكل ما تم تعديله في المستودع\",
+  \"summary\": \"تقرير مفصل بكل ما تم تنفيذه بالعربي\",
   \"run_video\": true,
   \"files\": {{
-    \"path/to/file\": \"المحتوى الكامل الجديد للملف\"
+    \"path/to/file\": \"المحتوى الجديد\"
   }},
   \"delete_files\": []
 }}"""
@@ -166,16 +172,16 @@ def main():
     subprocess.run(["git", "config", "user.email", "bot@youtube-auto.local"], check=True)
     subprocess.run(["git", "config", "pull.rebase", "false"], check=False)
     subprocess.run(["git", "add", "-A"], check=True)
-    subprocess.run(["git", "commit", "-m", "Master update from Telegram"], check=False)
+    subprocess.run(["git", "commit", "-m", "Master update with Khaam Motion standards"], check=False)
     subprocess.run(["git", "pull", "--no-rebase", "-X", "ours", "--no-edit"], check=False)
     subprocess.run(["git", "push"], check=True)
 
     run_vid = result.get("run_video", True)
     if not run_vid:
         Path(".skip_video").write_text("1")
-        send_tg(f"✅ تم تنفيذ التعديل وحفظه في المستودع بنجاح:\n\n{result.get('summary', '')}")
+        send_tg(f"✅ تم تحديث المستودع وحفظه بنجاح:\n\n{result.get('summary', '')}")
     else:
-        send_tg(f"✅ تم تحديث المستودع:\n\n{result.get('summary', '')}\n\n🎬 جاري الآن إنتاج الفيديو وإرساله لك...")
+        send_tg(f"✅ تم اعتماد معايير موشن خام وتحديث المستودع:\n\n{result.get('summary', '')}\n\n🎬 جاري ريندر فيديو الاختبار وإرساله لك فوراً...")
 
 
 if __name__ == "__main__":
