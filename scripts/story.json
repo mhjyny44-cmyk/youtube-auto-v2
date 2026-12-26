@@ -25,85 +25,66 @@
     },
     {
       "id": 3,
-      "text": "هُنَا لَا تَمْلِكُ اسْمًا وَلَا نُفُوذًا، وَأَيُّ هَفْوَةٍ تَعْنِي نِهَايَتَكَ الحَتْمِيَّة!",
-      "image_prompt": "2D flat documentary illustration of a close-up vintage revolver lying on an old wooden table with spent bullet casings, dramatic lighting, clean vector style",
-      "shock": "الخطأ الأول قاتل",
-      "show_character": false
-    },
-    {
-      "id": 4,
       "text": "مَرْحَبًا بِكَ فِي كُوزَا نُوسْتْرَا، الإِمْبِرَاطُورِيَّةِ الَّتِي تَحْكُمُهَا عَائِلَاتُ الدَّم.",
       "image_prompt": "2D flat documentary illustration of a grand antique mafia mansion entrance with heavy wrought iron gates and black vintage cars, warm cinematic lighting",
       "level": "كوزا نوسترا",
+      "show_character": true
+    },
+    {
+      "id": 4,
+      "text": "المُسْتَوَى الأَوَّل: الشَّرِيكُ أَوِ الأَسُوشْيِيت، حَيْثُ يَبْدَأُ كُلُّ شَيْءٍ مِنَ القَاع.",
+      "image_prompt": "2D flat documentary illustration of a hierarchical pyramid diagram showing the lowest mafia rank highlighted in crimson gold, clean vector infographic art",
+      "level": "المستوى 1: الشريك (Associate)",
       "show_character": false
     },
     {
       "id": 5,
-      "text": "المُسْتَوَى الأَوَّل: الشَّرِيكُ أَوِ الأَسُوشْيِيت، حَيْثُ يَبْدَأُ كُلُّ شَيْءٍ مِنَ القَاع.",
-      "image_prompt": "2D flat documentary illustration of a hierarchical pyramid diagram showing the lowest mafia rank highlighted in crimson gold, clean vector infographic art",
-      "level": "المستوى 1: الشريك (Associate)",
-      "show_character": true
-    },
-    {
-      "id": 6,
       "text": "فِي هَذِهِ المَرْحَلَة، أَنْتَ لَسْتَ عُضْوًا رَسْمِيًّا فِي العَائِلَةِ بَعْد.",
       "image_prompt": "2D flat documentary illustration of an eager young Italian recruit standing outside a smoke-filled private mafia club door, clean graphic novel style",
       "show_character": false
     },
     {
-      "id": 7,
+      "id": 6,
       "text": "وَظِيفَتُكَ الأَسَاسِيَّةُ هِيَ تَنْفِيذُ أَقْذَرِ المَهَامِّ وَأَكْثَرِهَا خُطُورَةً فِي الشَّارِع.",
       "image_prompt": "2D flat documentary illustration of two mob enforcers intimidating a shopkeeper in a dark vintage butcher shop, clean vector art, gritty documentary look",
       "shock": "مهام الشارع الخطيرة",
-      "show_character": false
+      "show_character": true
     },
     {
-      "id": 8,
+      "id": 7,
       "text": "جَمْعُ الإِتَاوَاتِ وَالدُّيُونِ بِالقُوَّةِ مِنَ المَتَاجِرِ المَرْعُوبَةِ فِي الحَيّ.",
       "image_prompt": "2D flat documentary illustration of trembling hands handing over a thick brown money envelope across a wooden counter, clean vector style",
       "show_character": false
     },
     {
-      "id": 9,
+      "id": 8,
       "text": "حِرَاسَةُ الشِّحْنَاتِ المُهَرَّبَةِ فِي المَوَانِئِ تَحْتَ جُنْحِ الظَّلَامِ وَالضَّبَاب.",
       "image_prompt": "2D flat documentary illustration of a misty vintage harbor at midnight with crates and mobsters loading cargo onto trucks, atmospheric vector art",
+      "show_character": false
+    },
+    {
+      "id": 9,
+      "text": "وَثَمَانُونَ بِالمِائَةِ مِنْ كُلِّ مَا تَجْمَعُهُ يَذْهَبُ مُبَاشَرَةً إِلَى جَيْبِ رَئِيسِك!",
+      "image_prompt": "2D flat documentary illustration of hands counting stacks of 1930s dollar bills, passing the lion share to a mob boss wearing gold cufflinks, clean vector art",
+      "shock": "80% لرئيسك!",
       "show_character": true
     },
     {
       "id": 10,
-      "text": "وَثَمَانُونَ بِالمِائَةِ مِنْ كُلِّ مَا تَجْمَعُهُ يَذْهَبُ مُبَاشَرَةً إِلَى جَيْبِ رَئِيسِك!",
-      "image_prompt": "2D flat documentary illustration of hands counting stacks of 1930s dollar bills, passing the lion share to a mob boss wearing gold cufflinks, clean vector art",
-      "shock": "80% لرئيسك!",
-      "show_character": false
-    },
-    {
-      "id": 11,
       "text": "إِذَا وَقَعْتَ فِي قَبْضَةِ الشُّرْطَة، فَالقَانُونُ الصَّارِمُ هُوَ الصَّمْتُ المُطْلَق.",
       "image_prompt": "2D flat documentary illustration of a harsh police interrogation room with a single overhead bulb illuminating a defiant young suspect, clean vector style",
       "shock": "الصمت المطلق",
       "show_character": false
     },
     {
-      "id": 12,
-      "text": "أَيُّ وِشَايَةٍ أَوْ اعْتِرَافٍ تَعْنِي حُكْمًا بِالإِعْدَامِ يُصْدِرُهُ الكَابُو فَوْرًا.",
-      "image_prompt": "2D flat documentary illustration of an Italian mafia dagger pinned into a wanted parchment on a dark mahogany table, dramatic lighting, clean vector style",
-      "show_character": false
-    },
-    {
-      "id": 13,
+      "id": 11,
       "text": "وَلِإِثْبَاتِ وَلَائِكَ التَّامّ، يَطْلُبُونَ مِنْكَ تَنْفِيذَ أَوَّلِ عَمَلِيَّةِ تَصْفِيَةٍ دَمَوِيَّة.",
       "image_prompt": "2D flat documentary illustration of a dark silhouette holding a gun in a rainy vintage alley doorway, cinematic tension, clean vector art",
       "shock": "اختبار الدم والولاء",
       "show_character": true
     },
     {
-      "id": 14,
-      "text": "نَجَاحُكَ هُنَا هُوَ تَذْكِرَتُكَ الوَحِيدَةُ لِلْمُرُورِ إِلَى عَالَمِ الأَعْضَاءِ المُصَانِين.",
-      "image_prompt": "2D flat documentary illustration of a vintage wax-sealed secret invitation envelope resting on a leather desk, warm dramatic lighting, clean flat style",
-      "show_character": false
-    },
-    {
-      "id": 15,
+      "id": 12,
       "text": "فَهَلْ كُنْتَ سَتَتَحَمَّلُ جَحِيمَ الشَّرِيكِ لِتَصِلَ إِلَى القِمَّةِ أَمْ سَتَنْسَحِبُ مُبَكِّرًا؟",
       "image_prompt": "2D flat documentary illustration of a man standing at a dramatic crossroad in the city rain, looking up at looming skyscrapers, clean vector art",
       "shock": "هل كنت ستصمد؟",
