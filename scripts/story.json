@@ -1,233 +1,112 @@
 {
-  "title": "كيف ستكون حياتك داخل كل مستوى في المافيا الإيطالية؟",
-  "description": "وثائقي سينمائي غامر بأسلوب المؤرخ الصغير: 1 جملة = 1 صورة حصرية مطابقة 100% بنمط الرسوم التوضيحية الوثائقية، يعرض تفاصيل التدرج من الشريك المسحوق حتى عرش الدون وسجن العزلة.",
+  "title": "حياتك داخل كل مستوى في المافيا الإيطالية: المستوى 1 (الشريك)",
+  "description": "تجربة وثائقية غامرة تستعرض المستوى الأول في المافيا الإيطالية (الشريك - Associate) بأسلوب الرسوم التوضيحية الوثائقية.",
   "tags": [
     "المافيا الإيطالية",
     "كوزا نوسترا",
+    "المستوى الأول",
     "وثائقي",
-    "المؤرخ الصغير",
-    "رسوم توضيحية",
-    "قصص تاريخية"
+    "المؤرخ الصغير"
   ],
-  "date": "1931-09-10",
+  "date": "1930",
   "scenes": [
     {
       "id": 1,
-      "text": "تَخَيَّلْ أَنَّكَ تَسِيرُ وَحِيدًا فِي أَزِقَّةِ نِيُويُورْك المُظْلِمَة.",
-      "image_prompt": "2D flat documentary illustration of a solitary man walking alone in a dark vintage New York rainy brick alley at night, dim street lamps, clean vector style, warm dramatic lighting",
-      "shock": "عالم كوزا نوسترا",
+      "text": "تَخَيَّلْ أَنَّكَ تَبْدَأُ مِنْ الصِّفْرِ فِي شَوَارِعِ نِيُويُورْك المُظْلِمَةِ عَامَ 1930.",
+      "image_prompt": "2D flat documentary illustration of a solitary vintage silhouette walking in dark rainy 1930s New York cobblestone alley, glowing street lamp, warm dramatic lighting, clean vector style",
+      "shock": "نيويورك 1930",
       "show_character": true
     },
     {
       "id": 2,
-      "text": "لَا اسْمَ لَكَ، وَلَا حِمَايَةَ تَمْلِكُهَا هُنَا.",
-      "image_prompt": "2D flat documentary illustration of an isolated young man standing helpless against a cold stone city wall, shadowy silhouettes around, clean vector art",
+      "text": "عَالَمُ المَافْيَا الإِيطَالِيَّةِ لَا يَرْحَمُ الضُّعَفَاء، وَقَانُونُهُ الأَوَّلُ هُوَ البَقَاء.",
+      "image_prompt": "2D flat documentary illustration of shadowy mobsters in fedora hats standing at a vintage street corner under streetlights, clean vector art style, noir atmosphere",
       "show_character": false
     },
     {
       "id": 3,
-      "text": "وَأَيُّ خَطَأٍ تَرْتَكِبُهُ يَعْنِي رَصَاصَةً بَارِدَةً فِي الرَّأْس!",
-      "image_prompt": "2D flat documentary illustration of a dramatic close-up of a vintage revolver pointed in dark shadows, gunsmoke, intense cinematic red and black vector tone",
-      "shock": "رصاصة باردة",
+      "text": "هُنَا لَا تَمْلِكُ اسْمًا وَلَا نُفُوذًا، وَأَيُّ هَفْوَةٍ تَعْنِي نِهَايَتَكَ الحَتْمِيَّة!",
+      "image_prompt": "2D flat documentary illustration of a close-up vintage revolver lying on an old wooden table with spent bullet casings, dramatic lighting, clean vector style",
+      "shock": "الخطأ الأول قاتل",
       "show_character": false
     },
     {
       "id": 4,
-      "text": "أَنْتَ تَقِفُ الآنَ عَلَى أَعْتَابِ المَافْيَا الإِيطَالِيَّة.",
-      "image_prompt": "2D flat documentary illustration of heavy ornate wooden doors slightly open leading into a smoky dimly lit vintage mafia room, men in suits inside, clean graphic art",
-      "level": "المستوى: البداية",
+      "text": "مَرْحَبًا بِكَ فِي كُوزَا نُوسْتْرَا، الإِمْبِرَاطُورِيَّةِ الَّتِي تَحْكُمُهَا عَائِلَاتُ الدَّم.",
+      "image_prompt": "2D flat documentary illustration of a grand antique mafia mansion entrance with heavy wrought iron gates and black vintage cars, warm cinematic lighting",
+      "level": "كوزا نوسترا",
       "show_character": false
     },
     {
       "id": 5,
-      "text": "حَيْثُ يُكْتَبُ الوَلَاءُ بِالدَّم، وَقَانُونُ الصَّمْتِ يَعْلُو فَوْقَ الجَمِيع.",
-      "image_prompt": "2D flat documentary illustration of an antique letter signed with a crimson wax seal and ink pen next to an Italian dagger on a wooden desk, clean vector art",
-      "shock": "ميثاق الأوميرتا",
+      "text": "المُسْتَوَى الأَوَّل: الشَّرِيكُ أَوِ الأَسُوشْيِيت، حَيْثُ يَبْدَأُ كُلُّ شَيْءٍ مِنَ القَاع.",
+      "image_prompt": "2D flat documentary illustration of a hierarchical pyramid diagram showing the lowest mafia rank highlighted in crimson gold, clean vector infographic art",
+      "level": "المستوى 1: الشريك (Associate)",
       "show_character": true
     },
     {
       "id": 6,
-      "text": "المُسْتَوَى الأَوَّل: الشَّرِيكُ أَوِ الأَسُوشْيِيت.",
-      "image_prompt": "2D flat documentary illustration of a hierarchical pyramid diagram glowing with historical mafia tiers, bottom tier highlighted, clean minimal vector infographic",
-      "level": "المستوى 1: الشريك (Associate)",
+      "text": "فِي هَذِهِ المَرْحَلَة، أَنْتَ لَسْتَ عُضْوًا رَسْمِيًّا فِي العَائِلَةِ بَعْد.",
+      "image_prompt": "2D flat documentary illustration of an eager young Italian recruit standing outside a smoke-filled private mafia club door, clean graphic novel style",
       "show_character": false
     },
     {
       "id": 7,
-      "text": "هُنَا تَبْدَأُ رِحْلَتُكَ فِي قَاعِ الهَرَمِ المُرْعِب.",
-      "image_prompt": "2D flat documentary illustration of a rough young street recruit standing in the rain looking up at huge stone skyscraper steps, flat graphic style",
+      "text": "وَظِيفَتُكَ الأَسَاسِيَّةُ هِيَ تَنْفِيذُ أَقْذَرِ المَهَامِّ وَأَكْثَرِهَا خُطُورَةً فِي الشَّارِع.",
+      "image_prompt": "2D flat documentary illustration of two mob enforcers intimidating a shopkeeper in a dark vintage butcher shop, clean vector art, gritty documentary look",
+      "shock": "مهام الشارع الخطيرة",
       "show_character": false
     },
     {
       "id": 8,
-      "text": "أَنْتَ لَسْتَ عُضْوًا رَسْمِيًّا، بَلْ مُتَعَاوِنٌ بِلَا حُقُوق.",
-      "image_prompt": "2D flat documentary illustration of a young man waiting nervously outside a closed door while powerful mobsters talk inside, clean flat illustration",
+      "text": "جَمْعُ الإِتَاوَاتِ وَالدُّيُونِ بِالقُوَّةِ مِنَ المَتَاجِرِ المَرْعُوبَةِ فِي الحَيّ.",
+      "image_prompt": "2D flat documentary illustration of trembling hands handing over a thick brown money envelope across a wooden counter, clean vector style",
       "show_character": false
     },
     {
       "id": 9,
-      "text": "تُكَلَّفُ بِجَمْعِ الدُّيُونِ مِنَ المَتَاجِرِ المَرْعُوبَة.",
-      "image_prompt": "2D flat documentary illustration of a vintage grocery shop counter where a terrified merchant hands over a money envelope to an aggressive collector, clean vector",
-      "shock": "ابتزاز وإتاوات",
+      "text": "حِرَاسَةُ الشِّحْنَاتِ المُهَرَّبَةِ فِي المَوَانِئِ تَحْتَ جُنْحِ الظَّلَامِ وَالضَّبَاب.",
+      "image_prompt": "2D flat documentary illustration of a misty vintage harbor at midnight with crates and mobsters loading cargo onto trucks, atmospheric vector art",
       "show_character": true
     },
     {
       "id": 10,
-      "text": "وَإِحْرَاقِ مُمْتَلَكَاتِ الخُصُومِ فِي جُنْحِ الظَّلَام.",
-      "image_prompt": "2D flat documentary illustration of a warehouse burning with fierce bright orange flames at midnight with silhouette fleeing, clean vector illustration",
+      "text": "وَثَمَانُونَ بِالمِائَةِ مِنْ كُلِّ مَا تَجْمَعُهُ يَذْهَبُ مُبَاشَرَةً إِلَى جَيْبِ رَئِيسِك!",
+      "image_prompt": "2D flat documentary illustration of hands counting stacks of 1930s dollar bills, passing the lion share to a mob boss wearing gold cufflinks, clean vector art",
+      "shock": "80% لرئيسك!",
       "show_character": false
     },
     {
       "id": 11,
-      "text": "ثَمَانُونَ بِالمِائَةِ مِنْ كُلِّ دُولَارٍ تَجْمَعُهُ تَذْهَبُ لِرَئِيسِك.",
-      "image_prompt": "2D flat documentary illustration of hands dividing stacks of vintage dollar bills, 80 percent pushed away to an unseen boss, clean flat style",
-      "shock": "80% للرتب الأعلى",
+      "text": "إِذَا وَقَعْتَ فِي قَبْضَةِ الشُّرْطَة، فَالقَانُونُ الصَّارِمُ هُوَ الصَّمْتُ المُطْلَق.",
+      "image_prompt": "2D flat documentary illustration of a harsh police interrogation room with a single overhead bulb illuminating a defiant young suspect, clean vector style",
+      "shock": "الصمت المطلق",
       "show_character": false
     },
     {
       "id": 12,
-      "text": "لِكَيْ تَتَرَقَّى، يَطْلُبُونَ مِنْكَ الضَّغْطَ عَلَى الزِّنَادِ لِتَصْفِيَةِ خَصْم.",
-      "image_prompt": "2D flat documentary illustration of a silhouette pulling a trigger in a shadowy vintage doorway, decisive assassination moment, dramatic vector style",
-      "shock": "تذكرة الدخول بالدم",
+      "text": "أَيُّ وِشَايَةٍ أَوْ اعْتِرَافٍ تَعْنِي حُكْمًا بِالإِعْدَامِ يُصْدِرُهُ الكَابُو فَوْرًا.",
+      "image_prompt": "2D flat documentary illustration of an Italian mafia dagger pinned into a wanted parchment on a dark mahogany table, dramatic lighting, clean vector style",
       "show_character": false
     },
     {
       "id": 13,
-      "text": "المُسْتَوَى الثَّانِي: الجُنْدِيُّ أَوْ المَيْد مَان.",
-      "image_prompt": "2D flat documentary illustration of an initiation chamber with candles and elder mafia bosses sitting at a table, vintage secret society atmosphere",
-      "level": "المستوى 2: الجندي (Made Man)",
-      "highlight": 1,
+      "text": "وَلِإِثْبَاتِ وَلَائِكَ التَّامّ، يَطْلُبُونَ مِنْكَ تَنْفِيذَ أَوَّلِ عَمَلِيَّةِ تَصْفِيَةٍ دَمَوِيَّة.",
+      "image_prompt": "2D flat documentary illustration of a dark silhouette holding a gun in a rainy vintage alley doorway, cinematic tension, clean vector art",
+      "shock": "اختبار الدم والولاء",
       "show_character": true
     },
     {
       "id": 14,
-      "text": "يُوخَزُ إِصْبَعُكَ بِإِبْرَةٍ حَتَّى يَسِيلَ دَمُكَ عَلَى صُورَةِ قِدِّيس.",
-      "image_prompt": "2D flat documentary illustration of a needle pricking a finger with a single vivid red drop of blood dripping onto a vintage paper holy card, clean vector art",
-      "shock": "طقس وخز الدم",
+      "text": "نَجَاحُكَ هُنَا هُوَ تَذْكِرَتُكَ الوَحِيدَةُ لِلْمُرُورِ إِلَى عَالَمِ الأَعْضَاءِ المُصَانِين.",
+      "image_prompt": "2D flat documentary illustration of a vintage wax-sealed secret invitation envelope resting on a leather desk, warm dramatic lighting, clean flat style",
       "show_character": false
     },
     {
       "id": 15,
-      "text": "وَتَضَعُ نَارًا فِي يَدَيْكَ وَتَحْرِقُ كَفَّيْكَ بَيْنَمَا تُرَدِّدُ القَسَم.",
-      "image_prompt": "2D flat documentary illustration of two cupped hands holding a burning paper holy card with bright orange flames, dark dramatic background, clean vector style",
-      "shock": "قسم النار والرماد",
-      "show_character": false
-    },
-    {
-      "id": 16,
-      "text": "مُنْذُ هَذِهِ اللَّحْظَة، أَنْتَ رَجُلٌ مُصَانٌ لَا يُمَس!",
-      "image_prompt": "2D flat documentary illustration of an elegant Italian mobster in sharp dark tailored suit walking boldly through city streets, onlookers stepping back, flat art",
-      "shock": "رجل لا يُمَس",
-      "show_character": false
-    },
-    {
-      "id": 17,
-      "text": "تَقُودُ سَيَّارَةَ كَادِيلَاك سَوْدَاءَ وَتَمْلِكُ مَطَاعِمَ وَنَوَادِيَ خَاصَّة.",
-      "image_prompt": "2D flat documentary illustration of a sleek black vintage 1940s Cadillac parked outside a glowing luxury Italian restaurant at night, clean vector style",
-      "show_character": true
-    },
-    {
-      "id": 18,
-      "text": "المُسْتَوَى الثَّالِث: الكَابُو أَوْ الكَابُورِيجِيم.",
-      "image_prompt": "2D flat documentary illustration of a mafia captain sitting behind an executive wooden desk pointing at tactical street maps surrounded by crew, clean vector art",
-      "level": "المستوى 3: الكابو (Capo)",
-      "highlight": 2,
-      "show_character": false
-    },
-    {
-      "id": 19,
-      "text": "أَنْتَ الآنَ تَقُودُ جَيْشًا مِنْ عِشْرِينَ جُنْدِيًّا وَمِئَاتِ الشُّرَكَاء.",
-      "image_prompt": "2D flat documentary illustration of a powerful squad of vintage suited mobsters standing behind their confident commander, vector documentary art",
-      "shock": "كتيبة تحت إمرتك",
-      "show_character": false
-    },
-    {
-      "id": 20,
-      "text": "تَجْلِسُ كَالمَلِكِ فِي نَادِيك، وَتَسْتَلِمُ مَغَالِيفَ المَلَايِينِ أُسْبُوعِيًّا.",
-      "image_prompt": "2D flat documentary illustration of leather lounge chairs with stacks of fat money envelopes and a glass of scotch on the marble table, clean vector",
-      "shock": "ملايين أسبوعياً",
-      "show_character": false
-    },
-    {
-      "id": 21,
-      "text": "لَكِنَّ عُيُونَ الإِفْ بِي آي تُحَاصِرُكَ بِأَجْهِزَةِ التَّنَصُّتِ لَيْلَ نَهَار!".",
-      "image_prompt": "2D flat documentary illustration of vintage FBI reel to reel audio tape recorders with headphones and surveillance photos pinned on a dark board, clean vector",
-      "shock": "تنصت FBI الصارم",
-      "show_character": true
-    },
-    {
-      "id": 22,
-      "text": "المُسْتَوَى الرَّابِع: نَائِبُ الزَّعِيمِ وَالمُسْتَشَار.",
-      "image_prompt": "2D flat documentary illustration of two senior advisors in luxury suits whispering in a private ornate mansion library by the fireplace, flat vector style",
-      "level": "المستوى 4: الدائرة الضيقة",
-      "show_character": false
-    },
-    {
-      "id": 23,
-      "text": "المُسْتَشَارُ يَشْتَرِي القُضَاة، وَنَائِبُ الزَّعِيمِ يُصْدِرُ أَوَامِرَ الإِعْدَام.",
-      "image_prompt": "2D flat documentary illustration of a judge gavel with a bribe envelope on one side, and an execution death warrant on the other, flat graphic art",
-      "shock": "نفوذ سياسي وميداني",
-      "show_character": false
-    },
-    {
-      "id": 24,
-      "text": "لَكِنَّكَ أَقْرَبُ شَخْصٍ لِلرَّصَاصَةِ فِي أَيِّ لَحْظَةِ غَدْر!".",
-      "image_prompt": "2D flat documentary illustration of a sniper scope reticle centered on a passenger in a luxury vintage car through night rain, clean vector art",
-      "show_character": false
-    },
-    {
-      "id": 25,
-      "text": "المُسْتَوَى الخَامِس: الزَّعِيمُ الأَعْلَى؛ الدُّون أَوْ البُوس.",
-      "image_prompt": "2D flat documentary illustration of an imposing godfather figure sitting on a grand leather throne chair holding a cigar in a dimly lit office, clean vector art",
-      "level": "المستوى 5: الدون (The Don)",
-      "highlight": 3,
-      "show_character": true
-    },
-    {
-      "id": 26,
-      "text": "إِيمَاءَةٌ مِنْ إِصْبَعِكَ تَمْحُو عَائِلَةً بِأَكْمَلِهَا مِنْ كَوْكَبِ الأَرْض.",
-      "image_prompt": "2D flat documentary illustration of a close up hand wearing an antique gold lion ring gesturing subtly, commanding massive power, vector illustration",
-      "shock": "سلطة مطلقة",
-      "show_character": false
-    },
-    {
-      "id": 27,
-      "text": "ثَرْوَتُكَ الشَّخْصِيَّةُ تُقَدَّرُ بِمِئَاتِ المَلَايِينِ وَالقُصُورِ المَنِيعَة.",
-      "image_prompt": "2D flat documentary illustration of a massive gated neoclassical estate mansion at twilight with private guards, clean graphic novel style",
-      "show_character": false
-    },
-    {
-      "id": 28,
-      "text": "لَكِنَّ الحَقِيقَةَ هِيَ كَابُوسُ العُزْلَةِ القَاتِلَة!".",
-      "image_prompt": "2D flat documentary illustration of an aged lonely mafia boss sitting in total dark shadow beside a large rainy window, looking empty and defeated, clean vector",
-      "shock": "جحيم العزلة",
-      "show_character": false
-    },
-    {
-      "id": 29,
-      "text": "لَا تَثِقُ فِي كَائِنٍ حَيّ، وَلَا تَنَامُ فِي نَفْسِ الغُرْفَةِ مَرَّتَيْن.",
-      "image_prompt": "2D flat documentary illustration of a paranoid mobster checking bedroom locks with a pistol under the pillow in a shadowy fortress, clean vector art",
-      "show_character": true
-    },
-    {
-      "id": 30,
-      "text": "وَمَصِيرُ جَمِيعِ الزُّعَمَاءِ هُوَ الاغْتِيَالُ أَوْ المَوْتُ خَلْفَ القُضْبَان!",
-      "image_prompt": "2D flat documentary illustration of a split scene: assassination chalk outline on a sidewalk versus cold dark prison cell iron bars, clean flat vector",
-      "shock": "الرصاص أو الزنزانة",
-      "show_character": false
-    },
-    {
-      "id": 31,
-      "text": "لَوْ كُنْتَ هُنَاك، فِي أَيِّ مُسْتَوًى كُنْتَ سَتَتَوَقَّفُ لِتَنْجُوَ بِحَيَاتِك؟",
-      "image_prompt": "2D flat documentary illustration of a silhouette standing at a dramatic crossroads under a stormy vintage sky, thinking deep, clean vector style",
-      "shock": "سؤال المشاهدين",
-      "show_character": true
-    },
-    {
-      "id": 32,
-      "text": "اُكْتُبْ لَنَا إِجَابَتَكَ فِي التَّعْلِيقَات، وَاشْتَرِكْ فِي القَنَاةِ لِمُتَابَعَةِ المَزِيد!",
-      "image_prompt": "2D flat documentary illustration of a vintage typewriter and historical film reel with glowing golden bell notification symbol, clean graphic art",
-      "level": "اشترك للمزيد",
+      "text": "فَهَلْ كُنْتَ سَتَتَحَمَّلُ جَحِيمَ الشَّرِيكِ لِتَصِلَ إِلَى القِمَّةِ أَمْ سَتَنْسَحِبُ مُبَكِّرًا؟",
+      "image_prompt": "2D flat documentary illustration of a man standing at a dramatic crossroad in the city rain, looking up at looming skyscrapers, clean vector art",
+      "shock": "هل كنت ستصمد؟",
       "show_character": false
     }
   ]

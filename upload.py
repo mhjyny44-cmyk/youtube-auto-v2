@@ -1,13 +1,11 @@
-"""إرسال الفيديوهات إلى تليجرام، ورفع اختياري إلى يوتيوب (private)"""
+"""إرسال الفيديو الطويل إلى تليجرام، ورفع اختياري إلى يوتيوب (private)"""
 import json, os, subprocess, sys
 from pathlib import Path
 import requests
 
 ROOT = Path(__file__).parent
 OUT = ROOT / "out"
-FILES = [f for f in [OUT / "Long.mp4", OUT / "Short1.mp4", OUT / "Short2.mp4", OUT / "Short3.mp4"] if f.exists()]
-if not FILES:
-    FILES = [OUT / "Long.mp4"]
+FILES = [OUT / "Long.mp4"]
 
 STORY = json.loads((ROOT / "scripts/story.json").read_text(encoding="utf-8"))
 

@@ -1,4 +1,4 @@
-"""python run.py            صناعة وإرسال الفيديو الطويل + 3 مقاطع Shorts
+"""python run.py            صناعة وإرسال الفيديو الطويل (Long.mp4)
 python run.py --no-send    صناعة فقط
 python run.py --youtube    مع رفع يوتيوب"""
 import os, shutil, subprocess, sys
@@ -26,14 +26,9 @@ if not (APP / "node_modules").exists():
     
 (ROOT / "out").mkdir(exist_ok=True)
 
-# ريندر الفيديو الطويل الأساسي
+# ريندر الفيديو الطويل الأساسي فقط (دقيقة اختبار بدون شورتس)
 print("🎬 جاري ريندر الفيديو الطويل (Long.mp4)...")
 sh(NPX, "remotion", "render", "src/index.js", "Long", str(ROOT / "out" / "Long.mp4"), cwd=APP)
-
-# ريندر مقاطع الريلز والشورتس الثلاثة المحددة بدقة
-for n in [1, 2, 3]:
-    print(f"🎬 جاري ريندر المقطع القصير العمودي (Short{n}.mp4)...")
-    sh(NPX, "remotion", "render", "src/index.js", f"Short{n}", str(ROOT / "out" / f"Short{n}.mp4"), cwd=APP)
 
 if "--no-send" not in sys.argv:
     sh(sys.executable, "upload.py", *[a for a in sys.argv[1:] if a == "--youtube"])

@@ -13,9 +13,6 @@ STATE_FILE = Path(".last_update_id")
 BASE = "https://" + "api.telegram.org" + "/bot" + TOKEN
 
 
-
-
-
 def send_tg(text):
     if TOKEN and CHAT_ID:
         for i in range(0, len(text), 4000):
@@ -26,12 +23,7 @@ def download_tg_file(file_id, save_path):
     info = requests.get(f"{BASE}/getFile", params={"file_id": file_id}).json()
     file_path = info.get("result", {}).get("file_path")
     if file_path:
-        
-   
         url = "https://" + "api.telegram.org" + "/file/bot" + TOKEN + "/" + file_path
-
-
-        
         data = requests.get(url).content
         Path(save_path).parent.mkdir(parents=True, exist_ok=True)
         Path(save_path).write_bytes(data)
@@ -107,15 +99,15 @@ def main():
 
 المطلوب بدقة وصرامة:
 1. نفّذ أمر المستخدم حرفياً بالكامل (تعديل القصة، إنشاء ملفات جديدة، تعديل التصميم/الكود، إضافة شخصية، تعديل الإعدادات، أو تعديل scripts/story.json).
-2. حدد قيمة "run_video": اجعلها "true" إذا طلب المستخدم إنتاج فيديو/حلقة جديدة أو أمراً يتطلب مشاهدة فيديو جديد، واجعلها "false" إذا طلب تعديل ملفات وحفظها دون إنتاج فيديو الآن.
+2. حدد قيمة \"run_video\": اجعلها \"true\" إذا طلب المستخدم إنتاج فيديو/حلقة جديدة أو أمراً يتطلب مشاهدة فيديو جديد، واجعلها \"false\" إذا طلب تعديل ملفات وحفظها دون إنتاج فيديو الآن.
 3. يجب أن يكون الرد بصيغة JSON صالحة فقط بدون أي نص إضافي خارج JSON:
 {{
-  "summary": "تقرير واضح ومفصل بالعربي للمستخدم بكل ما تم تعديله في المستودع",
-  "run_video": true,
-  "files": {{
-    "path/to/file": "المحتوى الكامل الجديد للملف"
+  \"summary\": \"تقرير واضح ومفصل بالعربي للمستخدم بكل ما تم تعديله في المستودع\",
+  \"run_video\": true,
+  \"files\": {{
+    \"path/to/file\": \"المحتوى الكامل الجديد للملف\"
   }},
-  "delete_files": []
+  \"delete_files\": []
 }}"""
 
     available = [m.name.replace("models/", "") for m in client.models.list() if "gemini" in m.name and ("flash" in m.name or "pro" in m.name) and "2.5" not in m.name]
@@ -158,6 +150,7 @@ def main():
     subprocess.run(["git", "config", "user.email", "bot@youtube-auto.local"], check=True)
     subprocess.run(["git", "add", "-A"], check=True)
     subprocess.run(["git", "commit", "-m", "Master update from Telegram"], check=False)
+    subprocess.run(["git", "pull", "--rebase"], check=False)
     subprocess.run(["git", "push"], check=True)
 
     run_vid = result.get("run_video", True)
