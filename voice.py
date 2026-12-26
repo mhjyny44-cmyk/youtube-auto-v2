@@ -98,7 +98,15 @@ async def main():
     (PUB / "audio").mkdir(parents=True, exist_ok=True)
     
     for i, sc in enumerate(story["scenes"]):
-        sc["id"] = i + 1
+        if isinstance(sc, str):
+            try:
+                parsed = json.loads(sc)
+                sc = parsed if isinstance(parsed, dict) else {"text": sc}
+            except Exception:
+                sc = {"text": sc}
+            story["scenes"][i] = sc
+
+        sc["id"] = sc.get("id", i + 1)
         audio_file = PUB / f"audio/{i+1:03}.mp3"
         sc["audio"] = f"audio/{i+1:03}.mp3"
         sc["words"] = await speak(sc["text"], audio_file)
