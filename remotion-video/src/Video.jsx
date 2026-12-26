@@ -3,6 +3,7 @@ import {
   AbsoluteFill,
   Audio,
   Img,
+  OffthreadVideo,
   Sequence,
   staticFile,
   interpolate,
@@ -18,108 +19,100 @@ import '@fontsource/cairo/latin-700.css';
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'};
 
-// خلفية الرسم التوضيحي الكرتوني مع حركات كاميرا متناوبة ودخول مرن وتفاعل صوتي
+// شريط التوثيق الوثائقي لكاميرات أجساد الشرطة (REC • BODYCAM)
+const BodycamOverlay = () => {
+  const frame = useCurrentFrame();
+  const blink = Math.floor(frame / 15) % 2 === 0;
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        top: 45,
+        left: 50,
+        zIndex: 35,
+        display: 'flex',
+        alignItems: 'center',
+        gap: '10px',
+        background: 'rgba(0, 0, 0, 0.65)',
+        padding: '8px 16px',
+        borderRadius: '8px',
+        border: '1px solid rgba(255, 255, 255, 0.25)',
+        color: '#ffffff',
+        fontFamily: 'monospace, sans-serif',
+        fontSize: '22px',
+        fontWeight: 'bold',
+        letterSpacing: '2px',
+        boxShadow: '0 4px 12px rgba(0,0,0,0.5)',
+      }}
+    >
+      <div
+        style={{
+          width: '14px',
+          height: '14px',
+          borderRadius: '50%',
+          backgroundColor: '#ff0000',
+          opacity: blink ? 1 : 0.25,
+          boxShadow: blink ? '0 0 10px #ff0000' : 'none',
+        }}
+      />
+      <span>REC • BODYCAM</span>
+    </div>
+  );
+};
+
+// عرض مقاطع فيديو الشرطة الحقيقية بملء الشاشة مع حركات الكاميرا الكودية
 const SceneIllustration = ({sc, index}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const totalFrames = Math.max(1, sc.frames || 90);
-  const currentTime = f / fps;
 
-  // 1. دخول ديناميكي سريع (Spring Pop) خلال أول 0.3 ثانية
-  const enterSpring = spring({
-    frame: f,
-    fps,
-    config: {damping: 14, mass: 0.7, stiffness: 180},
-  });
-  const popScale = interpolate(enterSpring, [0, 1], [1.08, 1.0], clamp);
-  const slideY = interpolate(enterSpring, [0, 1], [18, 0], clamp);
-
-  // 2. تنويع حركات الكاميرا الـ 5 المبرمجة بحيث لا تتكرر حركتان متتاليتان
   const mode = (index !== undefined ? index : (sc.id || 1) - 1) % 5;
   let baseScale = 1.0;
   let panX = 0;
   let panY = 0;
-  let rotateDeg = 0;
 
   if (mode === 0) {
-    // 1. تقريب ناعم (Zoom In) من 1.0 إلى 1.12
-    baseScale = interpolate(f, [0, totalFrames], [1.0, 1.12], clamp);
+    baseScale = interpolate(f, [0, totalFrames], [1.0, 1.10], clamp);
   } else if (mode === 1) {
-    // 2. تبعيد كاشف (Zoom Out) من 1.14 إلى 1.0
-    baseScale = interpolate(f, [0, totalFrames], [1.14, 1.0], clamp);
+    baseScale = interpolate(f, [0, totalFrames], [1.12, 1.0], clamp);
   } else if (mode === 2) {
-    // 3. تحريك أفقي (Pan Left / Right) مع تكبير 1.08 لتجنب الحواف السوداء
-    baseScale = 1.08;
-    const isEven = index % 2 === 0;
-    panX = interpolate(f, [0, totalFrames], isEven ? [-22, 22] : [22, -22], clamp);
-  } else if (mode === 3) {
-    // 4. دفعة صدمة سريعة (Impact Punch) من 1.12 إلى 1.02 في أول 0.25 ثانية (~8 إطارات)
-    const punchFrames = Math.min(8, totalFrames);
-    if (f <= punchFrames) {
-      baseScale = interpolate(f, [0, punchFrames], [1.12, 1.02], clamp);
-    } else {
-      baseScale = interpolate(f, [punchFrames, totalFrames], [1.02, 1.06], clamp);
-    }
-  } else if (mode === 4) {
-    // 5. انجراف مائل خفيف (Subtle Tilt Drift) بزاوية -1.5 إلى +1.5 درجة
     baseScale = 1.06;
-    rotateDeg = interpolate(f, [0, totalFrames], [-1.5, 1.5], clamp);
+    const isEven = index % 2 === 0;
+    panX = interpolate(f, [0, totalFrames], isEven ? [-15, 15] : [15, -15], clamp);
+  } else if (mode === 3) {
+    const punchFrames = Math.min(8, totalFrames);
+    baseScale = f <= punchFrames ? interpolate(f, [0, punchFrames], [1.1, 1.02], clamp) : 1.04;
+  } else if (mode === 4) {
+    baseScale = 1.05;
   }
 
-  // 3. تفاعل نبض ذروة الصوت (Audio-Reactive Pulse)
-  const words = sc.words || [];
-  const isSpeaking = words.some(
-    (w) => currentTime >= w.s - 0.04 && currentTime <= w.e + 0.04
-  );
-  const pulseSin = Math.sin((f * Math.PI) / 6);
-  const voicePulse = isSpeaking ? interpolate(pulseSin, [-1, 1], [1.0, 1.025]) : 1.0;
-  const glowBrightness = isSpeaking ? interpolate(pulseSin, [-1, 1], [1.0, 1.08]) : 1.0;
-
-  const finalScale = popScale * baseScale * voicePulse;
   const mediaSrc = sc.media || (sc.medias && sc.medias[0]) || null;
 
   return (
-    <AbsoluteFill style={{overflow: 'hidden', background: '#fffbeb'}}>
+    <AbsoluteFill style={{overflow: 'hidden', background: '#000000'}}>
       {mediaSrc ? (
-        <Img
+        <OffthreadVideo
           key={mediaSrc}
           src={staticFile(mediaSrc)}
           style={{
             width: '100%',
             height: '100%',
             objectFit: 'cover',
-            filter: `contrast(1.08) brightness(${1.0 * glowBrightness}) saturate(1.15)`,
-            transform: `scale(${finalScale}) translate(${panX}px, ${panY + slideY}px) rotate(${rotateDeg}deg)`,
-            transformOrigin: 'center center',
+            transform: `scale(${baseScale}) translate(${panX}px, ${panY}px)`,
           }}
+          muted
         />
       ) : (
-        <AbsoluteFill
-          style={{
-            background: 'radial-gradient(circle at center, #fef08a 0%, #fde047 100%)',
-          }}
-        />
+        <AbsoluteFill style={{background: '#111827'}} />
       )}
 
-      {/* توهج ضوئي مبهج يتفاعل مع الصوت */}
-      {isSpeaking && (
-        <div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            boxShadow: 'inset 0 0 45px rgba(255, 183, 3, 0.25)',
-            pointerEvents: 'none',
-          }}
-        />
-      )}
-
-      {/* تدرج سينمائي لطيف لضمان وضوح قراءة النصوص مع عدم إظلام المشهد */}
+      {/* تدرج سينمائي لطيف لضمان وضوح النصوص */}
       <div
         style={{
           position: 'absolute',
           inset: 0,
           background:
-            'linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.05) 45%, rgba(0,0,0,0.3) 100%)',
+            'linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.4) 100%)',
           pointerEvents: 'none',
         }}
       />
@@ -160,7 +153,7 @@ const CenterImpactWord = ({sc, tall}) => {
           fontWeight: 900,
           color: '#ffb703',
           WebkitTextStroke: '3px #000000',
-          textShadow: '0 8px 24px rgba(0,0,0,0.9), 4px 4px 0px #000, -4px -4px 0px #000, 4px -4px 0px #000, -4px 4px 0px #000',
+          textShadow: '0 8px 24px rgba(0,0,0,0.9), 4px 4px 0px #000, -4px -4px 0px #000',
           display: 'inline-block',
           padding: '6px 20px',
           letterSpacing: '1px',
@@ -209,23 +202,17 @@ const pickCharacterPose = (sc, index) => {
   if (sc.shock || t.includes('صدم') || t.includes('مفاجأة') || t.includes('سرعة')) {
     return 'char_shock.png';
   }
-  if (t.includes('غضب') || t.includes('عملاق') || t.includes('تحدي')) {
+  if (t.includes('غضب') || t.includes('تحدي') || t.includes('خطر')) {
     return 'char_angry.png';
   }
   if (t.includes('كيف') || t.includes('فكرت') || t.includes('سؤال')) {
     return 'char_think.png';
   }
-  if (sc.date || sc.level || t.includes('مرحبا') || t.includes('انظر')) {
-    return 'char_point.png';
-  }
-  if (t.includes('خطة') || t.includes('نجح') || t.includes('بطل')) {
-    return 'char_explain.png';
-  }
   const poses = ['character.png', 'char_point.png', 'char_shock.png', 'char_think.png', 'char_angry.png', 'char_explain.png'];
   return poses[index % poses.length];
 };
 
-// بطاقة العنوان أعلى الشاشة بتصميم ملصق ورقي أبيض (White Sticker Badge)
+// بطاقة العنوان أعلى اليمين (White Sticker Badge)
 const PaperStickerHeader = ({level, shock, date, tall}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -256,15 +243,15 @@ const PaperStickerHeader = ({level, shock, date, tall}) => {
     >
       <div
         style={{
-          background: '#ffb703',
-          color: '#000000',
+          background: '#e63946',
+          color: '#ffffff',
           borderRadius: '8px',
           padding: '2px 8px',
           fontSize: tall ? 22 : 18,
           fontWeight: 900,
         }}
       >
-        📌
+        🚨
       </div>
 
       <div style={{display: 'flex', flexDirection: 'column'}}>
@@ -278,18 +265,6 @@ const PaperStickerHeader = ({level, shock, date, tall}) => {
             }}
           >
             {titleText}
-          </span>
-        )}
-        {date && (
-          <span
-            style={{
-              fontSize: tall ? 20 : 16,
-              fontWeight: 700,
-              color: '#555555',
-              marginTop: '2px',
-            }}
-          >
-            📅 {date}
           </span>
         )}
       </div>
@@ -358,7 +333,8 @@ export const Video = ({data, scenes}) => {
 
   return (
     <AbsoluteFill style={{background: '#040608', fontFamily: 'Cairo, sans-serif'}}>
-      <Audio src={staticFile('music.mp3')} volume={0.12} loop />
+      <Audio src={staticFile('music.mp3')} volume={0.10} loop />
+      <BodycamOverlay />
       {scenes.map((sc, index) => {
         const offset = from;
         from += sc.frames;

@@ -1,100 +1,25 @@
 {
-  "title": "مغامرات البطل ذي العصابة الحمراء: التحدي الكرتوني الكبير",
-  "description": "مقطع اختبار وثائقي كرتوني مضيء يستعرض البطل ذي العصابة الحمراء في مواقف حماسية ومرحة.",
+  "title": "مطاردة حقيقية: كواليس كاميرا الشرطة في مواجهة الخطر",
+  "description": "توثيق وثائقي من تسجيلات كاميرات أجساد الشرطة الحقيقية لمطاردة عالية السرعة وتدخل حاسم.",
   "tags": [
-    "كوميك مضيء",
-    "ستيكمان",
-    "مغامرة كرتونية",
-    "العصابة الحمراء",
-    "اختبار المحرك"
+    "شرطة",
+    "مطاردة حقيقية",
+    "bodycam",
+    "وثائقي",
+    "تحقيقات"
   ],
   "scenes": [
-    {
-      "id": 1,
-      "text": "مَرْحَبًا بِكُمْ! أَنَا البَطَلُ ذُو العِصَابَةِ الحَمْرَاءِ، وَاليَوْمَ سَنَخُوضُ مَغَامَرَةً كَرْتُونِيَّةً مُذْهِلَة!",
-      "image_prompt": "stickman protagonist with round white head, red headband, sleeveless white shirt waving happily in a sunlit green park with bright blue sky and colorful flowers",
-      "center_word": "مغامرة جديدة!",
-      "level": "المغامرة الكرتونية",
-      "show_character": true
-    },
-    {
-      "id": 2,
-      "text": "بَدَأَتْ قِصَّتِي عِنْدَمَا قَرَّرْتُ بِنَاءَ أَسْرَعِ سَيَّارَةٍ كَرْتُونِيَّةٍ فِي العَالَمِ بِجُهْدِي الشَّخْصِيّ!",
-      "image_prompt": "stickman protagonist with round white head, red headband, sleeveless white shirt working in a bright sunny garage with tools, building a yellow sports car",
-      "center_word": "السيارة الخارقة!",
-      "show_character": false
-    },
-    {
-      "id": 3,
-      "text": "لَكِنَّ المُفَاجَأَةَ كَانَتْ عِنْدَمَا انْطَلَقَتِ المُنَوَّرَاتُ بِسُرْعَةٍ خَيَالِيَّةٍ لَمْ يَتَوَقَّعْهَا أَحَد!",
-      "image_prompt": "stickman protagonist with round white head, red headband, sleeveless white shirt driving a fast yellow cartoon racecar under bright blue skies on a sunny track",
-      "shock": "سرعة خيالية!",
-      "center_word": "سرعة خيالية!",
-      "show_character": false
-    },
-    {
-      "id": 4,
-      "text": "وَفَجْأَةً ظَهَرَ عِمْلَاقٌ صَخْرِيٌّ مَرِحٌ يَسُدُّ الطَّرِيقَ وَيَطْلُبُ تَحَدِّيًا فِي اللَّعِب!",
-      "image_prompt": "stickman protagonist with round white head, red headband, sleeveless white shirt facing a friendly giant rock monster on a sunny brightly lit road",
-      "center_word": "تحدي العملاق!",
-      "show_character": true
-    },
-    {
-      "id": 5,
-      "text": "فَكَّرْتُ بِسُرْعَةٍ وَاسْتَخْدَمْتُ الخُطَّةَ ب: قَفْزَةً اسْتِعْرَاضِيَّةً مُذْهِلَةً فَوْقَ العَوَائِق!",
-      "image_prompt": "stickman protagonist with round white head, red headband, sleeveless white shirt doing a high leap over obstacles in a bright colorful cartoon arena",
-      "center_word": "قفزة مذهلة!",
-      "show_character": false
-    },
-    {
-      "id": 6,
-      "text": "وَنَجَحَتِ الخُطَّةُ وَسَطَ تَصْفِيقِ وَرَقْصِ الجَمِيعِ فِي السَّاحَةِ المُضِيئَة!",
-      "image_prompt": "stickman protagonist with round white head, red headband, sleeveless white shirt celebrating victorious under bright confetti and sunshine",
-      "center_word": "نجاح باهر!",
-      "show_character": false
-    },
-    {
-      "id": 7,
-      "text": "ثُمَّ انْتَقَلْنَا إِلَى البَحْثِ عَنِ الكَنْزِ الذَّهَبِيِّ المَفْقُودِ فِي جَزِيرَةِ الأُسْطُورَة!",
-      "image_prompt": "stickman protagonist with round white head, red headband, sleeveless white shirt examining a treasure map on a bright sunny tropical island beach",
-      "center_word": "جزيرة الكنز!",
-      "show_character": true
-    },
-    {
-      "id": 8,
-      "text": "وَعَثَرْنَا عَلَى صُنْدُوقِ مَجْوَهَرَاتٍ لَامِعٍ يَتَلأْلأُ تَحْتَ أَطْبَاقِ شَمْسِ الظَّهِيرَة!",
-      "image_prompt": "stickman protagonist with round white head, red headband, sleeveless white shirt opening a glowing golden chest filled with jewels on a sunlit beach",
-      "shock": "الكنز الذهبي!",
-      "center_word": "الكنز الذهبي!",
-      "show_character": false
-    },
-    {
-      "id": 9,
-      "text": "لَكِنَّ القِرْشَ الكَرْتُونِيَّ الوَدُودَ أَرَادَ مُشَارَكَتَنَا الضَّحِكَ وَالاِحْتِفَالَ بِالكَنْز!",
-      "image_prompt": "stickman protagonist with round white head, red headband, sleeveless white shirt laughing alongside a smiling blue cartoon shark near bright shallow waters",
-      "center_word": "صديق جديد!",
-      "show_character": false
-    },
-    {
-      "id": 10,
-      "text": "فَقَرَّرْنَا تَوْزِيعَ الهَدَايَا عَلَى كُلِّ سُكَّانِ القَرْيَةِ المُضِيئَةِ وَالمُبْهِجَة!",
-      "image_prompt": "stickman protagonist with round white head, red headband, sleeveless white shirt sharing gold coins and gifts with happy cartoon village residents under bright sunshine",
-      "center_word": "مشاركة الفرحة!",
-      "show_character": true
-    },
-    {
-      "id": 11,
-      "text": "وَالآنَ أَصْبَحْتُ أُسْطُورَةَ السُّرْعَةِ وَالمَغَامَرَةِ فِي كُلِّ أَنْحَاءِ المَدِينَةِ الكَرْتُونِيَّة!",
-      "image_prompt": "stickman protagonist with round white head, red headband, sleeveless white shirt standing proudly on a podium in a bright colorful cartoon city",
-      "center_word": "بطل المدينة!",
-      "show_character": false
-    },
-    {
-      "id": 12,
-      "text": "اشْتَرِكْ فِي القَنَاةِ وَانْضَمَّ لِمَغَامَرَتِنَا القَادِمَةِ المَلِيئَةِ بِالحَمَاسِ وَالمَرَح!",
-      "image_prompt": "stickman protagonist with round white head, red headband, sleeveless white shirt pointing at a big golden subscribe button in a bright cheerful room",
-      "center_word": "اشترك الآن!",
-      "show_character": false
-    }
+    "{\n      \"id\": 1,\n      \"text\": \"في تمام الساعة الثانية صباحاً، تلقت دورية الشرطة بلاغاً عاجلاً عن سيارة مشبوهة تسير بسرعة جنونية!\",\n      \"center_word\": \"البلاغ العاجل!\",\n      \"level\": \"مطاردة الشرطة الحقيقية\",\n      \"show_character\": true\n    }",
+    "{\n      \"id\": 2,\n      \"text\": \"رصدت كاميرا جسم الضابط السيارة أثناء انطلاق الدورية ورائها واستخدام أضواء الطوارئ للتنبيه!\",\n      \"center_word\": \"رصد الهدف!\",\n      \"show_character\": false\n    }",
+    "{\n      \"id\": 3,\n      \"text\": \"رفض السائق الامتثال لأوامر التوقف، وزاد من سرعته لتبدأ مطاردة خطيرة عبر الطرق السريعة!\",\n      \"shock\": \"رفض التوقف!\",\n      \"center_word\": \"هروب خطير!\",\n      \"show_character\": false\n    }",
+    "{\n      \"id\": 4,\n      \"text\": \"قام المشتبه به بمناورات خطيرة وتجاوز الإشارات الحمراء معرضاً حياة السائقين للخطر!\",\n      \"center_word\": \"مناورة خطيرة!\",\n      \"show_character\": true\n    }",
+    "{\n      \"id\": 5,\n      \"text\": \"صدرت الأوامر فوراً من غرفة العمليات لتنسيق خطة إغلاق المحاور وتطويق المركبة!\",\n      \"center_word\": \"تنسيق التدخل!\",\n      \"show_character\": false\n    }",
+    "{\n      \"id\": 6,\n      \"text\": \"انضمت وحدات إضافية للمطاردة وتم نشر الأشرطة المسمارية على الطريق لإيقاف الإطارات!\",\n      \"center_word\": \"فخ الإطارات!\",\n      \"show_character\": false\n    }",
+    "{\n      \"id\": 7,\n      \"text\": \"فقد السائق السيطرة على المركبة بعد اختراق السلاسل المسمارية وانحرفت نحو الرصيف!\",\n      \"shock\": \"انحراف المركبة!\",\n      \"center_word\": \"فقدان السيطرة!\",\n      \"show_character\": true\n    }",
+    "{\n      \"id\": 8,\n      \"text\": \"ترجل ضباط الشرطة فوراً من سياراتهم مع توجيه السلاح والنداء الأخير للخروج!\",\n      \"center_word\": \"اقتحام فورى!\",\n      \"show_character\": false\n    }",
+    "{\n      \"id\": 9,\n      \"text\": \"وثقت كاميرا الجسد لحظات التوتر العالي أثناء تثبيت المشتبه به وتقييد يديه بنجاح!\",\n      \"center_word\": \"السيطرة التامة!\",\n      \"show_character\": false\n    }",
+    "{\n      \"id\": 10,\n      \"text\": \"أظهر التفتيش الدقيق للمركبة وجود مواد غير قانونية وأسلحة تم التحفظ عليها فوراً!\",\n      \"center_word\": \"ضبط الأدلة!\",\n      \"show_character\": true\n    }",
+    "{\n      \"id\": 11,\n      \"text\": \"تمت السيطرة على الموقف بالكامل دون وقوع أي إصابات بين المدنيين أو رجال الأمن!\",\n      \"center_word\": \"إنهاء الخطر!\",\n      \"show_character\": false\n    }",
+    "{\n      \"id\": 12,\n      \"text\": \"تابونا لمشاهدة المزيد من التحقيقات الوثائقية الواقعية الموثقة بكاميرات الشرطة الحقيقية!\",\n      \"center_word\": \"اشترك الآن!\",\n      \"show_character\": false\n    }"
   ]
 }
