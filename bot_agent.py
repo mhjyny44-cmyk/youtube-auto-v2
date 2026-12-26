@@ -1,6 +1,7 @@
 import os
 import json
 import subprocess
+import time
 import requests
 from pathlib import Path
 from google import genai
@@ -50,38 +51,53 @@ def get_all_repo_files():
 def get_telegram_updates():
     if not TOKEN:
         return [], None
-    offset = int(STATE_FILE.read_text().strip()) + 1 if STATE_FILE.exists() else 0
-    r = requests.get(f"{BASE}/getUpdates", params={"offset": offset, "timeout": 10}).json()
-    updates = r.get("result", [])
-    if not updates:
-        return [], None
-    last_id = str(updates[-1]["update_id"])
-    msgs = []
-    for u in updates:
-        m = u.get("message", {})
-        if str(m.get("chat", {}).get("id")) != CHAT_ID:
-            continue
-        if "photo" in m:
-            fid = m["photo"][-1]["file_id"]
-            if download_tg_file(fid, "remotion-video/public/character.png"):
-                msgs.append("[تم رفع صورة وحفظها في المسار: remotion-video/public/character.png]")
-        if "document" in m:
-            doc = m["document"]
-            fname = doc.get("file_name", "uploaded_file")
-            if download_tg_file(doc["file_id"], f"remotion-video/public/{fname}"):
-                msgs.append(f"[تم رفع ملف وحفظه في المسار: remotion-video/public/{fname}]")
-        if "caption" in m:
-            msgs.append(m["caption"])
-        if "text" in m:
-            msgs.append(m["text"])
-    return msgs, last_id
+    
+    start_time = time.time()
+    max_duration = 9 * 60  # 9 دقائق
+    poll_interval = 2.0     # كل ثانيتين
+    
+    while time.time() - start_time < max_duration:
+        offset = int(STATE_FILE.read_text().strip()) + 1 if STATE_FILE.exists() else 0
+        try:
+            r = requests.get(f"{BASE}/getUpdates", params={"offset": offset, "timeout": 2}, timeout=5).json()
+            updates = r.get("result", [])
+            if updates:
+                # قراءة أحدث رسالة فقط (updates[-1]) وحفظ last_id فوراً
+                latest = updates[-1]
+                last_id = str(latest["update_id"])
+                STATE_FILE.write_text(last_id)
+                
+                msgs = []
+                m = latest.get("message", {})
+                if str(m.get("chat", {}).get("id")) == CHAT_ID:
+                    if "photo" in m:
+                        fid = m["photo"][-1]["file_id"]
+                        if download_tg_file(fid, "remotion-video/public/character.png"):
+                            msgs.append("[تم رفع صورة وحفظها في المسار: remotion-video/public/character.png]")
+                    if "document" in m:
+                        doc = m["document"]
+                        fname = doc.get("file_name", "uploaded_file")
+                        if download_tg_file(doc["file_id"], f"remotion-video/public/{fname}"):
+                            msgs.append(f"[تم رفع ملف وحفظه في المسار: remotion-video/public/{fname}]")
+                    if "caption" in m:
+                        msgs.append(m["caption"])
+                    if "text" in m:
+                        msgs.append(m["text"])
+                if msgs:
+                    return msgs, last_id
+        except Exception as e:
+            print(f"Polling error: {e}")
+        
+        time.sleep(poll_interval)
+        
+    return [], None
 
 
 def main():
     msgs, last_id = get_telegram_updates()
     if not msgs:
         Path(".skip_video").write_text("1")
-        print("لا توجد رسائل جديدة.")
+        print("لا توجد رسائل جديدة خلال فترة الانتظار.")
         return
 
     cmd = "\n".join(msgs)

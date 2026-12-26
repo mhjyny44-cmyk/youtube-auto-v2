@@ -8,6 +8,10 @@ on:
       - 'scripts/story.json'
   workflow_dispatch:
 
+concurrency:
+  group: auto-video-group
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -83,4 +87,3 @@ jobs:
             output/*.mp4
             remotion-video/out/*.mp4
           if-no-files-found: ignore
-
