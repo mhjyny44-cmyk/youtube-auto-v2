@@ -164,9 +164,10 @@ def main():
 
     subprocess.run(["git", "config", "user.name", "Telegram-Master-Bot"], check=True)
     subprocess.run(["git", "config", "user.email", "bot@youtube-auto.local"], check=True)
+    subprocess.run(["git", "config", "pull.rebase", "false"], check=False)
     subprocess.run(["git", "add", "-A"], check=True)
     subprocess.run(["git", "commit", "-m", "Master update from Telegram"], check=False)
-    subprocess.run(["git", "pull", "-X", "ours", "--no-edit"], check=False)
+    subprocess.run(["git", "pull", "--no-rebase", "-X", "ours", "--no-edit"], check=False)
     subprocess.run(["git", "push"], check=True)
 
     run_vid = result.get("run_video", True)
