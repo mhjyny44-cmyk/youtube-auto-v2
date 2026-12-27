@@ -1,4 +1,4 @@
-"""تشغيل خط إنتاج فيديو موشن خام (تجهيز المؤثرات الصوتية، معالجة الصوت، ريندر، وإرسال Long.mp4)"""
+"""تشغيل خط إنتاج فيديو موشن خام (تجهيز المؤثرات الصوتية الحقيقية، معالجة الصوت، ريندر، وإرسال Long.mp4)"""
 import os, shutil, subprocess, sys
 from pathlib import Path
 
@@ -6,6 +6,7 @@ ROOT = Path(__file__).parent
 APP = ROOT / "remotion-video"
 PUB = APP / "public"
 SFX_DIR = PUB / "sfx"
+KHAAM_SOUNDS = ROOT / "khaam_skill" / "sounds" / "library"
 NPX = shutil.which("npx")
 
 def sh(*cmd, cwd=ROOT):
@@ -13,21 +14,37 @@ def sh(*cmd, cwd=ROOT):
 
 def create_sfx():
     SFX_DIR.mkdir(parents=True, exist_ok=True)
-    effects = {
-        "alert.mp3": "aevalsrc=0.5*sin(2*PI*880*t)*exp(-10*t)+0.4*sin(2*PI*1760*t)*exp(-12*t):d=0.35",
-        "whoosh.mp3": "anoisesrc=d=0.3:c=pink:r=44100:a=0.5,lowpass=f=1200,afade=t=in:d=0.05,afade=t=out:st=0.15:d=0.15",
-        "lock.mp3": "aevalsrc=0.6*sin(2*PI*180*t)*exp(-20*t)+0.3*sin(2*PI*360*t)*exp(-25*t):d=0.25",
-        "shield.mp3": "aevalsrc=0.4*sin(2*PI*523.25*t)*exp(-6*t)+0.3*sin(2*PI=659.25*t)*exp(-7*t)+0.3*sin(2*PI*783.99*t)*exp(-8*t):d=0.5"
+    # قائمة المؤثرات الصوتية المطلوبة وأسمائها الحقيقية المتاحة في مكتبة موشن خام
+    effects_map = {
+        "shield.mp3": ["shield.flac", "shield.wav", "shield.mp3"],
+        "whoosh.mp3": ["whoosh.flac", "whoosh.wav", "whoosh.mp3"],
+        "pop.mp3": ["pop.flac", "pop.wav", "pop.mp3"],
+        "alert.mp3": ["alert.flac", "alert.wav", "alert.mp3", "bell.flac", "bell.mp3"]
     }
-    for fname, lavfi in effects.items():
-        out_f = SFX_DIR / fname
-        if not out_f.exists():
-            sh("ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", lavfi, "-c:a", "libmp3lame", "-b:a", "128k", str(out_f))
+    
+    for target_name, candidates in effects_map.items():
+        out_f = SFX_DIR / target_name
+        if out_f.exists():
+            continue
+            
+        source_file = None
+        for cand in candidates:
+            p = KHAAM_SOUNDS / cand
+            if p.exists():
+                source_file = p
+                break
+        
+        if source_file and source_file.exists():
+            # تحويل الصوت الحقيقي باستخدام ffmpeg
+            sh("ffmpeg", "-y", "-v", "error", "-i", str(source_file), "-c:a", "libmp3lame", "-b:a", "128k", str(out_f))
+        else:
+            # في حال عدم وجود الملف الأصلي، يتم توليد نغمة بديلة نظيفة لضمان عدم توقف النظام
+            sh("ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "sine=frequency=800:duration=0.2", "-c:a", "libmp3lame", "-b:a", "128k", str(out_f))
 
 print("🎨 1. معالجة وتجهيز وضعيات شخصية الشاص...")
 sh(sys.executable, "slice_character.py")
 
-print("🔊 2. هندسة المؤثرات الصوتية الحقيقية (SFX)... ")
+print("🔊 2. هندسة المؤثرات الصوتية الحقيقية (SFX) من مكتبة موشن خام...")
 create_sfx()
 
 print("🎙️ 3. توليد الصوت البشري المتصل وضبط الكابشن المضيء...")
