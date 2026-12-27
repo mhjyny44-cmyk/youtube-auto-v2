@@ -17,7 +17,6 @@ import '@fontsource/cairo/arabic-900.css';
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'};
 
-// شريط التقدم السينمائي العلوي وفق أسلوب الفيديوهات المرجعية السريعة
 const TopProgressBar = ({totalFrames}) => {
   const f = useCurrentFrame();
   const progress = interpolate(f, [0, totalFrames], [0, 100], clamp);
@@ -45,7 +44,6 @@ const TopProgressBar = ({totalFrames}) => {
   );
 };
 
-// خلفية موشن خام الدافئة مع ملمس الورق وشبكة الحركة
 const KhaamBackground = ({sc, index}) => {
   const f = useCurrentFrame();
   const totalFrames = Math.max(1, sc.frames || 90);
@@ -85,7 +83,6 @@ const KhaamBackground = ({sc, index}) => {
   );
 };
 
-// عناصر الموشن جرافيك السينمائية المعبرة
 const MotionGraphicScene = ({sc, tall}) => {
   const f = useCurrentFrame();
   const type = sc.type || 'wake_shock';
@@ -350,14 +347,12 @@ const MotionGraphicScene = ({sc, tall}) => {
   );
 };
 
-// بطاقة التأثير المركزي P5 مع إخفاء تدريجي بعد الظهور الخاطف
 const CenterImpactBadge = ({word, tall, durationFrames}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   if (!word) return null;
 
   const pop = spring({frame: f, fps, config: {damping: 10, mass: 0.5, stiffness: 220}});
-  // تتلاشى بعد أول 40 إطاراً لتركيز الانتباه على القصة والكابشن
   const opacity = interpolate(f, [0, 8, 38, 48], [0, 1, 1, 0], clamp);
   if (opacity <= 0.01) return null;
 
@@ -394,7 +389,6 @@ const CenterImpactBadge = ({word, tall, durationFrames}) => {
   );
 };
 
-// شخصية القناة بالشاص بنسبة 25% من اللقطات
 const ChannelCharacter = ({pose, tall}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -424,7 +418,6 @@ const ChannelCharacter = ({pose, tall}) => {
   );
 };
 
-// بطاقة عنوان المشهد المقتضبة بالأعلى
 const SceneHeader = ({title, tall}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -458,7 +451,6 @@ const SceneHeader = ({title, tall}) => {
   );
 };
 
-// كابشن موشن خام المضيء كلمة بكلمة (Word-Lit)
 const WordLitCaption = ({words, tall}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
