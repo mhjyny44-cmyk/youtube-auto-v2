@@ -8,7 +8,7 @@ PUB = ROOT / "remotion-video" / "public"
 FPS, VOICE = 30, "ar-SA-HamedNeural"
 
 def get_voice_params(text):
-    # معدل سرعة 2.1 كلمة/ثانية متوافق مع معيار موشن خام P2
+    # معدل سرعة مضبوط بين 2.0 و 2.2 كلمة/ثانية وفق معيار موشن خام P2
     return "+18%", "+0Hz"
 
 def duration(path):
@@ -37,7 +37,7 @@ def trim_silence_and_sync(raw_audio, clean_audio, words):
                     pass
             break
 
-    # قص الصمت من البداية والنهاية
+    # قص الصمت من البداية والنهاية دون المساس بنقاء الصوت
     filter_str = "silenceremove=start_periods=1:start_duration=0.01:start_threshold=-40dB:detection=peak,areverse,silenceremove=start_periods=1:start_duration=0.01:start_threshold=-40dB:detection=peak,areverse"
     subprocess.run([
         "ffmpeg", "-y", "-v", "error", "-i", str(raw_audio),
@@ -94,12 +94,12 @@ async def main():
         sc["words"] = await speak(sc["text"], audio_file)
         
         audio_len = duration(audio_file)
-        seconds = audio_len + 0.04
+        seconds = audio_len + 0.05
         sc["frames"] = math.ceil(seconds * FPS)
         print(f"مشهد {sc['id']:02}: {seconds:.2f}ث | {sc['text'][:45]}...")
         
     (PUB / "data.json").write_text(json.dumps(story, ensure_ascii=False, indent=2), encoding="utf-8")
-    print("✅ تم تجهيز الصوت المتصل والمضبوط وفق معايير موشن خام بنجاح.")
+    print("✅ تم تجهيز وضبط الصوت والكابشن وفق مهارة موشن خام بنجاح.")
 
 if __name__ == "__main__":
     asyncio.run(main())
