@@ -16,12 +16,21 @@ def create_sfx():
     SFX_DIR.mkdir(parents=True, exist_ok=True)
     # قائمة المؤثرات الصوتية المطلوبة وأسمائها الحقيقية المتاحة في مكتبة موشن خام
     effects_map = {
+        "lock.mp3": ["lock.flac", "lock.wav", "lock.mp3", "shield.flac"],
         "shield.mp3": ["shield.flac", "shield.wav", "shield.mp3"],
         "whoosh.mp3": ["whoosh.flac", "whoosh.wav", "whoosh.mp3"],
         "pop.mp3": ["pop.flac", "pop.wav", "pop.mp3"],
-        "alert.mp3": ["alert.flac", "alert.wav", "alert.mp3", "bell.flac", "bell.mp3"]
+        "alert.mp3": ["alert.flac", "alert.wav", "alert.mp3", "bell.flac", "bell.mp3"],
+        "click.mp3": ["click.flac", "click.wav", "click.mp3", "pop.flac"]
     }
     
+    fallback_source = None
+    for cand in ["pop.flac", "pop.wav", "pop.mp3", "whoosh.flac"]:
+        p = KHAAM_SOUNDS / cand
+        if p.exists():
+            fallback_source = p
+            break
+
     for target_name, candidates in effects_map.items():
         out_f = SFX_DIR / target_name
         if out_f.exists():
@@ -33,6 +42,9 @@ def create_sfx():
             if p.exists():
                 source_file = p
                 break
+        
+        if not source_file and fallback_source and fallback_source.exists():
+            source_file = fallback_source
         
         if source_file and source_file.exists():
             # تحويل الصوت الحقيقي باستخدام ffmpeg
