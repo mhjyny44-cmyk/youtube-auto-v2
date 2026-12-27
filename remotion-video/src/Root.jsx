@@ -5,30 +5,35 @@ import {Video} from './Video';
 const load = async () => (await fetch(staticFile('data.json'))).json();
 const total = (s) => s.reduce((a, x) => a + x.frames, 0);
 
-// مقاطع Shorts: تبدأ من كل مشهد highlight وتمتد من 45 إلى 58 ثانية (~1750 إطاراً)
-const clip = (scenes, n) => {
-  let i = scenes.findIndex((s) => s.highlight === n);
-  if (i < 0) i = Math.floor(((n - 1) * scenes.length) / 3);
-  const out = [];
-  for (const s of scenes.slice(i)) {
-    if (total(out) + s.frames > 1750) break;
-    out.push(s);
-  }
-  return out;
-};
-
-const meta = (n) => async () => {
+const meta = (tall) => async () => {
   const data = await load();
-  const scenes = n ? clip(data.scenes, n) : data.scenes;
-  return {durationInFrames: total(scenes), props: {data, scenes}};
+  const scenes = data.scenes || [];
+  return {durationInFrames: Math.max(30, total(scenes)), props: {data, scenes, tall}};
 };
 
 export const Root = () => (
   <>
-    {[0, 1, 2, 3].map((n) => (
-      <Composition key={n} id={n ? `Short${n}` : 'Long'} component={Video} fps={30}
-        width={n ? 1080 : 1920} height={n ? 1920 : 1080} durationInFrames={30}
-        defaultProps={{data: null, scenes: []}} calculateMetadata={meta(n)} />
-    ))}
+    {/* المقاس العمودي 9:16 للفيديوهات القصيرة (Shorts / Reels / TikTok) */}
+    <Composition
+      id="Short"
+      component={Video}
+      fps={30}
+      width={1080}
+      height={1920}
+      durationInFrames={900}
+      defaultProps={{data: null, scenes: [], tall: true}}
+      calculateMetadata={meta(true)}
+    />
+    {/* المقاس الأفقي 16:9 لفيديوهات اليوتيوب الطويلة */}
+    <Composition
+      id="Long"
+      component={Video}
+      fps={30}
+      width={1920}
+      height={1080}
+      durationInFrames={900}
+      defaultProps={{data: null, scenes: [], tall: false}}
+      calculateMetadata={meta(false)}
+    />
   </>
 );

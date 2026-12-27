@@ -1,11 +1,10 @@
-"""إرسال الفيديو الطويل إلى تليجرام، ورفع اختياري إلى يوتيوب (private)"""
+"""إرسال الفيديو إلى تليجرام، ورفع اختياري إلى يوتيوب (private)"""
 import json, os, subprocess, sys
 from pathlib import Path
 import requests
 
 ROOT = Path(__file__).parent
 OUT = ROOT / "out"
-FILES = [OUT / "Long.mp4"]
 
 STORY = json.loads((ROOT / "scripts/story.json").read_text(encoding="utf-8"))
 
@@ -22,13 +21,22 @@ def fit(path, limit_mb=48):
                     "-movflags", "+faststart", str(small)], check=True)
     return small
 
+def get_videos():
+    candidates = [OUT / "Short.mp4", OUT / "Long.mp4"]
+    found = [p for p in candidates if p.exists()]
+    if not found:
+        found = list(OUT.glob("*.mp4"))
+    return found
+
 def send_telegram():
     token, chat = os.getenv("TELEGRAM_BOT_TOKEN"), os.getenv("TELEGRAM_CHAT_ID")
     if not token or not chat:
         raise SystemExit("أضف TELEGRAM_BOT_TOKEN و TELEGRAM_CHAT_ID")
-    for path in FILES:
-        if not path.exists():
-            continue
+    files = get_videos()
+    if not files:
+        print("لا توجد ملفات فيديو مرندرة لإرسالها.")
+        return
+    for path in files:
         video = fit(path)
         with open(video, "rb") as f:
             try:
@@ -60,10 +68,8 @@ def upload_youtube():
         creds = InstalledAppFlow.from_client_secrets_file(ROOT / "client_secrets.json", scopes).run_local_server(port=0)
     token.write_text(creds.to_json())
     yt = build("youtube", "v3", credentials=creds)
-    for path in FILES:
-        if not path.exists():
-            continue
-        suffix = "" if path.stem == "Long" else f" #{path.stem[-1]} #Shorts"
+    for path in get_videos():
+        suffix = "" if path.stem == "Long" else f" #Shorts"
         body = {"snippet": {"title": STORY["title"][:100 - len(suffix)] + suffix,
                             "description": STORY["description"], "tags": STORY["tags"], "categoryId": "24"},
                 "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False}}

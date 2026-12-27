@@ -1,7 +1,8 @@
-"""تشغيل خط إنتاج فيديو موشن خام (تجهيز المؤثرات الصوتية الحقيقية، معالجة الصوت، ريندر، وإرسال Long.mp4)"""
+"""تشغيل خط إنتاج فيديو موشن خام مع مطابقة أسلوب الفيديو المرجعي تلقائياً"""
 import os, shutil, subprocess, sys
 from pathlib import Path
 import download_khaam
+from analyze_reference import get_reference_info
 
 ROOT = Path(__file__).parent
 APP = ROOT / "remotion-video"
@@ -59,13 +60,18 @@ def create_sfx():
         else:
             sh("ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "sine=frequency=800:duration=0.2", "-c:a", "libmp3lame", "-b:a", "128k", str(out_f))
 
-print("🎨 1. معالجة وتجهيز وضعيات شخصية الشاص...")
+print("🔍 1. فحص وتطبيق أسلوب الفيديو المرجعي...")
+ref_info = get_reference_info()
+comp_name = ref_info["comp"] if ref_info else "Short"
+print(f"🎯 النمط المعتمد للمقطع القادم: {comp_name} ({'عمودي 9:16 Shorts' if comp_name == 'Short' else 'أفقي 16:9'})")
+
+print("🎨 2. معالجة وتجهيز وضعيات شخصية الشاص...")
 sh(sys.executable, "slice_character.py")
 
-print("🔊 2. هندسة المؤثرات الصوتية الحقيقية (SFX) من مكتبة موشن خام...")
+print("🔊 3. هندسة المؤثرات الصوتية الحقيقية (SFX) من مكتبة موشن خام...")
 create_sfx()
 
-print("🎙️ 3. توليد الصوت البشري المتصل وضبط الكابشن المضيء...")
+print("🎙️ 4. توليد الصوت البشري وضبط الكابشن المضيء Word-Lit...")
 sh(sys.executable, "voice.py")
 
 music = PUB / "music.mp3"
@@ -77,11 +83,13 @@ if not music.exists():
 if not (APP / "node_modules").exists():
     sh(shutil.which("npm"), "install", cwd=APP)
     
-(ROOT / "out").mkdir(exist_ok=True)
+out_dir = ROOT / "out"
+out_dir.mkdir(exist_ok=True)
+out_target = out_dir / f"{comp_name}.mp4"
 
-print("🎬 4. جاري ريندر فيديو موشن خام النهائي (Long.mp4)... ")
-sh(NPX, "remotion", "render", "src/index.js", "Long", str(ROOT / "out" / "Long.mp4"), cwd=APP)
+print(f"🎬 5. جاري ريندر فيديو موشن خام ({comp_name}.mp4)... ")
+sh(NPX, "remotion", "render", "src/index.js", comp_name, str(out_target), cwd=APP)
 
 if "--no-send" not in sys.argv:
-    print("🚀 5. إرسال الفيديو فوراً عبر تليجرام...")
+    print("🚀 6. إرسال الفيديو فوراً عبر تليجرام...")
     sh(sys.executable, "upload.py", *[a for a in sys.argv[1:] if a == "--youtube"])
