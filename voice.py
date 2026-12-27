@@ -37,12 +37,14 @@ def trim_silence_and_sync(raw_audio, clean_audio, words):
                     pass
             break
 
-    # قص الصمت من البداية والنهاية دون المساس بنقاء الصوت
     filter_str = "silenceremove=start_periods=1:start_duration=0.01:start_threshold=-40dB:detection=peak,areverse,silenceremove=start_periods=1:start_duration=0.01:start_threshold=-40dB:detection=peak,areverse"
-    subprocess.run([
+    res = subprocess.run([
         "ffmpeg", "-y", "-v", "error", "-i", str(raw_audio),
         "-af", filter_str, "-c:a", "libmp3lame", "-b:a", "192k", str(clean_audio)
-    ], check=True)
+    ])
+    if res.returncode != 0 or not clean_audio.exists() or clean_audio.stat().st_size == 0:
+        shutil.copy(raw_audio, clean_audio)
+        start_silence = 0.0
 
     synced_words = []
     for w in words:
@@ -59,7 +61,7 @@ async def speak(text, out_path):
     for attempt in range(4):
         try:
             words = []
-            tts = edge_tts.Communicate(text, VOICE, rate=rate, pitch=pitch, boundary="WordBoundary")
+            tts = edge_tts.Communicate(text, VOICE, rate=rate, pitch=pitch)
             with open(raw_temp, "wb") as f:
                 async for c in tts.stream():
                     if c["type"] == "audio":
@@ -68,7 +70,11 @@ async def speak(text, out_path):
                         start = c["offset"] / 1e7
                         words.append({"w": c["text"], "s": start, "e": start + c["duration"] / 1e7})
             if not words:
-                raise RuntimeError("لم تصل توقيتات الكلمات")
+                raw_len = duration(raw_temp)
+                raw_words = text.split()
+                step = raw_len / max(1, len(raw_words))
+                words = [{"w": w, "s": i * step, "e": (i + 1) * step} for i, w in enumerate(raw_words)]
+                
             synced = trim_silence_and_sync(raw_temp, out_path, words)
             raw_temp.unlink(missing_ok=True)
             return synced

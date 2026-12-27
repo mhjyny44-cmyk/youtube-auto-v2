@@ -1,6 +1,7 @@
 """تشغيل خط إنتاج فيديو موشن خام (تجهيز المؤثرات الصوتية الحقيقية، معالجة الصوت، ريندر، وإرسال Long.mp4)"""
 import os, shutil, subprocess, sys
 from pathlib import Path
+import download_khaam
 
 ROOT = Path(__file__).parent
 APP = ROOT / "remotion-video"
@@ -13,6 +14,12 @@ def sh(*cmd, cwd=ROOT):
     subprocess.run(cmd, cwd=cwd, check=True)
 
 def create_sfx():
+    try:
+        if not KHAAM_SOUNDS.exists():
+            download_khaam.main()
+    except Exception as e:
+        print(f"تنبيه أثناء تحميل أصوات موشن خام: {e}")
+        
     SFX_DIR.mkdir(parents=True, exist_ok=True)
     effects_map = {
         "lock.mp3": ["lock.flac", "lock.wav", "lock.mp3", "shield.flac"],

@@ -1,6 +1,6 @@
 import os, shutil
 from pathlib import Path
-from PIL import Image
+from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).parent
 PUB = ROOT / "remotion-video" / "public"
@@ -71,7 +71,21 @@ def slice_sheet(img_path):
         cell_transparent.save(out_path, "PNG")
         print(f"✅ تم استخراج وحفظ: {filename}")
 
+def generate_vector_avatar(path):
+    im = Image.new("RGBA", (400, 600), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(im)
+    # رسم سيارة الشاص والشخصية بشكل هندسي جميل وأنيق كاحتياط
+    draw.rectangle([60, 380, 340, 520], fill="#b45309", outline="#f59e0b", width=4)
+    draw.ellipse([80, 480, 150, 550], fill="#1c1917", outline="#78716c", width=4)
+    draw.ellipse([250, 480, 320, 550], fill="#1c1917", outline="#78716c", width=4)
+    draw.polygon([(140, 380), (180, 300), (280, 300), (310, 380)], fill="#1e293b", outline="#f59e0b", width=3)
+    # الشخصية بملامح كرتونية عربية
+    draw.ellipse([180, 210, 260, 290], fill="#d97706")
+    draw.ellipse([170, 190, 270, 240], fill="#dc2626")
+    im.save(path, "PNG")
+
 def main():
+    PUB.mkdir(parents=True, exist_ok=True)
     target = None
     candidates = [
         PUB / "image_bbddb9a3.jpg",
@@ -86,19 +100,17 @@ def main():
             
     if target:
         slice_sheet(target)
-    else:
-        print("تنبيه: لم يتم العثور على ملف شبكة الشخصيات، جاري التحقق من الوضعيات الموجودة.")
 
-    # ضمان عدم تعطل الريندر في حال غياب أي ملف
     poses = ["char_point.png", "char_shock.png", "char_think.png", "char_angry.png", "char_explain.png", "character.png"]
-    fallback = next((PUB / p for p in poses if (PUB / p).exists()), None)
+    fallback = next((PUB / p for p in poses if (PUB / p).exists() and (PUB / p).stat().st_size > 0), None)
     for p in poses:
         dest = PUB / p
-        if not dest.exists():
+        if not dest.exists() or dest.stat().st_size == 0:
             if fallback:
                 shutil.copy(fallback, dest)
             else:
-                Image.new("RGBA", (400, 600), (0, 0, 0, 0)).save(dest)
+                generate_vector_avatar(dest)
+                fallback = dest
 
 if __name__ == "__main__":
     main()

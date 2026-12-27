@@ -37,7 +37,6 @@ const KhaamBackground = ({sc, index}) => {
         overflow: 'hidden',
       }}
     >
-      {/* ملمس ورقي ونقاط هندسية خفيفة */}
       <div
         style={{
           position: 'absolute',
@@ -47,7 +46,6 @@ const KhaamBackground = ({sc, index}) => {
           transform: `scale(${scale}) translateX(${panX}px)`,
         }}
       />
-      {/* خطوط فنية دقيقة تحاكي التوثيق والخرائط */}
       <div
         style={{
           position: 'absolute',
@@ -64,7 +62,6 @@ const KhaamBackground = ({sc, index}) => {
 // مشاهد الموشن جرافيك المتنوعة والمخصصة للقصة بدلاً من البطاقات المكررة
 const MotionGraphicScene = ({sc, index}) => {
   const f = useCurrentFrame();
-  const {fps} = useVideoConfig();
   const type = sc.type || 'wake_shock';
   const totalFrames = Math.max(1, sc.frames || 90);
   const scale = interpolate(f, [0, totalFrames], [1.0, 1.05], clamp);
@@ -454,13 +451,27 @@ const WordLitCaption = ({words, tall}) => {
   if (!words || words.length === 0) return null;
 
   const wordsPerLine = tall ? 6 : 9;
-  let currentIndex = words.findIndex((w) => currentTime >= w.s && currentTime <= (w.e + 0.08));
-  if (currentIndex === -1) {
-    currentIndex = words.findIndex((w) => currentTime < w.s);
-    currentIndex = currentIndex === -1 ? words.length - 1 : Math.max(0, currentIndex - 1);
+  
+  let activeIndex = -1;
+  for (let i = 0; i < words.length; i++) {
+    if (currentTime >= words[i].s && currentTime <= (words[i].e + 0.08)) {
+      activeIndex = i;
+      break;
+    }
+  }
+  if (activeIndex === -1) {
+    for (let i = words.length - 1; i >= 0; i--) {
+      if (currentTime > words[i].e) {
+        activeIndex = i;
+        break;
+      }
+    }
+    if (activeIndex === -1 && words.length > 0) {
+      activeIndex = 0;
+    }
   }
 
-  const chunkStart = Math.floor(currentIndex / wordsPerLine) * wordsPerLine;
+  const chunkStart = Math.floor(Math.max(0, activeIndex) / wordsPerLine) * wordsPerLine;
   const currentChunk = words.slice(chunkStart, chunkStart + wordsPerLine);
 
   return (
@@ -468,9 +479,9 @@ const WordLitCaption = ({words, tall}) => {
       dir="rtl"
       style={{
         position: 'absolute',
-        bottom: tall ? 320 : 50,
-        left: tall ? 25 : 330,
-        right: 35,
+        bottom: tall ? 320 : 55,
+        left: tall ? 30 : 340,
+        right: 40,
         textAlign: 'center',
         zIndex: 43,
         display: 'flex',
@@ -484,8 +495,8 @@ const WordLitCaption = ({words, tall}) => {
     >
       {currentChunk.map((w, idx) => {
         const realIdx = chunkStart + idx;
-        const isCurrent = currentTime >= w.s && currentTime <= (w.e + 0.06);
-        const isPast = currentTime > w.e + 0.06;
+        const isCurrent = currentTime >= w.s && currentTime <= (w.e + 0.08);
+        const isPast = currentTime > (w.e + 0.08);
 
         let color = 'rgba(255, 255, 255, 0.45)';
         let scale = 1.0;
@@ -494,7 +505,7 @@ const WordLitCaption = ({words, tall}) => {
         if (isCurrent) {
           color = '#ffb703';
           scale = 1.15;
-          textShadow = '0 0 16px rgba(255, 183, 3, 0.9), 0 4px 12px rgba(0,0,0,0.95)';
+          textShadow = '0 0 16px rgba(255, 183, 3, 0.95), 0 4px 12px rgba(0,0,0,0.95)';
         } else if (isPast) {
           color = '#ffffff';
         }
@@ -504,10 +515,10 @@ const WordLitCaption = ({words, tall}) => {
             key={realIdx}
             style={{
               color,
-              fontSize: tall ? 46 : 40,
+              fontSize: tall ? 46 : 38,
               fontWeight: 900,
               transform: `scale(${scale})`,
-              transition: 'transform 0.05s ease, color 0.05s ease',
+              transition: 'transform 0.06s ease, color 0.06s ease',
               display: 'inline-block',
               textShadow,
               letterSpacing: '0.4px',
@@ -542,7 +553,6 @@ export const Video = ({data, scenes}) => {
         const offset = from;
         from += sc.frames;
 
-        // ظهور شخصية القناة بالشاص بنسبة 25% من اللقطات
         const showCharacter = sc.show_character !== undefined ? sc.show_character : index % 4 === 0;
         const pose = poses[index % poses.length];
 
