@@ -72,12 +72,18 @@ def get_telegram_updates():
                     if "photo" in m:
                         fid = m["photo"][-1]["file_id"]
                         if download_tg_file(fid, "remotion-video/public/character.png"):
-                            msgs.append("[تم رفع صورة وحفظها في المسار: remotion-video/public/character.png]")
+                            msgs.append("[تم استلام صورة وحفظها في: remotion-video/public/character.png]")
+                    if "video" in m:
+                        vid = m["video"]
+                        fname = vid.get("file_name", "reference_video.mp4")
+                        if download_tg_file(vid["file_id"], f"reference/{fname}"):
+                            msgs.append(f"[تم استلام مقطع فيديو مرجعي وحفظه في: reference/{fname}]")
                     if "document" in m:
                         doc = m["document"]
                         fname = doc.get("file_name", "uploaded_file")
-                        if download_tg_file(doc["file_id"], f"remotion-video/public/{fname}"):
-                            msgs.append(f"[تم رفع ملف وحفظه في المسار: remotion-video/public/{fname}]")
+                        save_p = f"reference/{fname}" if any(fname.lower().endswith(ext) for ext in [".mp4", ".mov", ".avi", ".mkv"]) else f"remotion-video/public/{fname}"
+                        if download_tg_file(doc["file_id"], save_p):
+                            msgs.append(f"[تم استلام ملف وحفظه في المسار: {save_p}]")
                     if "caption" in m:
                         msgs.append(m["caption"])
                     if "text" in m:
@@ -175,7 +181,6 @@ def main():
     subprocess.run(["git", "commit", "-m", "Master update with Khaam Motion standards"], check=False)
     
     subprocess.run(["git", "push", "-f", "origin", "main"], check=True)
-    
 
     run_vid = result.get("run_video", True)
     if not run_vid:
