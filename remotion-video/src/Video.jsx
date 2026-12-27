@@ -17,6 +17,93 @@ import '@fontsource/cairo/arabic-900.css';
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'};
 
+const THEMES = {
+  wake_shock: {
+    bg: 'radial-gradient(ellipse at 50% 45%, #421c05 0%, #1a0a02 60%, #060301 100%)',
+    accent: '#f59e0b',
+    glow: 'rgba(245, 158, 11, 0.28)',
+    beam: true,
+  },
+  city_ruler: {
+    bg: 'radial-gradient(ellipse at 50% 40%, #0f2e38 0%, #06161c 60%, #02070a 100%)',
+    accent: '#06b6d4',
+    glow: 'rgba(6, 182, 212, 0.25)',
+    grid: true,
+  },
+  smuggler_start: {
+    bg: 'radial-gradient(ellipse at 50% 45%, #33200a 0%, #170d04 60%, #050301 100%)',
+    accent: '#d97706',
+    glow: 'rgba(217, 119, 6, 0.25)',
+  },
+  airplane_network: {
+    bg: 'radial-gradient(ellipse at 50% 40%, #122b45 0%, #081624 60%, #02070c 100%)',
+    accent: '#38bdf8',
+    glow: 'rgba(56, 189, 248, 0.28)',
+    radar: true,
+  },
+  cash_counter: {
+    bg: 'radial-gradient(ellipse at 50% 45%, #084c22 0%, #032410 60%, #010d06 100%)',
+    accent: '#22c55e',
+    glow: 'rgba(34, 197, 94, 0.32)',
+    beam: true,
+  },
+  money_mountains: {
+    bg: 'radial-gradient(ellipse at 50% 45%, #0a5437 0%, #04271a 60%, #010e0a 100%)',
+    accent: '#10b981',
+    glow: 'rgba(16, 185, 129, 0.28)',
+  },
+  rubber_bands: {
+    bg: 'radial-gradient(ellipse at 50% 40%, #422909 0%, #1c1103 60%, #080501 100%)',
+    accent: '#eab308',
+    glow: 'rgba(234, 179, 8, 0.26)',
+  },
+  hacienda_palace: {
+    bg: 'radial-gradient(ellipse at 50% 40%, #522208 0%, #240e03 60%, #0a0401 100%)',
+    accent: '#f97316',
+    glow: 'rgba(249, 115, 22, 0.28)',
+    beam: true,
+  },
+  exotic_zoo: {
+    bg: 'radial-gradient(ellipse at 50% 45%, #204014 0%, #0d1e09 60%, #040a02 100%)',
+    accent: '#84cc16',
+    glow: 'rgba(132, 204, 22, 0.26)',
+  },
+  national_debt: {
+    bg: 'radial-gradient(ellipse at 50% 40%, #4a1313 0%, #210808 60%, #0a0202 100%)',
+    accent: '#ef4444',
+    glow: 'rgba(239, 68, 68, 0.28)',
+  },
+  blood_war: {
+    bg: 'radial-gradient(ellipse at 50% 45%, #570e0e 0%, #2b0606 60%, #0d0101 100%)',
+    accent: '#dc2626',
+    glow: 'rgba(220, 38, 38, 0.35)',
+    beam: true,
+  },
+  paranoia_prison: {
+    bg: 'radial-gradient(ellipse at 50% 40%, #223046 0%, #101a2c 60%, #030712 100%)',
+    accent: '#94a3b8',
+    glow: 'rgba(148, 163, 184, 0.25)',
+    beam: true,
+  },
+  police_chase: {
+    bg: 'radial-gradient(ellipse at 50% 45%, #1d2342 0%, #0e1224 60%, #04050c 100%)',
+    accent: '#3b82f6',
+    glow: 'rgba(59, 130, 246, 0.35)',
+    police: true,
+  },
+  rooftop_fall: {
+    bg: 'radial-gradient(ellipse at 50% 40%, #352a42 0%, #181220 60%, #08050c 100%)',
+    accent: '#a855f7',
+    glow: 'rgba(168, 85, 247, 0.25)',
+  },
+  final_justice: {
+    bg: 'radial-gradient(ellipse at 50% 40%, #452b05 0%, #201402 60%, #090500 100%)',
+    accent: '#fbbf24',
+    glow: 'rgba(251, 191, 36, 0.32)',
+    beam: true,
+  },
+};
+
 const TopProgressBar = ({totalFrames}) => {
   const f = useCurrentFrame();
   const progress = interpolate(f, [0, totalFrames], [0, 100], clamp);
@@ -28,7 +115,7 @@ const TopProgressBar = ({totalFrames}) => {
         left: 0,
         width: '100%',
         height: 6,
-        background: 'rgba(0, 0, 0, 0.4)',
+        background: 'rgba(0, 0, 0, 0.5)',
         zIndex: 100,
       }}
     >
@@ -37,7 +124,7 @@ const TopProgressBar = ({totalFrames}) => {
           width: `${progress}%`,
           height: '100%',
           background: 'linear-gradient(90deg, #d97706, #fbbf24, #ef4444)',
-          boxShadow: '0 0 10px rgba(251, 191, 36, 0.8)',
+          boxShadow: '0 0 12px rgba(251, 191, 36, 0.85)',
         }}
       />
     </div>
@@ -47,35 +134,132 @@ const TopProgressBar = ({totalFrames}) => {
 const KhaamBackground = ({sc, index}) => {
   const f = useCurrentFrame();
   const totalFrames = Math.max(1, sc.frames || 90);
-  
-  const camMode = index % 3;
-  let scale = 1.0;
-  let panX = 0;
-  if (camMode === 0) scale = interpolate(f, [0, totalFrames], [1.0, 1.08], clamp);
-  else if (camMode === 1) scale = interpolate(f, [0, totalFrames], [1.07, 1.01], clamp);
-  else panX = interpolate(f, [0, totalFrames], [-14, 14], clamp);
+  const theme = THEMES[sc.type] || THEMES.wake_shock;
+
+  const scale = interpolate(f, [0, totalFrames], [1.02, 1.14], clamp);
+  const panX = interpolate(f, [0, totalFrames], [index % 2 === 0 ? -24 : 24, index % 2 === 0 ? 24 : -24], clamp);
+  const panY = interpolate(f, [0, totalFrames], [-10, 10], clamp);
+
+  const beamAngle = interpolate(f, [0, totalFrames], [-32, 32], clamp);
+  const pulse = Math.sin(f / 8) * 0.12 + 1.0;
+  const isPolice = theme.police;
+  const policeFlash = Math.floor(f / 5) % 2 === 0;
+
+  const particles = Array.from({length: 16}).map((_, i) => {
+    const x = (i * 63 + 17) % 100;
+    const speed = 0.35 + (i % 4) * 0.22;
+    const y = (110 - ((f * speed + i * 27) % 130));
+    const size = 3 + (i % 3) * 2.5;
+    const op = 0.25 + (Math.sin(f / 9 + i) + 1) * 0.28;
+    return (
+      <div
+        key={i}
+        style={{
+          position: 'absolute',
+          left: `${x}%`,
+          top: `${y}%`,
+          width: size,
+          height: size,
+          borderRadius: '50%',
+          backgroundColor: theme.accent,
+          opacity: op,
+          filter: `blur(${size > 4 ? 2 : 0}px)`,
+          boxShadow: `0 0 10px ${theme.accent}`,
+          pointerEvents: 'none',
+        }}
+      />
+    );
+  });
 
   return (
-    <AbsoluteFill
-      style={{
-        background: 'radial-gradient(ellipse at 50% 40%, #1c1813 0%, #0f0d0b 65%, #050504 100%)',
-        overflow: 'hidden',
-      }}
-    >
+    <AbsoluteFill style={{background: '#040507', overflow: 'hidden'}}>
+      {/* 1. الخلفية اللونية المتدرجة ذات العمق السينمائي */}
+      <AbsoluteFill style={{background: theme.bg}} />
+
+      {/* 2. صورة المشهد الحية المدمجة بالحركة المستمرة Ken Burns */}
+      {sc.media && (
+        <AbsoluteFill
+          style={{
+            transform: `scale(${scale * 1.05}) translate(${panX * 0.7}px, ${panY * 0.7}px)`,
+            opacity: 0.38,
+            filter: 'contrast(125%) brightness(60%) saturate(130%)',
+            mixBlendMode: 'luminosity',
+          }}
+        >
+          <Img
+            src={staticFile(sc.media)}
+            style={{width: '100%', height: '100%', objectFit: 'cover'}}
+          />
+        </AbsoluteFill>
+      )}
+
+      {/* 3. كشافات ضوئية متحركة في الخلفية (Sweeping Searchlights) */}
+      {theme.beam && (
+        <div
+          style={{
+            position: 'absolute',
+            top: '-20%',
+            left: '50%',
+            width: '40%',
+            height: '140%',
+            background: `conic-gradient(from 180deg at 50% 0%, transparent 40%, ${theme.glow} 50%, transparent 60%)`,
+            transform: `translateX(-50%) rotate(${beamAngle}deg)`,
+            transformOrigin: 'top center',
+            filter: 'blur(35px)',
+            opacity: 0.75,
+            pointerEvents: 'none',
+          }}
+        />
+      )}
+
+      {/* 4. إضاءة طوارئ شرطية للمطاردات */}
+      {isPolice && (
+        <AbsoluteFill
+          style={{
+            background: policeFlash
+              ? 'radial-gradient(circle at 25% 30%, rgba(220, 38, 38, 0.32), transparent 70%)'
+              : 'radial-gradient(circle at 75% 30%, rgba(37, 99, 235, 0.32), transparent 70%)',
+            transition: 'background 0.08s ease',
+            pointerEvents: 'none',
+          }}
+        />
+      )}
+
+      {/* 5. نواة الضوء المتنفسة خلف العناصر المركزية */}
+      <div
+        style={{
+          position: 'absolute',
+          top: '38%',
+          left: '50%',
+          width: 520,
+          height: 520,
+          borderRadius: '50%',
+          background: `radial-gradient(circle, ${theme.glow} 0%, transparent 70%)`,
+          transform: `translate(-50%, -50%) scale(${pulse})`,
+          filter: 'blur(45px)',
+          pointerEvents: 'none',
+        }}
+      />
+
+      {/* 6. شبكة وثائقية حركية Tech Grid */}
       <div
         style={{
           position: 'absolute',
           inset: -40,
-          backgroundImage: 'radial-gradient(circle, rgba(245, 158, 11, 0.08) 1.5px, transparent 1.5px)',
-          backgroundSize: '32px 32px',
-          transform: `scale(${scale}) translateX(${panX}px)`,
+          backgroundImage: `linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px)`,
+          backgroundSize: '46px 46px',
+          transform: `scale(${scale}) translate(${panX}px, ${panY}px)`,
+          pointerEvents: 'none',
         }}
       />
-      <div
+
+      {/* 7. ذرات البوكيه والغبار المتحرك */}
+      {particles}
+
+      {/* 8. تدرج سينمائي أسود للحواف Vignette يضمن وضوح النصوص 100% */}
+      <AbsoluteFill
         style={{
-          position: 'absolute',
-          inset: 0,
-          background: 'radial-gradient(circle at center, transparent 30%, rgba(0,0,0,0.65) 100%)',
+          background: 'radial-gradient(circle at center, transparent 35%, rgba(0, 0, 0, 0.82) 100%)',
           pointerEvents: 'none',
         }}
       />
@@ -87,7 +271,7 @@ const MotionGraphicScene = ({sc, tall}) => {
   const f = useCurrentFrame();
   const type = sc.type || 'wake_shock';
   const totalFrames = Math.max(1, sc.frames || 90);
-  const scale = interpolate(f, [0, totalFrames], [1.0, 1.06], clamp);
+  const scale = interpolate(f, [0, totalFrames], [1.0, 1.07], clamp);
   const pulse = Math.sin(f / 7) * 0.05 + 1.0;
   const spin = (f * 1.8) % 360;
 
@@ -101,6 +285,7 @@ const MotionGraphicScene = ({sc, tall}) => {
         justifyContent: 'center',
         transform: `scale(${scale})`,
         paddingBottom: tall ? '18%' : '6%',
+        pointerEvents: 'none',
       }}
     >
       {type === 'wake_shock' && (
@@ -115,7 +300,7 @@ const MotionGraphicScene = ({sc, tall}) => {
               alignItems: 'center',
               justifyContent: 'center',
               transform: `rotate(${spin}deg)`,
-              boxShadow: '0 0 60px rgba(234, 179, 8, 0.3)',
+              boxShadow: '0 0 60px rgba(234, 179, 8, 0.35)',
             }}
           />
           <div
@@ -347,7 +532,7 @@ const MotionGraphicScene = ({sc, tall}) => {
   );
 };
 
-const CenterImpactBadge = ({word, tall, durationFrames}) => {
+const CenterImpactBadge = ({word, tall}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   if (!word) return null;
@@ -498,12 +683,12 @@ const WordLitCaption = ({words, tall}) => {
     >
       <div
         style={{
-          background: 'rgba(10, 8, 6, 0.78)',
-          backdropFilter: 'blur(8px)',
-          border: '1.5px solid rgba(255, 255, 255, 0.12)',
+          background: 'rgba(10, 8, 6, 0.85)',
+          backdropFilter: 'blur(10px)',
+          border: '1.5px solid rgba(255, 255, 255, 0.16)',
           borderRadius: tall ? 24 : 18,
           padding: tall ? '18px 24px' : '12px 28px',
-          boxShadow: '0 12px 35px rgba(0,0,0,0.85)',
+          boxShadow: '0 12px 35px rgba(0,0,0,0.92)',
           display: 'flex',
           flexWrap: 'wrap',
           justifyContent: 'center',
@@ -583,7 +768,7 @@ export const Video = ({data, scenes, tall: isTallProp}) => {
             <KhaamBackground sc={sc} index={index} />
             <MotionGraphicScene sc={sc} tall={tall} />
             <SceneHeader title={sc.header} tall={tall} />
-            <CenterImpactBadge word={sc.center_word} tall={tall} durationFrames={sc.frames} />
+            <CenterImpactBadge word={sc.center_word} tall={tall} />
             {showCharacter && <ChannelCharacter pose={pose} tall={tall} />}
             <WordLitCaption words={sc.words || []} tall={tall} />
             {sc.sfx && <Audio src={staticFile(sc.sfx)} volume={0.8} />}

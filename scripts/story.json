@@ -10,7 +10,8 @@
       "header": "صَدْمَةُ الْبِدَايَةِ",
       "center_word": "أَخْطَرُ رَجُلٍ!",
       "show_character": true,
-      "sfx": "sfx/alert.mp3"
+      "sfx": "sfx/alert.mp3",
+      "query": "dramatic eye waking up dark cinematic"
     },
     {
       "id": 2,
@@ -19,7 +20,8 @@
       "header": "عَاصِمَةُ النُّفُوذِ",
       "center_word": "الْحَاكِمُ الْمُطْلَقُ",
       "show_character": false,
-      "sfx": "sfx/whoosh.mp3"
+      "sfx": "sfx/whoosh.mp3",
+      "query": "medellin colombia aerial city night dark"
     },
     {
       "id": 3,
@@ -28,7 +30,8 @@
       "header": "الْبِدَايَةُ الصَّغِيرَةُ",
       "center_word": "طُمُوحٌ جَاشِعٌ",
       "show_character": false,
-      "sfx": "sfx/click.mp3"
+      "sfx": "sfx/click.mp3",
+      "query": "vintage dark warehouse cargo crates smuggler"
     },
     {
       "id": 4,
@@ -37,7 +40,8 @@
       "header": "أُسْطُولُ السَّمَاءِ",
       "center_word": "طَيَرَانٌ سِرِّيٌّ",
       "show_character": false,
-      "sfx": "sfx/whoosh.mp3"
+      "sfx": "sfx/whoosh.mp3",
+      "query": "small propeller airplane flying dark clouds night"
     },
     {
       "id": 5,
@@ -46,7 +50,8 @@
       "header": "سِتُّونَ مِلْيُوناً",
       "center_word": "شَلَّالُ الْمَلَايِينِ!",
       "show_character": true,
-      "sfx": "sfx/cash.mp3"
+      "sfx": "sfx/cash.mp3",
+      "query": "counting hundred dollar bills cash money stacks"
     },
     {
       "id": 6,
@@ -55,7 +60,8 @@
       "header": "أَمْوَالٌ تَحْتَ التُّرَابِ",
       "center_word": "جِبَالُ الذَّهَبِ",
       "show_character": false,
-      "sfx": "sfx/pop.mp3"
+      "sfx": "sfx/pop.mp3",
+      "query": "underground vault secret money stacks gold dark"
     },
     {
       "id": 7,
@@ -64,7 +70,8 @@
       "header": "رِوَايَةُ الرِّبَاطَاتِ",
       "center_word": "جُنُونُ الثَّرْوَةِ",
       "show_character": false,
-      "sfx": "sfx/click.mp3"
+      "sfx": "sfx/click.mp3",
+      "query": "stack of money currency rubber bands bills"
     },
     {
       "id": 8,
@@ -73,7 +80,8 @@
       "header": "قَصْرُ الْإِمْبِرَاطُورِ",
       "center_word": "قَصْرٌ أُسْطُورِيٌّ",
       "show_character": false,
-      "sfx": "sfx/whoosh.mp3"
+      "sfx": "sfx/whoosh.mp3",
+      "query": "luxurious hacienda mansion estate entrance gate"
     },
     {
       "id": 9,
@@ -82,7 +90,8 @@
       "header": "حَدِيقَةُ الْأَبَاطِرَةِ",
       "center_word": "مَمْلَكَةُ الْوُحُوشِ",
       "show_character": true,
-      "sfx": "sfx/pop.mp3"
+      "sfx": "sfx/pop.mp3",
+      "query": "wild hippo water exotic zoo safari animals"
     },
     {
       "id": 10,
@@ -91,7 +100,8 @@
       "header": "عَرْضٌ جَرِيءٌ",
       "center_word": "تَسْدِيدُ الدُّيُونِ!",
       "show_character": false,
-      "sfx": "sfx/alert.mp3"
+      "sfx": "sfx/alert.mp3",
+      "query": "government presidential palace columns dark dramatic"
     },
     {
       "id": 11,
@@ -100,7 +110,8 @@
       "header": "شَرَارَةُ الْحَرْبِ",
       "center_word": "حَرْبٌ مُدَمِّرَةٌ",
       "show_character": false,
-      "sfx": "sfx/alert.mp3"
+      "sfx": "sfx/alert.mp3",
+      "query": "explosion smoke fire action battlefield dark dramatic"
     },
     {
       "id": 12,
@@ -109,7 +120,8 @@
       "header": "سِجْنُ الْخَوْفِ",
       "center_word": "رُعْبٌ مُسْتَمِرٌّ",
       "show_character": false,
-      "sfx": "sfx/whoosh.mp3"
+      "sfx": "sfx/whoosh.mp3",
+      "query": "prison bars shadows dark silhouette corridor"
     },
     {
       "id": 13,
@@ -118,7 +130,8 @@
       "header": "الْمُطَارَدَةُ الْكُبْرَى",
       "center_word": "حِصَارٌ خَانِقٌ!",
       "show_character": true,
-      "sfx": "sfx/siren.mp3"
+      "sfx": "sfx/siren.mp3",
+      "query": "police cars emergency flashing lights night siren"
     },
     {
       "id": 14,
@@ -127,7 +140,8 @@
       "header": "النِّهَايَةُ الْمَحْتُومَةُ",
       "center_word": "سُقُوطُ الْأُسْطُورَةِ",
       "show_character": false,
-      "sfx": "sfx/pop.mp3"
+      "sfx": "sfx/pop.mp3",
+      "query": "city rooftops night dark dramatic chase scene"
     },
     {
       "id": 15,
@@ -136,7 +150,8 @@
       "header": "دَرْسُ التَّارِيخِ",
       "center_word": "الْعَدَالَةُ تَنْتَصِرُ",
       "show_character": false,
-      "sfx": "sfx/alert.mp3"
+      "sfx": "sfx/alert.mp3",
+      "query": "golden scales of justice courthouse law dramatic"
     }
   ]
 }

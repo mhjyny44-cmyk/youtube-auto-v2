@@ -75,6 +75,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
         run: |
           python run.py
 
@@ -84,6 +85,6 @@ jobs:
         with:
           name: videos
           path: |
-            output/*.mp4
+            out/*.mp4
             remotion-video/out/*.mp4
           if-no-files-found: ignore
