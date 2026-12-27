@@ -14,14 +14,15 @@ def sh(*cmd, cwd=ROOT):
 
 def create_sfx():
     SFX_DIR.mkdir(parents=True, exist_ok=True)
-    # قائمة المؤثرات الصوتية المطلوبة وأسمائها الحقيقية المتاحة في مكتبة موشن خام
     effects_map = {
         "lock.mp3": ["lock.flac", "lock.wav", "lock.mp3", "shield.flac"],
         "shield.mp3": ["shield.flac", "shield.wav", "shield.mp3"],
         "whoosh.mp3": ["whoosh.flac", "whoosh.wav", "whoosh.mp3"],
         "pop.mp3": ["pop.flac", "pop.wav", "pop.mp3"],
         "alert.mp3": ["alert.flac", "alert.wav", "alert.mp3", "bell.flac", "bell.mp3"],
-        "click.mp3": ["click.flac", "click.wav", "click.mp3", "pop.flac"]
+        "click.mp3": ["click.flac", "click.wav", "click.mp3", "pop.flac"],
+        "cash.mp3": ["cash.wav", "cash.flac", "bell.flac", "pop.flac"],
+        "siren.mp3": ["siren.wav", "alert.flac", "alert.wav"]
     }
     
     fallback_source = None
@@ -47,10 +48,8 @@ def create_sfx():
             source_file = fallback_source
         
         if source_file and source_file.exists():
-            # تحويل الصوت الحقيقي باستخدام ffmpeg
             sh("ffmpeg", "-y", "-v", "error", "-i", str(source_file), "-c:a", "libmp3lame", "-b:a", "128k", str(out_f))
         else:
-            # في حال عدم وجود الملف الأصلي، يتم توليد نغمة بديلة نظيفة لضمان عدم توقف النظام
             sh("ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "sine=frequency=800:duration=0.2", "-c:a", "libmp3lame", "-b:a", "128k", str(out_f))
 
 print("🎨 1. معالجة وتجهيز وضعيات شخصية الشاص...")

@@ -17,43 +17,43 @@ import '@fontsource/cairo/arabic-900.css';
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'};
 
-// خلفية موشن خام الدافئة وملمس الورق والأشكال الهندسية
+// خلفية موشن خام الدافئة وملمس الورق والأشكال الهندسية مع الكاميرا المستمرة
 const KhaamBackground = ({sc, index}) => {
   const f = useCurrentFrame();
   const totalFrames = Math.max(1, sc.frames || 90);
   
-  // حركة كاميرا مستمرة P4-P7
+  // حركة كاميرا حية مستمرة P4-P7
   const camMode = index % 3;
   let scale = 1.0;
   let panX = 0;
-  if (camMode === 0) scale = interpolate(f, [0, totalFrames], [1.0, 1.08], clamp);
-  else if (camMode === 1) scale = interpolate(f, [0, totalFrames], [1.07, 1.01], clamp);
-  else panX = interpolate(f, [0, totalFrames], [-15, 15], clamp);
+  if (camMode === 0) scale = interpolate(f, [0, totalFrames], [1.0, 1.09], clamp);
+  else if (camMode === 1) scale = interpolate(f, [0, totalFrames], [1.08, 1.01], clamp);
+  else panX = interpolate(f, [0, totalFrames], [-18, 18], clamp);
 
   return (
     <AbsoluteFill
       style={{
-        background: 'radial-gradient(ellipse at 50% 35%, #18202d 0%, #0d121a 65%, #05070a 100%)',
+        background: 'radial-gradient(ellipse at 50% 35%, #1c1813 0%, #100f0d 60%, #080706 100%)',
         overflow: 'hidden',
       }}
     >
-      {/* ملمس هندسي ورقي خفيف */}
+      {/* ملمس ورقي ونقاط هندسية خفيفة */}
       <div
         style={{
           position: 'absolute',
-          inset: 0,
-          backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.05) 1.5px, transparent 1.5px)',
-          backgroundSize: '36px 36px',
+          inset: -40,
+          backgroundImage: 'radial-gradient(circle, rgba(230,195,140,0.06) 1.5px, transparent 1.5px)',
+          backgroundSize: '32px 32px',
           transform: `scale(${scale}) translateX(${panX}px)`,
         }}
       />
-      {/* ملمس خطوط خام خفيفة */}
+      {/* خطوط فنية دقيقة تحاكي التوثيق والخرائط */}
       <div
         style={{
           position: 'absolute',
           inset: 0,
-          backgroundImage: 'linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px)',
-          backgroundSize: '100% 4px',
+          backgroundImage: 'linear-gradient(rgba(212,175,55,0.02) 1px, transparent 1px)',
+          backgroundSize: '100% 6px',
           pointerEvents: 'none',
         }}
       />
@@ -61,14 +61,15 @@ const KhaamBackground = ({sc, index}) => {
   );
 };
 
-// العناصر البصرية التوضيحية (Khaam Vector Kit)
+// مشاهد الموشن جرافيك المتنوعة والمخصصة للقصة بدلاً من البطاقات المكررة
 const MotionGraphicScene = ({sc, index}) => {
   const f = useCurrentFrame();
-  const type = sc.type || 'shield';
+  const {fps} = useVideoConfig();
+  const type = sc.type || 'wake_shock';
   const totalFrames = Math.max(1, sc.frames || 90);
-  const scale = interpolate(f, [0, totalFrames], [1.0, 1.06], clamp);
-  const pulse = Math.sin(f / 8) * 0.04 + 1.0;
-  const spin = (f * 1.5) % 360;
+  const scale = interpolate(f, [0, totalFrames], [1.0, 1.05], clamp);
+  const pulse = Math.sin(f / 7) * 0.05 + 1.0;
+  const spin = (f * 1.6) % 360;
 
   return (
     <div
@@ -81,82 +82,20 @@ const MotionGraphicScene = ({sc, index}) => {
         transform: `scale(${scale})`,
       }}
     >
-      {/* 1. تنبيه الهاتف العاجل */}
-      {type === 'phone_alert' && (
-        <div style={{position: 'relative', width: 380, height: 540, display: 'flex', justifyContent: 'center'}}>
-          <svg width="340" height="520" viewBox="0 0 340 520" fill="none">
-            <rect x="10" y="10" width="320" height="500" rx="36" fill="#1e293b" stroke="#475569" strokeWidth="6" />
-            <rect x="26" y="38" width="288" height="440" rx="20" fill="#0f172a" />
-            <rect x="120" y="20" width="100" height="10" rx="5" fill="#64748b" />
-          </svg>
-          <div
-            style={{
-              position: 'absolute',
-              top: 130,
-              width: 260,
-              background: '#dc2626',
-              borderRadius: 16,
-              padding: '18px',
-              boxShadow: '0 0 35px rgba(220,38,38,0.7)',
-              transform: `scale(${pulse})`,
-              textAlign: 'center',
-              color: '#fff',
-              fontFamily: 'Cairo, sans-serif',
-            }}
-          >
-            <div style={{fontSize: 40, marginBottom: 6}}>⚠️</div>
-            <div style={{fontSize: 22, fontWeight: 900}}>رسالة غير موثقة!</div>
-            <div style={{fontSize: 14, opacity: 0.9, marginTop: 4}}>تحديث عاجل قبل إيقاف الخدمة</div>
-          </div>
-        </div>
-      )}
-
-      {/* 2. الرابط الاحتيالي المشبوه */}
-      {type === 'fake_link' && (
-        <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 20}}>
-          <div
-            style={{
-              background: '#1e293b',
-              border: '3px solid #ef4444',
-              borderRadius: 18,
-              padding: '16px 32px',
-              display: 'flex',
-              alignItems: 'center',
-              gap: 16,
-              boxShadow: '0 10px 35px rgba(239, 68, 68, 0.4)',
-            }}
-          >
-            <span style={{fontSize: 32}}>🔗</span>
-            <span style={{fontSize: 28, color: '#94a3b8', fontFamily: 'monospace'}}>
-              https://<span style={{color: '#f87171', fontWeight: 900, textDecoration: 'underline'}}>gov-naffadh-sa.xyz</span>
-            </span>
-          </div>
-          <div
-            style={{
-              background: '#ef4444',
-              color: '#fff',
-              padding: '8px 24px',
-              borderRadius: 12,
-              fontSize: 22,
-              fontWeight: 900,
-              transform: `scale(${pulse})`,
-            }}
-          >
-            ❌ نطاق احتيالي مجهول
-          </div>
-        </div>
-      )}
-
-      {/* 3. ضغط الوقت والعد التنازلي */}
-      {type === 'timer_trap' && (
+      {/* 1. هوك الصدمة والاستيقاظ */}
+      {type === 'wake_shock' && (
         <div style={{position: 'relative', textAlign: 'center'}}>
           <div
             style={{
               width: 240,
               height: 240,
               borderRadius: '50%',
-              border: '8px dashed #f59e0b',
+              border: '6px dashed #eab308',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
               transform: `rotate(${spin}deg)`,
+              boxShadow: '0 0 50px rgba(234, 179, 8, 0.25)',
             }}
           />
           <div
@@ -167,77 +106,235 @@ const MotionGraphicScene = ({sc, index}) => {
               flexDirection: 'column',
               alignItems: 'center',
               justifyContent: 'center',
+              transform: `scale(${pulse})`,
             }}
           >
-            <div style={{fontSize: 50, fontWeight: 900, color: '#f59e0b', fontFamily: 'monospace'}}>02:59</div>
-            <div style={{fontSize: 18, color: '#fff', fontWeight: 700}}>مهلة استدراج الضحية</div>
+            <span style={{fontSize: 70}}>👁️</span>
+            <span style={{fontSize: 24, fontWeight: 900, color: '#fef08a', marginTop: 10}}>
+              اسْتَيْقَاظٌ صَادِمٌ
+            </span>
           </div>
         </div>
       )}
 
-      {/* 4. رمز التحقق السري والدرع */}
-      {type === 'otp_secret' && (
-        <div style={{textAlign: 'center', transform: `scale(${pulse})`}}>
-          <svg width="220" height="220" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" strokeWidth="2" style={{filter: 'drop-shadow(0 0 35px #3b82f6)'}}>
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="#1e3a8a" />
-            <circle cx="12" cy="11" r="3" stroke="#fbbf24" strokeWidth="2.5" />
-            <path d="M12 14v4" stroke="#fbbf24" strokeWidth="2.5" strokeLinecap="round" />
-          </svg>
-          <div style={{marginTop: 16, fontSize: 32, fontWeight: 900, color: '#fbbf24'}}>رمز التحقق سرك الوحيد</div>
-        </div>
-      )}
-
-      {/* 5. فحص ثلاث ثوانٍ */}
-      {type === 'three_seconds' && (
-        <div style={{position: 'relative', width: 280, height: 280, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-          <div style={{position: 'absolute', width: 260, height: 260, borderRadius: '50%', border: '2px solid rgba(14, 165, 233, 0.35)'}} />
-          <div style={{position: 'absolute', width: 190, height: 190, borderRadius: '50%', border: '2px dashed rgba(14, 165, 233, 0.6)', transform: `rotate(${spin}deg)`}} />
-          <div style={{fontSize: 64, fontWeight: 900, color: '#38bdf8', transform: `scale(${pulse})`}}>3ث</div>
-        </div>
-      )}
-
-      {/* 6. المصادقة الثنائية الذكية */}
-      {type === 'auth_shield' && (
-        <div style={{display: 'flex', alignItems: 'center', gap: 24}}>
-          <svg width="210" height="210" viewBox="0 0 24 24" fill="none" stroke="#10b981" strokeWidth="2" style={{filter: 'drop-shadow(0 0 35px #10b981)'}}>
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="#064e3b" />
-            <path d="m9 12 2 2 4-4" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" />
-          </svg>
-          <div style={{background: '#1e293b', padding: '18px 28px', borderRadius: 18, border: '2px solid #10b981'}}>
-            <div style={{fontSize: 26, fontWeight: 900, color: '#34d399'}}>مصادقة ثنائية معتمدة</div>
-            <div style={{fontSize: 18, color: '#94a3b8', marginTop: 4}}>حماية لا تخترقها الروابط</div>
-          </div>
-        </div>
-      )}
-
-      {/* 7. حظر وإبلاغ فوري */}
-      {type === 'block_action' && (
-        <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18}}>
-          <div style={{background: '#dc2626', color: '#fff', padding: '16px 44px', borderRadius: 40, fontSize: 30, fontWeight: 900, boxShadow: '0 8px 30px rgba(220,38,38,0.6)', transform: `scale(${pulse})`}}>
-            🚫 حظر الرقم فوراً
-          </div>
-          <div style={{fontSize: 22, color: '#94a3b8', fontWeight: 700}}>بلاغ فوري عبر الجهات الرسمية</div>
-        </div>
-      )}
-
-      {/* 8. التحذير من الاتصالات الوهمية */}
-      {type === 'fake_call' && (
+      {/* 2. مدينة ميديلين وكولومبيا */}
+      {type === 'city_ruler' && (
         <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16}}>
-          <div style={{width: 140, height: 140, borderRadius: '50%', background: 'rgba(239, 68, 68, 0.15)', border: '4px solid #ef4444', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 64, transform: `scale(${pulse})`}}>
-            📞
+          <svg width="360" height="180" viewBox="0 0 360 180" fill="none">
+            <path d="M20 160 L60 80 L90 160 L140 50 L180 160 L240 70 L280 160 L340 90 L340 160 Z" fill="#1e293b" stroke="#d97706" strokeWidth="3" />
+            <circle cx="140" cy="45" r="8" fill="#ef4444" />
+            <circle cx="240" cy="65" r="6" fill="#f59e0b" />
+          </svg>
+          <div style={{background: '#1e1b18', border: '2px solid #d97706', padding: '10px 28px', borderRadius: 14, boxShadow: '0 8px 30px rgba(0,0,0,0.8)'}}>
+            <span style={{fontSize: 26, fontWeight: 900, color: '#fbbf24'}}>مَدِينَةُ مِيدِيلِين — كُولُومْبِيَا</span>
           </div>
-          <div style={{fontSize: 28, fontWeight: 900, color: '#f87171'}}>البنوك لا تطلب كلمة السر هاتفياً</div>
         </div>
       )}
 
-      {/* 9. درع الوعي الدائم */}
-      {type === 'final_shield' && (
+      {/* 3. بداية التهريب البسيط */}
+      {type === 'smuggler_start' && (
         <div style={{textAlign: 'center', transform: `scale(${pulse})`}}>
-          <svg width="240" height="240" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" strokeWidth="2" style={{filter: 'drop-shadow(0 0 40px #f59e0b)'}}>
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="#78350f" />
+          <div style={{display: 'flex', gap: 20, justifyContent: 'center'}}>
+            <div style={{background: '#292524', border: '3px solid #78716c', padding: '24px 32px', borderRadius: 18}}>
+              <span style={{fontSize: 48}}>📦</span>
+              <div style={{fontSize: 20, fontWeight: 900, color: '#d6d3d1', marginTop: 8}}>شِحْنَاتٌ بَسِيطَةٌ</div>
+            </div>
+            <div style={{background: '#292524', border: '3px solid #eab308', padding: '24px 32px', borderRadius: 18}}>
+              <span style={{fontSize: 48}}>📈</span>
+              <div style={{fontSize: 20, fontWeight: 900, color: '#fde047', marginTop: 8}}>تَصَاعُدٌ جُنُونِيٌّ</div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* 4. مسارات طائرات متحركة على خريطة */}
+      {type === 'airplane_network' && (
+        <div style={{position: 'relative', width: 440, height: 260, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+          <svg width="440" height="260" viewBox="0 0 440 260" fill="none">
+            <path d="M40 200 Q 220 30 400 120" stroke="#fbbf24" strokeWidth="4" strokeDasharray="10 10" />
+            <circle cx="40" cy="200" r="8" fill="#22c55e" />
+            <circle cx="400" cy="120" r="8" fill="#ef4444" />
+          </svg>
+          <div
+            style={{
+              position: 'absolute',
+              top: interpolate(f, [0, totalFrames], [160, 80], clamp),
+              left: interpolate(f, [0, totalFrames], [60, 360], clamp),
+              fontSize: 36,
+              transform: 'rotate(-15deg)',
+              filter: 'drop-shadow(0 0 12px #fbbf24)',
+            }}
+          >
+            ✈️
+          </div>
+          <div style={{position: 'absolute', bottom: 10, background: '#1c1917', border: '2px solid #fbbf24', padding: '6px 20px', borderRadius: 12}}>
+            <span style={{fontSize: 20, fontWeight: 900, color: '#fef08a'}}>مَسَارُ الرِّحْلَاتِ السِّرِّيَّةِ</span>
+          </div>
+        </div>
+      )}
+
+      {/* 5. عداد أرقام يتصاعد بسرعة لـ 60 مليون دولار يومياً */}
+      {type === 'cash_counter' && (() => {
+        const val = Math.floor(interpolate(f, [0, totalFrames * 0.8], [1000000, 60000000], clamp));
+        const formatted = val.toLocaleString('en-US');
+        return (
+          <div style={{textAlign: 'center'}}>
+            <div style={{fontSize: 24, fontWeight: 900, color: '#86efac', marginBottom: 10}}>الدَّخْلُ الْيَوْمِيُّ الْهَائِلُ</div>
+            <div
+              style={{
+                fontSize: 62,
+                fontWeight: 900,
+                color: '#22c55e',
+                fontFamily: 'monospace',
+                background: '#052e16',
+                padding: '16px 36px',
+                borderRadius: 24,
+                border: '4px solid #16a34a',
+                boxShadow: '0 0 50px rgba(34, 197, 94, 0.45)',
+                transform: `scale(${pulse})`,
+              }}
+            >
+              ${formatted}
+            </div>
+            <div style={{fontSize: 20, color: '#cbd5e1', marginTop: 12}}>كُلَّ صَبَاحٍ دُونَ تَوَقُّفٍ!</div>
+          </div>
+        );
+      })()}
+
+      {/* 6. جبال الأموال المدفونة في الغابات */}
+      {type === 'money_mountains' && (
+        <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16}}>
+          <div style={{display: 'flex', gap: 14, alignItems: 'flex-end'}}>
+            <div style={{width: 70, height: 110, background: '#15803d', borderRadius: '12px 12px 0 0', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 32}}>💵</div>
+            <div style={{width: 90, height: 180, background: '#16a34a', borderRadius: '14px 14px 0 0', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 44, transform: `scale(${pulse})`}}>💵</div>
+            <div style={{width: 75, height: 140, background: '#15803d', borderRadius: '12px 12px 0 0', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 36}}>💵</div>
+          </div>
+          <div style={{background: '#1c1917', border: '2px solid #22c55e', padding: '8px 24px', borderRadius: 14}}>
+            <span style={{fontSize: 22, fontWeight: 900, color: '#4ade80'}}>أَمْوَالٌ مَدْفُونَةٌ تَحْتَ الْأَرْضِ</span>
+          </div>
+        </div>
+      )}
+
+      {/* 7. الربطات المطاطية لحزم النقود */}
+      {type === 'rubber_bands' && (
+        <div style={{textAlign: 'center', transform: `scale(${pulse})`}}>
+          <div style={{width: 220, height: 220, margin: '0 auto', border: '12px solid #eab308', borderRadius: 36, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: '#292524', boxShadow: '0 12px 40px rgba(234, 179, 8, 0.3)'}}>
+            <span style={{fontSize: 50}}>📦</span>
+            <span style={{fontSize: 26, fontWeight: 900, color: '#fef08a', marginTop: 8}}>أَرْبِطَةُ النُّقُودِ</span>
+          </div>
+          <div style={{marginTop: 16, fontSize: 22, fontWeight: 900, color: '#fde047'}}>
+            آلَافُ الدُّولَارَاتِ شَهْرِيّاً لِحَزْمِ الْأَوْرَاقِ
+          </div>
+        </div>
+      )}
+
+      {/* 8. قصر هاسيندا نابوليس والبوابة والطائرة الأيقونية */}
+      {type === 'hacienda_palace' && (
+        <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14}}>
+          <div style={{position: 'relative', width: 340, height: 180, border: '6px solid #d97706', borderBottom: 'none', borderRadius: '40px 40px 0 0', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-start', paddingTop: 14, background: '#1c1917'}}>
+            <div style={{fontSize: 48, transform: 'scale(1.2)'}}>🛩️</div>
+            <div style={{fontSize: 20, fontWeight: 900, color: '#fde047', marginTop: 12}}>بَوَّابَةُ هَاسِيِنْدَا نَابُولِيس</div>
+          </div>
+          <div style={{background: '#78350f', border: '2px solid #f59e0b', padding: '6px 28px', borderRadius: 12}}>
+            <span style={{fontSize: 22, fontWeight: 900, color: '#fef3c7'}}>قَصْرُ الْإِمْبِرَاطُورِيَّةِ الْأُسْطُورِيُّ</span>
+          </div>
+        </div>
+      )}
+
+      {/* 9. حديقة الحيوانات الإفريقية النادرة */}
+      {type === 'exotic_zoo' && (
+        <div style={{display: 'flex', gap: 24, justifyContent: 'center', transform: `scale(${pulse})`}}>
+          <div style={{background: '#1c1917', border: '3px solid #84cc16', padding: '20px 28px', borderRadius: 20, textAlign: 'center'}}>
+            <div style={{fontSize: 54}}>🦛</div>
+            <div style={{fontSize: 20, fontWeight: 900, color: '#bef264', marginTop: 6}}>فَرَسُ النَّهْرِ</div>
+          </div>
+          <div style={{background: '#1c1917', border: '3px solid #eab308', padding: '20px 28px', borderRadius: 20, textAlign: 'center'}}>
+            <div style={{fontSize: 54}}>🐘</div>
+            <div style={{fontSize: 20, fontWeight: 900, color: '#fde047', marginTop: 6}}>فِيَلَةٌ نَادِرَةٌ</div>
+          </div>
+        </div>
+      )}
+
+      {/* 10. عرض تسديد الديون الوطنية لكولومبيا */}
+      {type === 'national_debt' && (
+        <div style={{textAlign: 'center'}}>
+          <div style={{fontSize: 70, marginBottom: 10}}>⚖️</div>
+          <div style={{background: '#7f1d1d', border: '3px solid #ef4444', padding: '14px 34px', borderRadius: 18, transform: `scale(${pulse})`}}>
+            <span style={{fontSize: 26, fontWeight: 900, color: '#fecaca'}}>عَرْضُ تَسْدِيدِ دُيُونِ الدَّوْلَةِ الْوَطَنِيَّةِ</span>
+          </div>
+          <div style={{fontSize: 20, color: '#f87171', marginTop: 10, fontWeight: 700}}>تَحَدٍّ مُبَاشِرٌ لِأَقْوَى حُكُومَاتِ الْعَالَمِ</div>
+        </div>
+      )}
+
+      {/* 11. تكلفة الدماء والحرب الشاملة */}
+      {type === 'blood_war' && (
+        <div style={{position: 'relative', textAlign: 'center'}}>
+          <div style={{width: 200, height: 200, borderRadius: '50%', background: 'rgba(220, 38, 38, 0.2)', border: '4px solid #dc2626', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto', transform: `scale(${pulse})`}}>
+            <span style={{fontSize: 70}}>⚠️</span>
+          </div>
+          <div style={{marginTop: 16, fontSize: 28, fontWeight: 900, color: '#ef4444'}}>
+            حَرْبٌ شَامِلَةٌ وَانْفِجَارُ الصِّرَاعِ
+          </div>
+        </div>
+      )}
+
+      {/* 12. سجن الخوف والريبة والترقب */}
+      {type === 'paranoia_prison' && (
+        <div style={{position: 'relative', width: 320, height: 220, border: '8px solid #475569', borderRadius: 18, display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#0f172a'}}>
+          <div style={{position: 'absolute', inset: '10px 0', display: 'flex', justifyContent: 'space-evenly'}}>
+            {[...Array(6)].map((_, i) => (
+              <div key={i} style={{width: 6, height: '100%', background: '#64748b'}} />
+            ))}
+          </div>
+          <div style={{zIndex: 2, background: 'rgba(0,0,0,0.85)', padding: '10px 24px', borderRadius: 12, border: '2px solid #94a3b8'}}>
+            <span style={{fontSize: 24, fontWeight: 900, color: '#f8fafc'}}>سِجْنُ الْخَوْفِ الدَّائِمِ</span>
+          </div>
+        </div>
+      )}
+
+      {/* 13. أضواء سيارات الشرطة والمطاردة الخانقة */}
+      {type === 'police_chase' && (() => {
+        const flash = Math.floor(f / 4) % 2 === 0;
+        return (
+          <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 20}}>
+            <div style={{display: 'flex', gap: 30}}>
+              <div style={{width: 110, height: 110, borderRadius: '50%', background: flash ? '#dc2626' : '#450a0a', boxShadow: flash ? '0 0 50px #dc2626' : 'none', border: '4px solid #ef4444', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 44}}>
+                🚨
+              </div>
+              <div style={{width: 110, height: 110, borderRadius: '50%', background: !flash ? '#2563eb' : '#172554', boxShadow: !flash ? '0 0 50px #2563eb' : 'none', border: '4px solid #3b82f6', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 44}}>
+                🚔
+              </div>
+            </div>
+            <div style={{background: '#1e293b', border: '2px solid #ef4444', padding: '10px 32px', borderRadius: 16}}>
+              <span style={{fontSize: 26, fontWeight: 900, color: '#fca5a5'}}>حِصَارُ قُوَّاتِ التَّدَخُّلِ السَّرِيعِ</span>
+            </div>
+          </div>
+        );
+      })()}
+
+      {/* 14. السقوط الحاسم على أسطح المنازل */}
+      {type === 'rooftop_fall' && (
+        <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14}}>
+          <svg width="360" height="160" viewBox="0 0 360 160" fill="none">
+            <path d="M10 140 L100 60 L180 140 L260 70 L350 140 Z" fill="#334155" stroke="#64748b" strokeWidth="4" />
+            <circle cx="260" cy="65" r="10" fill="#ef4444" />
+          </svg>
+          <div style={{background: '#1c1917', border: '2px solid #ef4444', padding: '8px 28px', borderRadius: 14, transform: `scale(${pulse})`}}>
+            <span style={{fontSize: 24, fontWeight: 900, color: '#f87171'}}>النِّهَايَةُ عَلَى أَسْطُحِ مِيدِيلِين</span>
+          </div>
+        </div>
+      )}
+
+      {/* 15. العدالة والدرس الحتمي للتاريخ */}
+      {type === 'final_justice' && (
+        <div style={{textAlign: 'center', transform: `scale(${pulse})`}}>
+          <svg width="220" height="220" viewBox="0 0 24 24" fill="none" stroke="#eab308" strokeWidth="2" style={{filter: 'drop-shadow(0 0 40px #eab308)'}}>
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="#451a03" />
             <path d="m9 12 2 2 4-4" stroke="#fef08a" strokeWidth="2.5" strokeLinecap="round" />
           </svg>
-          <div style={{marginTop: 14, fontSize: 36, fontWeight: 900, color: '#fef08a'}}>وعيك هو خط دفاعك الأول</div>
+          <div style={{marginTop: 16, fontSize: 34, fontWeight: 900, color: '#fef08a'}}>
+            الْعَدَالَةُ دَائِماً هِيَ الْكَلِمَةُ الْأَخِيرَةُ
+          </div>
         </div>
       )}
     </div>
@@ -268,14 +365,14 @@ const CenterImpactBadge = ({word, tall}) => {
       <span
         style={{
           fontFamily: 'Cairo, sans-serif',
-          fontSize: tall ? 48 : 42,
+          fontSize: tall ? 46 : 40,
           fontWeight: 900,
           color: '#fbbf24',
-          background: 'rgba(5, 7, 10, 0.85)',
+          background: 'rgba(10, 8, 6, 0.9)',
           padding: '6px 24px',
           borderRadius: '14px',
           border: '2px solid #fbbf24',
-          boxShadow: '0 8px 30px rgba(0,0,0,0.9)',
+          boxShadow: '0 8px 30px rgba(0,0,0,0.95)',
         }}
       >
         {word}
@@ -333,15 +430,15 @@ const SceneHeader = ({title, tall}) => {
         background: 'rgba(255, 255, 255, 0.95)',
         borderRadius: '12px',
         padding: tall ? '8px 20px' : '6px 18px',
-        boxShadow: '0 8px 25px rgba(0,0,0,0.5)',
+        boxShadow: '0 8px 25px rgba(0,0,0,0.6)',
         zIndex: 44,
         display: 'flex',
         alignItems: 'center',
         gap: '8px',
       }}
     >
-      <span style={{fontSize: 18}}>🚨</span>
-      <span style={{fontSize: tall ? 26 : 21, fontWeight: 900, color: '#0f172a', fontFamily: 'Cairo, sans-serif'}}>
+      <span style={{fontSize: 18}}>🎬</span>
+      <span style={{fontSize: tall ? 25 : 21, fontWeight: 900, color: '#1c1917', fontFamily: 'Cairo, sans-serif'}}>
         {title}
       </span>
     </div>
@@ -445,7 +542,7 @@ export const Video = ({data, scenes}) => {
         const offset = from;
         from += sc.frames;
 
-        // حضور شخصية القناة بنسبة 25% من المشاهد
+        // ظهور شخصية القناة بالشاص بنسبة 25% من اللقطات
         const showCharacter = sc.show_character !== undefined ? sc.show_character : index % 4 === 0;
         const pose = poses[index % poses.length];
 
