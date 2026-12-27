@@ -1,1 +1,108 @@
-{"title": "بَابْلُو إِسْكُوبَار: حِكَايَةُ الْإِمْبِرَاطُورِ وَسُقُوطِ الْأُسْطُورَةِ", "description": "وثائقي موشن خام يغطي رحلة بابلو إسكوبار من البداية إلى النهاية بكل تفاصيل الصعود والهبوط.", "tags": ["موشن_خام", "بابلو_إسكوبار", "قصص_تاريخية"], "scenes": [{"id": 1, "text": "مَاذَا لَوْ كُنْتَ بَابْلُو إِسْكُوبَار؟ هَذِهِ لَيْسَتْ مُجَرَّدَ قِصَّةٍ، بَلْ رِحْلَةٌ فِي عَالَمِ النُّفُوذِ وَالْخَطَرِ.", "type": "wake_shock", "header": "الْبِدَايَةُ الْمُثِيرَةُ", "center_word": "أَسْطُورَةٌ مُظْلِمَةٌ", "show_character": true, "query": "pablo escobar young dramatic dark cinematic"}, {"id": 2, "text": "فِي شَوَارِعِ مِيدِيلِين، بَدَأَتْ طُمُوحَاتُكَ تَتَجَاوَزُ الْحُدُودَ، رَغْبَةٌ فِي السَّيْطَرَةِ عَلَى كُلِّ شَيْءٍ.", "type": "city_ruler", "header": "بِدَايَةُ الْعِصْيَانِ", "center_word": "طُمُوحٌ لا يَنْتَهِي", "show_character": false, "query": "medellin city night bustling dark cinematic"}, {"id": 3, "text": "تَحَوَّلَتِ التِّجَارَةُ الصَّغِيرَةُ إِلَى شَبَكَةٍ عَالَمِيَّةٍ تَعْبُرُ الْقَارَّاتِ فِي غَفْلَةٍ عَنِ الْجَمِيعِ.", "type": "airplane_network", "header": "الْأُسْطُولُ السِّرِّيُّ", "center_word": "تِهْرِيبٌ عَالَمِيٌّ", "show_character": false, "query": "private plane smuggling dark dramatic cargo"}, {"id": 4, "text": "مَلَايِينُ الدُّولَارَاتِ تَتَدَفَّقُ يَوْمِيّاً، لِدَرَجَةِ أَنَّكَ لَمْ تَجِدْ مَكَاناً لِتَخْزِينِهَا إِلا فِي الْأَرْضِ.", "type": "cash_counter", "header": "سُيُولَةُ الْمَلَايِينِ", "center_word": "ثَرْوَةٌ لا تُحْصَى", "show_character": true, "query": "money stacks hidden underground dark"}, {"id": 5, "text": "بَنَيْتَ قَصْرَ هَاسِيِنْدَا نَابُولِيسِ، مَمْلَكَةً خَاصَّةً بِمُوَاصَفَاتٍ خَيَالِيَّةٍ لَمْ يَرَ لَهَا الْعَالَمُ مَثِيلاً.", "type": "hacienda_palace", "header": "مَمْلَكَةُ الْأَحْلَامِ", "center_word": "قَصْرٌ أُسْطُورِيٌّ", "show_character": false, "query": "hacienda napoles mansion luxurious exotic"}, {"id": 6, "text": "تَحَدَّيْتَ الدَّوْلَةَ بِعَرْضِكَ لِتَسْدِيدِ الدُّيُونِ، مُحَاوِلاً شِرَاءَ الشَّرْعِيَّةِ بِمَالِكَ الْمُغَمَّسِ بِالدِّمَاءِ.", "type": "national_debt", "header": "صِرَاعُ النُّفُوذِ", "center_word": "مُواجهةُ الدَّوْلَةِ", "show_character": false, "query": "government building columns dark dramatic"}, {"id": 7, "text": "لَكِنَّ السَّقَطَاتِ بَدَأَتْ، حَيْثُ أَصْبَحْتَ مَطْلُوباً وَأَصْبَحَ حَيَاتُكَ سِجْناً مِنَ الْخَوْفِ.", "type": "paranoia_prison", "header": "طَرِيقُ النِّهَايَةِ", "center_word": "عُزْلَةٌ وَخَوْفٌ", "show_character": true, "query": "prison bars dramatic shadows dark"}, {"id": 8, "text": "وَفِي لَحْظَةٍ خَاطِفَةٍ، انْتَهَتِ الْأُسْطُورَةُ عَلَى أَسْطُحِ مِيدِيلِين، بَعْدَمَا أَغْلَقَ الْقَدَرُ حِسَابَكَ الْأَخِيرَ.", "type": "rooftop_fall", "header": "النِّهَايَةُ الْحَاسِمَةُ", "center_word": "سُقُوطُ الْإِمْبِرَاطُورِ", "show_character": true, "query": "rooftop dramatic scene dark cinematic"}]}
+{
+  "title": "بَابْلُو إِسْكُوبَار: حِكَايَةُ الْإِمْبِرَاطُورِ وَسُقُوطِ الْأُسْطُورَةِ",
+  "description": "وثائقي كوميك وستيكمان موشن خام يغطي رحلة بابلو إسكوبار بأعلى درجات الإثارة والوضوح.",
+  "tags": [
+    "موشن_خام",
+    "ستيكمان",
+    "كوميك_2D",
+    "قصص_تاريخية"
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "text": "مَاذَا لَوْ كُنْتَ بَابْلُو إِسْكُوبَار؟ هَذِهِ لَيْسَتْ مُجَرَّدَ قِصَّةٍ، بَلْ رِحْلَةٌ فِي عَالَمِ النُّفُوذِ وَالْخَطَرِ.",
+      "expression": "shocked",
+      "pose": "hands_up",
+      "background_type": "comic",
+      "prop_icon": "money_stack",
+      "header": "الْبِدَايَةُ الْمُثِيرَةُ",
+      "center_word": "أَسْطُورَةٌ مُظْلِمَةٌ",
+      "show_character": true,
+      "sfx": "sfx/whoosh.mp3"
+    },
+    {
+      "id": 2,
+      "text": "فِي شَوَارِعِ مِيدِيلِين، بَدَأَتْ طُمُوحَاتُكَ تَتَجَاوَزُ الْحُدُودَ، رَغْبَةٌ فِي السَّيْطَرَةِ عَلَى كُلِّ شَيْءٍ.",
+      "expression": "confident",
+      "pose": "point",
+      "background_type": "street",
+      "prop_icon": "clock",
+      "header": "بِدَايَةُ الْعِصْيَانِ",
+      "center_word": "طُمُوحٌ لا يَنْتَهِي",
+      "show_character": false,
+      "sfx": "sfx/pop.mp3"
+    },
+    {
+      "id": 3,
+      "text": "تَحَوَّلَتِ التِّجَارَةُ الصَّغِيرَةُ إِلَى شَبَكَةٍ عَالَمِيَّةٍ تَعْبُرُ الْقَارَّاتِ فِي غَفْلَةٍ عَنِ الْجَمِيعِ.",
+      "expression": "thinking",
+      "pose": "explain",
+      "background_type": "map",
+      "prop_icon": "airplane",
+      "header": "الْأُسْطُولُ السِّرِّيُّ",
+      "center_word": "تِهْرِيبٌ عَالَمِيٌّ",
+      "show_character": false,
+      "sfx": "sfx/whoosh.mp3"
+    },
+    {
+      "id": 4,
+      "text": "مَلَايِينُ الدُّولَارَاتِ تَتَدَفَّقُ يَوْمِيّاً، لِدَرَجَةِ أَنَّكَ لَمْ تَجِدْ مَكَاناً لِتَخْزِينِهَا إِلا فِي الْأَرْضِ.",
+      "expression": "happy",
+      "pose": "holding",
+      "background_type": "office",
+      "prop_icon": "money_stack",
+      "header": "سُيُولَةُ الْمَلَايِينِ",
+      "center_word": "ثَرْوَةٌ لا تُحْصَى",
+      "show_character": true,
+      "sfx": "sfx/cash.mp3"
+    },
+    {
+      "id": 5,
+      "text": "بَنَيْتَ قُصُوراً وَأَرَاضِيَ وَاسِعَةً، لِتَصْنَعَ مَمْلَكَةً خَاصَّةً بِمُوَاصَفَاتٍ خَيَالِيَّةٍ كَالْأَحْلَامِ.",
+      "expression": "confident",
+      "pose": "explain",
+      "background_type": "sky",
+      "prop_icon": "green_check",
+      "header": "مَمْلَكَةُ الْأَحْلَامِ",
+      "center_word": "قَصْرٌ أُسْطُورِيٌّ",
+      "show_character": false,
+      "sfx": "sfx/pop.mp3"
+    },
+    {
+      "id": 6,
+      "text": "تَحَدَّيْتَ كُلَّ الْقَوَانِينِ وَعَرَضْتَ تَسْدِيدَ دُيُونِ الْبِلَادِ، فِي مُحَاوَلَةٍ لِفَرْضِ الْهَيْبَةِ وَالنُّفُوذِ.",
+      "expression": "angry",
+      "pose": "point",
+      "background_type": "comic",
+      "prop_icon": "red_x",
+      "header": "صِرَاعُ النُّفُوذِ",
+      "center_word": "مُواجهةُ الدَّوْلَةِ",
+      "show_character": false,
+      "sfx": "sfx/alert.mp3"
+    },
+    {
+      "id": 7,
+      "text": "لَكِنَّ السَّقَطَاتِ بَدَأَتْ، حَيْثُ انْقَلَبَ كُلُّ شَيْءٍ وَأَصْبَحَتْ حَيَاتُكَ سِجْناً مِنَ الْخَوْفِ وَالْمُطَارَدَةِ.",
+      "expression": "scared",
+      "pose": "run",
+      "background_type": "jail",
+      "prop_icon": "lock",
+      "header": "طَرِيقُ النِّهَايَةِ",
+      "center_word": "عُزْلَةٌ وَخَوْفٌ",
+      "show_character": true,
+      "sfx": "sfx/lock.mp3"
+    },
+    {
+      "id": 8,
+      "text": "وَفِي لَحْظَةٍ خَاطِفَةٍ، حَاصَرَتْكَ الشُّرْطَةُ لِتَنْتَهِيَ الْقِصَّةُ كَمَا تَنْتَهِي كُلُّ إِمْبِرَاطُورِيَّةٍ بَاطِلَةٍ.",
+      "expression": "shocked",
+      "pose": "hands_up",
+      "background_type": "street",
+      "prop_icon": "police_car",
+      "header": "النِّهَايَةُ الْحَاسِمَةُ",
+      "center_word": "سُقُوطُ الْإِمْبِرَاطُورِ",
+      "show_character": true,
+      "sfx": "sfx/siren.mp3"
+    }
+  ]
+}

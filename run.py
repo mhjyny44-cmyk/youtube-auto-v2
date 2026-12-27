@@ -1,4 +1,4 @@
-"""تشغيل خط إنتاج فيديو موشن خام مع مطابقة أسلوب الفيديو المرجعي تلقائياً"""
+"""تشغيل خط إنتاج فيديو موشن خام والستيكمان 2D بالكود الكامل"""
 import os, shutil, subprocess, sys
 from pathlib import Path
 import download_khaam
@@ -68,13 +68,10 @@ print(f"🎯 النمط المعتمد للمقطع القادم: {comp_name} ({
 print("🎨 2. معالجة وتجهيز وضعيات شخصية الشاص...")
 sh(sys.executable, "slice_character.py")
 
-print("🖼️ 3. جلب وتحضير المشاهد والخلفيات الحية التفاعلية...")
-sh(sys.executable, "fetch_media.py")
-
-print("🔊 4. هندسة المؤثرات الصوتية الحقيقية (SFX) من مكتبة موشن خام...")
+print("🔊 3. هندسة المؤثرات الصوتية الحقيقية (SFX) من مكتبة موشن خام...")
 create_sfx()
 
-print("🎙️ 5. توليد الصوت البشري وضبط الكابشن المضيء Word-Lit...")
+print("🎙️ 4. توليد الصوت البشري وضبط الكابشن المضيء Word-Lit...")
 sh(sys.executable, "voice.py")
 
 music = PUB / "music.mp3"
@@ -90,9 +87,9 @@ out_dir = ROOT / "out"
 out_dir.mkdir(exist_ok=True)
 out_target = out_dir / f"{comp_name}.mp4"
 
-print(f"🎬 6. جاري ريندر فيديو موشن خام ({comp_name}.mp4)... ")
+print(f"🎬 5. جاري ريندر فيديو الستيكمان والكوميك 2D بالكود ({comp_name}.mp4)... ")
 sh(NPX, "remotion", "render", "src/index.js", comp_name, str(out_target), cwd=APP)
 
 if "--no-send" not in sys.argv:
-    print("🚀 7. إرسال الفيديو فوراً عبر تليجرام...")
+    print("🚀 6. إرسال الفيديو فوراً عبر تليجرام...")
     sh(sys.executable, "upload.py", *[a for a in sys.argv[1:] if a == "--youtube"])

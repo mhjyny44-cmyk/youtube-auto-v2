@@ -17,93 +17,562 @@ import '@fontsource/cairo/arabic-900.css';
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'};
 
-const THEMES = {
-  wake_shock: {
-    bg: 'radial-gradient(ellipse at 50% 45%, #421c05 0%, #1a0a02 60%, #060301 100%)',
-    accent: '#f59e0b',
-    glow: 'rgba(245, 158, 11, 0.28)',
-    beam: true,
-  },
-  city_ruler: {
-    bg: 'radial-gradient(ellipse at 50% 40%, #0f2e38 0%, #06161c 60%, #02070a 100%)',
-    accent: '#06b6d4',
-    glow: 'rgba(6, 182, 212, 0.25)',
-    grid: true,
-  },
-  smuggler_start: {
-    bg: 'radial-gradient(ellipse at 50% 45%, #33200a 0%, #170d04 60%, #050301 100%)',
-    accent: '#d97706',
-    glow: 'rgba(217, 119, 6, 0.25)',
-  },
-  airplane_network: {
-    bg: 'radial-gradient(ellipse at 50% 40%, #122b45 0%, #081624 60%, #02070c 100%)',
-    accent: '#38bdf8',
-    glow: 'rgba(56, 189, 248, 0.28)',
-    radar: true,
-  },
-  cash_counter: {
-    bg: 'radial-gradient(ellipse at 50% 45%, #084c22 0%, #032410 60%, #010d06 100%)',
-    accent: '#22c55e',
-    glow: 'rgba(34, 197, 94, 0.32)',
-    beam: true,
-  },
-  money_mountains: {
-    bg: 'radial-gradient(ellipse at 50% 45%, #0a5437 0%, #04271a 60%, #010e0a 100%)',
-    accent: '#10b981',
-    glow: 'rgba(16, 185, 129, 0.28)',
-  },
-  rubber_bands: {
-    bg: 'radial-gradient(ellipse at 50% 40%, #422909 0%, #1c1103 60%, #080501 100%)',
-    accent: '#eab308',
-    glow: 'rgba(234, 179, 8, 0.26)',
-  },
-  hacienda_palace: {
-    bg: 'radial-gradient(ellipse at 50% 40%, #522208 0%, #240e03 60%, #0a0401 100%)',
-    accent: '#f97316',
-    glow: 'rgba(249, 115, 22, 0.28)',
-    beam: true,
-  },
-  exotic_zoo: {
-    bg: 'radial-gradient(ellipse at 50% 45%, #204014 0%, #0d1e09 60%, #040a02 100%)',
-    accent: '#84cc16',
-    glow: 'rgba(132, 204, 22, 0.26)',
-  },
-  national_debt: {
-    bg: 'radial-gradient(ellipse at 50% 40%, #4a1313 0%, #210808 60%, #0a0202 100%)',
-    accent: '#ef4444',
-    glow: 'rgba(239, 68, 68, 0.28)',
-  },
-  blood_war: {
-    bg: 'radial-gradient(ellipse at 50% 45%, #570e0e 0%, #2b0606 60%, #0d0101 100%)',
-    accent: '#dc2626',
-    glow: 'rgba(220, 38, 38, 0.35)',
-    beam: true,
-  },
-  paranoia_prison: {
-    bg: 'radial-gradient(ellipse at 50% 40%, #223046 0%, #101a2c 60%, #030712 100%)',
-    accent: '#94a3b8',
-    glow: 'rgba(148, 163, 184, 0.25)',
-    beam: true,
-  },
-  police_chase: {
-    bg: 'radial-gradient(ellipse at 50% 45%, #1d2342 0%, #0e1224 60%, #04050c 100%)',
-    accent: '#3b82f6',
-    glow: 'rgba(59, 130, 246, 0.35)',
-    police: true,
-  },
-  rooftop_fall: {
-    bg: 'radial-gradient(ellipse at 50% 40%, #352a42 0%, #181220 60%, #08050c 100%)',
-    accent: '#a855f7',
-    glow: 'rgba(168, 85, 247, 0.25)',
-  },
-  final_justice: {
-    bg: 'radial-gradient(ellipse at 50% 40%, #452b05 0%, #201402 60%, #090500 100%)',
-    accent: '#fbbf24',
-    glow: 'rgba(251, 191, 36, 0.32)',
-    beam: true,
-  },
+/* =========================================================
+   1. محرك خلفيات الكوميك والكرتون 2D (SVG Comic Backgrounds)
+========================================================= */
+const SvgBackground = ({type, progress, index}) => {
+  switch (type) {
+    case 'street': {
+      const carX = interpolate(progress, [0, 1], [-200, 1200], clamp);
+      return (
+        <AbsoluteFill style={{background: 'linear-gradient(180deg, #fef08a 0%, #fed7aa 45%, #94a3b8 45%, #475569 100%)'}}>
+          <svg width="100%" height="100%" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice">
+            {/* شمس كرتونية دافئة */}
+            <circle cx="880" cy="280" r="90" fill="#f59e0b" opacity="0.9" />
+            <circle cx="880" cy="280" r="130" fill="#fde047" opacity="0.3" />
+
+            {/* مباني كرتونية في الخلفية */}
+            <rect x="40" y="500" width="180" height="650" fill="#cbd5e1" stroke="#1e293b" strokeWidth="6" />
+            <rect x="240" y="420" width="220" height="730" fill="#94a3b8" stroke="#1e293b" strokeWidth="6" />
+            <rect x="480" y="540" width="190" height="610" fill="#e2e8f0" stroke="#1e293b" strokeWidth="6" />
+            <rect x="690" y="460" width="210" height="690" fill="#cbd5e1" stroke="#1e293b" strokeWidth="6" />
+            <rect x="920" y="520" width="140" height="630" fill="#94a3b8" stroke="#1e293b" strokeWidth="6" />
+
+            {/* نوافذ المباني */}
+            {[...Array(6)].map((_, i) => (
+              <g key={i}>
+                <rect x="270" y={470 + i * 90} width="45" height="55" rx="6" fill="#fef08a" stroke="#1e293b" strokeWidth="4" />
+                <rect x="350" y={470 + i * 90} width="45" height="55" rx="6" fill="#fef08a" stroke="#1e293b" strokeWidth="4" />
+                <rect x="720" y={500 + i * 85} width="45" height="55" rx="6" fill="#fef08a" stroke="#1e293b" strokeWidth="4" />
+                <rect x="800" y={500 + i * 85} width="45" height="55" rx="6" fill="#fef08a" stroke="#1e293b" strokeWidth="4" />
+              </g>
+            ))}
+
+            {/* رصيف الشارع */}
+            <rect x="0" y="1150" width="1080" height="120" fill="#e2e8f0" stroke="#1e293b" strokeWidth="6" />
+            {[...Array(12)].map((_, i) => (
+              <line key={i} x1={i * 95} y1="1150" x2={i * 95 - 40} y2="1270" stroke="#94a3b8" strokeWidth="5" />
+            ))}
+
+            {/* أرضية الشارع والأسفلت */}
+            <rect x="0" y="1270" width="1080" height="650" fill="#334155" />
+            {[...Array(6)].map((_, i) => (
+              <rect key={i} x={i * 200 + 40} y="1540" width="110" height="24" rx="8" fill="#fef08a" />
+            ))}
+
+            {/* سيارة كرتونية تمر بالشارع */}
+            <g transform={`translate(${carX}, 1450)`}>
+              <rect x="0" y="30" width="160" height="60" rx="14" fill="#ef4444" stroke="#000" strokeWidth="5" />
+              <polygon points="30,30 55,0 125,0 145,30" fill="#fca5a5" stroke="#000" strokeWidth="5" />
+              <circle cx="40" cy="90" r="22" fill="#0f172a" stroke="#fff" strokeWidth="5" />
+              <circle cx="120" cy="90" r="22" fill="#0f172a" stroke="#fff" strokeWidth="5" />
+            </g>
+          </svg>
+        </AbsoluteFill>
+      );
+    }
+    case 'office': {
+      return (
+        <AbsoluteFill style={{background: 'linear-gradient(180deg, #fef3c7 0%, #fed7aa 60%, #fdba74 100%)'}}>
+          <svg width="100%" height="100%" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice">
+            {/* نافذة مطلة على سماء وأشجار */}
+            <rect x="180" y="300" width="380" height="440" rx="16" fill="#93c5fd" stroke="#1e293b" strokeWidth="8" />
+            <line x1="370" y1="300" x2="370" y2="740" stroke="#1e293b" strokeWidth="7" />
+            <line x1="180" y1="520" x2="560" y2="520" stroke="#1e293b" strokeWidth="7" />
+            <circle cx="470" cy="420" r="40" fill="#fef08a" />
+
+            {/* لوحة إعلانات وملاحظات جدارية */}
+            <rect x="640" y="330" width="320" height="360" rx="12" fill="#d97706" stroke="#1e293b" strokeWidth="8" />
+            <rect x="670" y="360" width="110" height="110" fill="#fef08a" stroke="#78350f" strokeWidth="3" />
+            <rect x="810" y="380" width="110" height="120" fill="#bbf7d0" stroke="#166534" strokeWidth="3" />
+            <rect x="690" y="510" width="130" height="130" fill="#fecdd3" stroke="#9f1239" strokeWidth="3" />
+
+            {/* جدار وفاصل مكتبي */}
+            <rect x="0" y="1100" width="1080" height="40" fill="#78350f" stroke="#1e293b" strokeWidth="6" />
+            <rect x="0" y="1140" width="1080" height="780" fill="#b45309" />
+
+            {/* مكتب خشبي كرتوني ضخم */}
+            <rect x="120" y="1200" width="840" height="180" rx="20" fill="#d97706" stroke="#1e293b" strokeWidth="8" />
+            <rect x="160" y="1380" width="90" height="400" fill="#92400e" stroke="#1e293b" strokeWidth="7" />
+            <rect x="830" y="1380" width="90" height="400" fill="#92400e" stroke="#1e293b" strokeWidth="7" />
+
+            {/* حاسوب محمول وملفات */}
+            <rect x="440" y="1130" width="180" height="110" rx="10" fill="#0284c7" stroke="#1e293b" strokeWidth="6" />
+            <polygon points="410,1240 650,1240 680,1270 380,1270" fill="#cbd5e1" stroke="#1e293b" strokeWidth="6" />
+            <rect x="220" y="1160" width="130" height="60" rx="6" fill="#f8fafc" stroke="#1e293b" strokeWidth="5" />
+            <rect x="230" y="1145" width="120" height="60" rx="6" fill="#22c55e" stroke="#1e293b" strokeWidth="5" />
+          </svg>
+        </AbsoluteFill>
+      );
+    }
+    case 'jail': {
+      return (
+        <AbsoluteFill style={{background: 'linear-gradient(180deg, #1e293b 0%, #0f172a 100%)'}}>
+          <svg width="100%" height="100%" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice">
+            {/* جدار من الطوب الكرتوني */}
+            {[...Array(16)].map((_, r) => (
+              <g key={r}>
+                {[...Array(6)].map((_, c) => (
+                  <rect
+                    key={c}
+                    x={c * 190 + (r % 2 === 0 ? 0 : -90)}
+                    y={r * 120}
+                    width="175"
+                    height="105"
+                    rx="10"
+                    fill="#334155"
+                    stroke="#0f172a"
+                    strokeWidth="6"
+                  />
+                ))}
+              </g>
+            ))}
+            {/* كشاف ضوء مخروطي درامي */}
+            <polygon points="540,100 120,1800 960,1800" fill="rgba(254, 240, 138, 0.15)" />
+
+            {/* قضبان سجن سميكة في المقدمة */}
+            {[...Array(7)].map((_, i) => (
+              <rect
+                key={i}
+                x={80 + i * 150}
+                y="0"
+                width="28"
+                height="1920"
+                fill="#94a3b8"
+                stroke="#020617"
+                strokeWidth="6"
+              />
+            ))}
+            <rect x="0" y="450" width="1080" height="35" fill="#64748b" stroke="#020617" strokeWidth="6" />
+            <rect x="0" y="1450" width="1080" height="35" fill="#64748b" stroke="#020617" strokeWidth="6" />
+          </svg>
+        </AbsoluteFill>
+      );
+    }
+    case 'map': {
+      const planeX = interpolate(progress, [0, 1], [150, 850], clamp);
+      const planeY = interpolate(progress, [0, 1], [900, 480], clamp);
+      return (
+        <AbsoluteFill style={{background: 'linear-gradient(180deg, #dbeafe 0%, #bfdbfe 50%, #93c5fd 100%)'}}>
+          <svg width="100%" height="100%" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice">
+            {/* خطوط الطول والعرض لورقة الملاحة */}
+            {[...Array(9)].map((_, i) => (
+              <line key={`v-${i}`} x1={i * 130 + 20} y1="0" x2={i * 130 + 20} y2="1920" stroke="#60a5fa" strokeWidth="2" strokeDasharray="8 8" />
+            ))}
+            {[...Array(14)].map((_, i) => (
+              <line key={`h-${i}`} x1="0" y1={i * 140} x2="1080" y2={i * 140} stroke="#60a5fa" strokeWidth="2" strokeDasharray="8 8" />
+            ))}
+
+            {/* قارات كرتونية */}
+            <path d="M80,300 Q200,260 320,380 T260,700 Q150,850 80,650 Z" fill="#86efac" stroke="#16a34a" strokeWidth="7" />
+            <path d="M620,400 Q880,320 950,560 T780,950 Q600,820 620,400 Z" fill="#bbf7d0" stroke="#16a34a" strokeWidth="7" />
+            <path d="M220,1100 Q480,1050 520,1350 T320,1650 Q160,1500 220,1100 Z" fill="#86efac" stroke="#16a34a" strokeWidth="7" />
+
+            {/* مسار الرحلة المتعرج باللون الأحمر */}
+            <path d="M240,1150 Q480,800 820,520" fill="none" stroke="#ef4444" strokeWidth="8" strokeDasharray="20 16" />
+            <circle cx="240" cy="1150" r="20" fill="#ef4444" stroke="#fff" strokeWidth="5" />
+            <circle cx="820" cy="520" r="20" fill="#22c55e" stroke="#fff" strokeWidth="5" />
+
+            {/* طائرة تتبع المسار */}
+            <g transform={`translate(${planeX}, ${planeY}) rotate(-25)`}>
+              <polygon points="0,-35 45,35 0,20 -45,35" fill="#f59e0b" stroke="#000" strokeWidth="6" />
+            </g>
+          </svg>
+        </AbsoluteFill>
+      );
+    }
+    case 'sky': {
+      const cloudShift = interpolate(progress, [0, 1], [-80, 80], clamp);
+      return (
+        <AbsoluteFill style={{background: 'linear-gradient(180deg, #38bdf8 0%, #7dd3fc 60%, #bae6fd 100%)'}}>
+          <svg width="100%" height="100%" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice">
+            {/* شمس مشعة مبتسمة */}
+            <circle cx="240" cy="300" r="90" fill="#facc15" stroke="#ca8a04" strokeWidth="8" />
+            {[...Array(12)].map((_, i) => {
+              const angle = (i * 30 * Math.PI) / 180;
+              const x1 = 240 + Math.cos(angle) * 110;
+              const y1 = 300 + Math.sin(angle) * 110;
+              const x2 = 240 + Math.cos(angle) * 145;
+              const y2 = 300 + Math.sin(angle) * 145;
+              return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#facc15" strokeWidth="8" strokeLinecap="round" />;
+            })}
+
+            {/* غيوم كرتونية بيضاء طافية */}
+            <g transform={`translate(${150 + cloudShift}, 450)`}>
+              <ellipse cx="100" cy="60" rx="90" ry="50" fill="#ffffff" stroke="#0284c7" strokeWidth="6" />
+              <ellipse cx="170" cy="45" rx="70" ry="55" fill="#ffffff" stroke="#0284c7" strokeWidth="6" />
+              <ellipse cx="230" cy="65" rx="75" ry="45" fill="#ffffff" stroke="#0284c7" strokeWidth="6" />
+            </g>
+            <g transform={`translate(${600 - cloudShift}, 680)`}>
+              <ellipse cx="100" cy="60" rx="110" ry="60" fill="#ffffff" stroke="#0284c7" strokeWidth="6" />
+              <ellipse cx="190" cy="45" rx="80" ry="65" fill="#ffffff" stroke="#0284c7" strokeWidth="6" />
+              <ellipse cx="270" cy="65" rx="85" ry="50" fill="#ffffff" stroke="#0284c7" strokeWidth="6" />
+            </g>
+
+            {/* تلال خضراء في الأسفل */}
+            <circle cx="200" cy="1980" r="700" fill="#4ade80" stroke="#15803d" strokeWidth="8" />
+            <circle cx="900" cy="1960" r="650" fill="#22c55e" stroke="#15803d" strokeWidth="8" />
+          </svg>
+        </AbsoluteFill>
+      );
+    }
+    case 'comic':
+    default: {
+      return (
+        <AbsoluteFill style={{background: '#fefce8'}}>
+          <svg width="100%" height="100%" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice">
+            {/* شبكة نقاط كوميك هالفتون Halftone Comic Dots */}
+            <pattern id="halftone" width="40" height="40" patternUnits="userSpaceOnUse">
+              <circle cx="20" cy="20" r="4.5" fill="rgba(234, 179, 8, 0.28)" />
+            </pattern>
+            <rect width="100%" height="100%" fill="url(#halftone)" />
+
+            {/* أشعة طاقة كرتونية هزلية تنبثق من المنتصف Sunburst */}
+            <g opacity="0.15" transform="translate(540, 960)">
+              {[...Array(24)].map((_, i) => (
+                <polygon
+                  key={i}
+                  points="0,0 2000,-140 2000,140"
+                  fill="#f59e0b"
+                  transform={`rotate(${i * 15})`}
+                />
+              ))}
+            </g>
+            {/* إطار مجلة الكوميك الأبيض مع حدود الحبر */}
+            <rect x="30" y="30" width="1020" height="1860" rx="24" fill="none" stroke="#1c1917" strokeWidth="10" />
+            <rect x="45" y="45" width="990" height="1830" rx="16" fill="none" stroke="#ca8a04" strokeWidth="3" />
+          </svg>
+        </AbsoluteFill>
+      );
+    }
+  }
 };
 
+/* =========================================================
+   2. محرك ملصقات العناصر المنبثقة المرنة (Sticker Prop Engine)
+========================================================= */
+const StickerProp = ({prop, progress}) => {
+  if (!prop) return null;
+
+  const renderIcon = () => {
+    switch (prop) {
+      case 'money_stack':
+        return (
+          <g>
+            <rect x="25" y="65" width="170" height="95" rx="14" fill="#16a34a" stroke="#14532d" strokeWidth="7" />
+            <rect x="15" y="45" width="170" height="95" rx="14" fill="#22c55e" stroke="#14532d" strokeWidth="7" />
+            <rect x="5" y="25" width="170" height="95" rx="14" fill="#4ade80" stroke="#14532d" strokeWidth="7" />
+            <circle cx="90" cy="72" r="24" fill="#fef08a" stroke="#14532d" strokeWidth="5" />
+            <text x="90" y="82" fontSize="32" fontWeight="900" fill="#14532d" textAnchor="middle">$</text>
+          </g>
+        );
+      case 'police_car':
+        return (
+          <g>
+            <rect x="10" y="45" width="190" height="75" rx="18" fill="#1e293b" stroke="#000" strokeWidth="7" />
+            <polygon points="45,45 75,10 155,10 180,45" fill="#f8fafc" stroke="#000" strokeWidth="7" />
+            <rect x="100" y="2" width="30" height="15" rx="5" fill="#ef4444" stroke="#000" strokeWidth="4" />
+            <circle cx="55" cy="120" r="25" fill="#020617" stroke="#cbd5e1" strokeWidth="6" />
+            <circle cx="155" cy="120" r="25" fill="#020617" stroke="#cbd5e1" strokeWidth="6" />
+            <text x="105" y="90" fontSize="26" fontWeight="900" fill="#ef4444" textAnchor="middle">POLICE</text>
+          </g>
+        );
+      case 'lock':
+        return (
+          <g>
+            <path d="M50,75 V45 A35,35 0 0,1 120,45 V75" fill="none" stroke="#64748b" strokeWidth="18" strokeLinecap="round" />
+            <rect x="25" y="75" width="120" height="100" rx="20" fill="#facc15" stroke="#854d0e" strokeWidth="8" />
+            <circle cx="85" cy="120" r="12" fill="#78350f" />
+            <rect x="81" y="120" width="8" height="24" fill="#78350f" />
+          </g>
+        );
+      case 'red_x':
+        return (
+          <g>
+            <circle cx="90" cy="90" r="75" fill="#ef4444" stroke="#991b1b" strokeWidth="8" />
+            <line x1="55" y1="55" x2="125" y2="125" stroke="#ffffff" strokeWidth="16" strokeLinecap="round" />
+            <line x1="125" y1="55" x2="55" y2="125" stroke="#ffffff" strokeWidth="16" strokeLinecap="round" />
+          </g>
+        );
+      case 'green_check':
+        return (
+          <g>
+            <circle cx="90" cy="90" r="75" fill="#22c55e" stroke="#166534" strokeWidth="8" />
+            <polyline points="45,95 75,125 135,55" fill="none" stroke="#ffffff" strokeWidth="16" strokeLinecap="round" strokeLinejoin="round" />
+          </g>
+        );
+      case 'clock':
+        return (
+          <g>
+            <circle cx="90" cy="90" r="70" fill="#f8fafc" stroke="#0f172a" strokeWidth="9" />
+            <polyline points="90,45 90,90 125,90" fill="none" stroke="#ef4444" strokeWidth="8" strokeLinecap="round" />
+            <circle cx="90" cy="90" r="8" fill="#0f172a" />
+            <rect x="75" y="5" width="30" height="12" rx="4" fill="#64748b" stroke="#0f172a" strokeWidth="4" />
+          </g>
+        );
+      case 'phone':
+        return (
+          <g>
+            <rect x="45" y="15" width="95" height="160" rx="18" fill="#0f172a" stroke="#334155" strokeWidth="7" />
+            <rect x="55" y="32" width="75" height="120" rx="10" fill="#38bdf8" />
+            <circle cx="92" cy="162" r="6" fill="#94a3b8" />
+            {/* رسالة تنبيه منبثقة */}
+            <rect x="62" y="55" width="60" height="35" rx="6" fill="#fef08a" stroke="#000" strokeWidth="2" />
+            <line x1="68" y1="68" x2="100" y2="68" stroke="#000" strokeWidth="3" />
+          </g>
+        );
+      case 'airplane':
+      default:
+        return (
+          <g>
+            <ellipse cx="100" cy="90" rx="80" ry="32" fill="#f8fafc" stroke="#0284c7" strokeWidth="7" />
+            <polygon points="80,60 130,20 110,60" fill="#0284c7" stroke="#0369a1" strokeWidth="4" />
+            <polygon points="50,90 10,60 25,90" fill="#38bdf8" stroke="#0284c7" strokeWidth="4" />
+            <circle cx="140" cy="90" r="7" fill="#38bdf8" />
+            <circle cx="115" cy="90" r="7" fill="#38bdf8" />
+            <circle cx="90" cy="90" r="7" fill="#38bdf8" />
+          </g>
+        );
+    }
+  };
+
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        top: '28%',
+        right: '12%',
+        width: 220,
+        height: 220,
+        transform: `scale(${progress}) rotate(${(1 - progress) * 20}deg)`,
+        filter: 'drop-shadow(0 15px 25px rgba(0,0,0,0.35)) drop-shadow(0 0 0 10px #ffffff)',
+        zIndex: 35,
+        pointerEvents: 'none',
+      }}
+    >
+      <svg width="220" height="220" viewBox="0 0 200 200" style={{overflow: 'visible'}}>
+        {renderIcon()}
+      </svg>
+    </div>
+  );
+};
+
+/* =========================================================
+   3. محرك الستيكمان التفاعلي 2D (SVG Stickman Character)
+========================================================= */
+const SvgStickman = ({expression = 'happy', pose = 'explain', frame}) => {
+  const speechMouth = Math.sin(frame / 2.5) * 6;
+  const breathing = Math.sin(frame / 8) * 4;
+
+  // العين والحواجب والفم حسب التعبير expression
+  const renderFace = () => {
+    switch (expression) {
+      case 'shocked':
+        return (
+          <g>
+            {/* حواجب مرتفعة */}
+            <line x1="160" y1="100" x2="185" y2="90" stroke="#000" strokeWidth="6" strokeLinecap="round" />
+            <line x1="215" y1="90" x2="240" y2="100" stroke="#000" strokeWidth="6" strokeLinecap="round" />
+            {/* عيون كبيرة مستديرة */}
+            <circle cx="175" cy="125" r="14" fill="#000" />
+            <circle cx="225" cy="125" r="14" fill="#000" />
+            <circle cx="172" cy="122" r="4" fill="#fff" />
+            <circle cx="222" cy="122" r="4" fill="#fff" />
+            {/* فم مفتوح دائري مصدوم */}
+            <ellipse cx="200" cy="170" rx="16" ry={22 + speechMouth} fill="#000" />
+          </g>
+        );
+      case 'angry':
+        return (
+          <g>
+            {/* حواجب مائلة حادة */}
+            <line x1="160" y1="105" x2="190" y2="120" stroke="#000" strokeWidth="7" strokeLinecap="round" />
+            <line x1="210" y1="120" x2="240" y2="105" stroke="#000" strokeWidth="7" strokeLinecap="round" />
+            {/* عيون غاضبة */}
+            <circle cx="175" cy="130" r="10" fill="#000" />
+            <circle cx="225" cy="130" r="10" fill="#000" />
+            {/* فم غاضب مزمجر */}
+            <path d="M175,175 Q200,155 225,175" fill="none" stroke="#000" strokeWidth="6" strokeLinecap="round" />
+          </g>
+        );
+      case 'thinking':
+        return (
+          <g>
+            {/* حاجب مرتفع والآخر منخفض */}
+            <line x1="160" y1="115" x2="185" y2="115" stroke="#000" strokeWidth="6" strokeLinecap="round" />
+            <line x1="215" y1="100" x2="240" y2="110" stroke="#000" strokeWidth="6" strokeLinecap="round" />
+            {/* عيون تنظر لأعلى اليمين */}
+            <circle cx="180" cy="122" r="9" fill="#000" />
+            <circle cx="230" cy="122" r="9" fill="#000" />
+            {/* فم متفكر معوج */}
+            <path d="M185,170 Q205,175 220,162" fill="none" stroke="#000" strokeWidth="6" strokeLinecap="round" />
+          </g>
+        );
+      case 'scared':
+        return (
+          <g>
+            {/* حواجب هلع متعرجة */}
+            <path d="M160,110 Q175,95 190,115" fill="none" stroke="#000" strokeWidth="6" strokeLinecap="round" />
+            <path d="M210,115 Q225,95 240,110" fill="none" stroke="#000" strokeWidth="6" strokeLinecap="round" />
+            {/* عيون مرتجفة صغيرة */}
+            <circle cx="175" cy="130" r="8" fill="#000" />
+            <circle cx="225" cy="130" r="8" fill="#000" />
+            {/* فم يرتجف خوفاً */}
+            <path d="M175,175 Q185,165 195,175 T215,175" fill="none" stroke="#000" strokeWidth="6" strokeLinecap="round" />
+            {/* قطرات عرق التوتر */}
+            <ellipse cx="245" cy="110" rx="6" ry="10" fill="#38bdf8" />
+          </g>
+        );
+      case 'confident':
+        return (
+          <g>
+            {/* حواجب واثقة مرتاحة */}
+            <line x1="160" y1="110" x2="185" y2="105" stroke="#000" strokeWidth="6" strokeLinecap="round" />
+            <line x1="215" y1="105" x2="240" y2="110" stroke="#000" strokeWidth="6" strokeLinecap="round" />
+            {/* عيون مبتسمة مقوسة */}
+            <path d="M165,130 Q175,120 185,130" fill="none" stroke="#000" strokeWidth="6" strokeLinecap="round" />
+            <path d="M215,130 Q225,120 235,130" fill="none" stroke="#000" strokeWidth="6" strokeLinecap="round" />
+            {/* ابتسامة نصر عريضة */}
+            <path d="M175,160 Q200,190 225,160" fill="none" stroke="#000" strokeWidth="6" strokeLinecap="round" />
+          </g>
+        );
+      case 'happy':
+      default:
+        return (
+          <g>
+            {/* حواجب مرحة */}
+            <line x1="160" y1="105" x2="185" y2="100" stroke="#000" strokeWidth="6" strokeLinecap="round" />
+            <line x1="215" y1="100" x2="240" y2="105" stroke="#000" strokeWidth="6" strokeLinecap="round" />
+            {/* عيون سعيدة لامعة */}
+            <circle cx="175" cy="125" r="10" fill="#000" />
+            <circle cx="225" cy="125" r="10" fill="#000" />
+            <circle cx="172" cy="122" r="3.5" fill="#fff" />
+            <circle cx="222" cy="122" r="3.5" fill="#fff" />
+            {/* فم يبتسم ويتكلم مع الصوت */}
+            <path
+              d={`M175,160 Q200,${185 + speechMouth} 225,160`}
+              fill="#000"
+              stroke="#000"
+              strokeWidth="5"
+              strokeLinecap="round"
+            />
+          </g>
+        );
+    }
+  };
+
+  // الجسد والأطراف حسب الوضعية pose
+  const renderBodyAndLimbs = () => {
+    switch (pose) {
+      case 'point':
+        return (
+          <g>
+            {/* يد يسرى على الخاصرة */}
+            <path d="M185,250 L140,290 L165,320" fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
+            {/* يد يمنى تشير بقوة للأعلى واليمين */}
+            <path d="M215,250 L275,230 L350,190" fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
+            <circle cx="355" cy="187" r="10" fill="#000" />
+            {/* أرجل ثابتة واثقة */}
+            <line x1="200" y1="370" x2="160" y2="500" stroke="#000" strokeWidth="13" strokeLinecap="round" />
+            <line x1="200" y1="370" x2="240" y2="500" stroke="#000" strokeWidth="13" strokeLinecap="round" />
+          </g>
+        );
+      case 'run': {
+        const legSwing = Math.sin(frame / 2) * 35;
+        return (
+          <g>
+            {/* أذرع تركض متناوبة */}
+            <path d={`M185,250 L${130 - legSwing},280 L${110 - legSwing},340`} fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
+            <path d={`M215,250 L${270 + legSwing},270 L${310 + legSwing},250`} fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
+            {/* أرجل تركض بسرعة */}
+            <path d={`M200,370 L${150 - legSwing},430 L${120 - legSwing * 1.3},500`} fill="none" stroke="#000" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round" />
+            <path d={`M200,370 L${250 + legSwing},430 L${280 + legSwing * 1.3},500`} fill="none" stroke="#000" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round" />
+          </g>
+        );
+      }
+      case 'desk':
+        return (
+          <g>
+            {/* يدين على لوحة المفاتيح */}
+            <path d="M185,250 L150,300 L210,320" fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M215,250 L250,300 L230,320" fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
+            {/* أرجل جالسة */}
+            <path d="M200,370 L170,430 L160,500" fill="none" stroke="#000" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M200,370 L220,430 L230,500" fill="none" stroke="#000" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round" />
+          </g>
+        );
+      case 'holding':
+        return (
+          <g>
+            {/* يد يسرى ممسكة بغرض أمام الصدر */}
+            <path d="M185,250 L140,280 L180,290" fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
+            {/* هاتف أو غرض في اليد */}
+            <rect x="175" y="265" width="28" height="45" rx="6" fill="#0284c7" stroke="#000" strokeWidth="4" />
+            {/* يد يمنى تشرح */}
+            <path d="M215,250 L270,270 L290,240" fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
+            {/* أرجل مستقيمة */}
+            <line x1="200" y1="370" x2="170" y2="500" stroke="#000" strokeWidth="13" strokeLinecap="round" />
+            <line x1="200" y1="370" x2="230" y2="500" stroke="#000" strokeWidth="13" strokeLinecap="round" />
+          </g>
+        );
+      case 'hands_up':
+        return (
+          <g>
+            {/* كِلتا اليدين مرفوعتان دهشة واستسلاماً */}
+            <path d="M185,250 L130,200 L110,130" fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M215,250 L270,200 L290,130" fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
+            {/* أرجل متباعدة من الصدمة */}
+            <line x1="200" y1="370" x2="150" y2="500" stroke="#000" strokeWidth="13" strokeLinecap="round" />
+            <line x1="200" y1="370" x2="250" y2="500" stroke="#000" strokeWidth="13" strokeLinecap="round" />
+          </g>
+        );
+      case 'explain':
+      default: {
+        const handMove = Math.sin(frame / 4) * 15;
+        return (
+          <g>
+            {/* يد يمنى تشرح وتتحرك بتناغم */}
+            <path d={`M215,250 L275,${270 + handMove} L325,${240 + handMove}`} fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
+            {/* يد يسرى متفاعلة */}
+            <path d="M185,250 L140,290 L120,330" fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
+            {/* أرجل طبيعية */}
+            <line x1="200" y1="370" x2="175" y2="500" stroke="#000" strokeWidth="13" strokeLinecap="round" />
+            <line x1="200" y1="370" x2="225" y2="500" stroke="#000" strokeWidth="13" strokeLinecap="round" />
+          </g>
+        );
+      }
+    }
+  };
+
+  return (
+    <svg
+      width="420"
+      height="540"
+      viewBox="0 0 420 540"
+      style={{
+        overflow: 'visible',
+        filter: 'drop-shadow(0 14px 28px rgba(0,0,0,0.3))',
+        transform: `translateY(${breathing}px)`,
+      }}
+    >
+      {/* الجذع الفقري */}
+      <line x1="200" y1="200" x2="200" y2="370" stroke="#000" strokeWidth="14" strokeLinecap="round" />
+
+      {/* الأطراف والوضعية */}
+      {renderBodyAndLimbs()}
+
+      {/* الرأس الأبيض الدائري بحدود حبر سميكة Clean Black Ink */}
+      <circle cx="200" cy="140" r="65" fill="#ffffff" stroke="#000000" strokeWidth="10" />
+
+      {/* تعابير الوجه */}
+      {renderFace()}
+    </svg>
+  );
+};
+
+/* =========================================================
+   4. شريط التقدم العلوي (Top Story Progress Bar)
+========================================================= */
 const TopProgressBar = ({totalFrames}) => {
   const f = useCurrentFrame();
   const progress = interpolate(f, [0, totalFrames], [0, 100], clamp);
@@ -114,8 +583,8 @@ const TopProgressBar = ({totalFrames}) => {
         top: 0,
         left: 0,
         width: '100%',
-        height: 6,
-        background: 'rgba(0, 0, 0, 0.5)',
+        height: 7,
+        background: 'rgba(0, 0, 0, 0.3)',
         zIndex: 100,
       }}
     >
@@ -123,415 +592,17 @@ const TopProgressBar = ({totalFrames}) => {
         style={{
           width: `${progress}%`,
           height: '100%',
-          background: 'linear-gradient(90deg, #d97706, #fbbf24, #ef4444)',
-          boxShadow: '0 0 12px rgba(251, 191, 36, 0.85)',
+          background: 'linear-gradient(90deg, #f59e0b, #ef4444, #22c55e)',
+          boxShadow: '0 0 14px rgba(245, 158, 11, 0.9)',
         }}
       />
     </div>
   );
 };
 
-const KhaamBackground = ({sc, index}) => {
-  const f = useCurrentFrame();
-  const totalFrames = Math.max(1, sc.frames || 90);
-  const theme = THEMES[sc.type] || THEMES.wake_shock;
-
-  const scale = interpolate(f, [0, totalFrames], [1.02, 1.14], clamp);
-  const panX = interpolate(f, [0, totalFrames], [index % 2 === 0 ? -24 : 24, index % 2 === 0 ? 24 : -24], clamp);
-  const panY = interpolate(f, [0, totalFrames], [-10, 10], clamp);
-
-  const beamAngle = interpolate(f, [0, totalFrames], [-32, 32], clamp);
-  const pulse = Math.sin(f / 8) * 0.12 + 1.0;
-  const isPolice = theme.police;
-  const policeFlash = Math.floor(f / 5) % 2 === 0;
-
-  const particles = Array.from({length: 16}).map((_, i) => {
-    const x = (i * 63 + 17) % 100;
-    const speed = 0.35 + (i % 4) * 0.22;
-    const y = (110 - ((f * speed + i * 27) % 130));
-    const size = 3 + (i % 3) * 2.5;
-    const op = 0.25 + (Math.sin(f / 9 + i) + 1) * 0.28;
-    return (
-      <div
-        key={i}
-        style={{
-          position: 'absolute',
-          left: `${x}%`,
-          top: `${y}%`,
-          width: size,
-          height: size,
-          borderRadius: '50%',
-          backgroundColor: theme.accent,
-          opacity: op,
-          filter: `blur(${size > 4 ? 2 : 0}px)`,
-          boxShadow: `0 0 10px ${theme.accent}`,
-          pointerEvents: 'none',
-        }}
-      />
-    );
-  });
-
-  return (
-    <AbsoluteFill style={{background: '#040507', overflow: 'hidden'}}>
-      {/* 1. الخلفية اللونية المتدرجة ذات العمق السينمائي */}
-      <AbsoluteFill style={{background: theme.bg}} />
-
-      {/* 2. صورة المشهد الحية المدمجة بالحركة المستمرة Ken Burns */}
-      {sc.media && (
-        <AbsoluteFill
-          style={{
-            transform: `scale(${scale * 1.05}) translate(${panX * 0.7}px, ${panY * 0.7}px)`,
-            opacity: 0.38,
-            filter: 'contrast(125%) brightness(60%) saturate(130%)',
-            mixBlendMode: 'luminosity',
-          }}
-        >
-          <Img
-            src={staticFile(sc.media)}
-            style={{width: '100%', height: '100%', objectFit: 'cover'}}
-          />
-        </AbsoluteFill>
-      )}
-
-      {/* 3. كشافات ضوئية متحركة في الخلفية (Sweeping Searchlights) */}
-      {theme.beam && (
-        <div
-          style={{
-            position: 'absolute',
-            top: '-20%',
-            left: '50%',
-            width: '40%',
-            height: '140%',
-            background: `conic-gradient(from 180deg at 50% 0%, transparent 40%, ${theme.glow} 50%, transparent 60%)`,
-            transform: `translateX(-50%) rotate(${beamAngle}deg)`,
-            transformOrigin: 'top center',
-            filter: 'blur(35px)',
-            opacity: 0.75,
-            pointerEvents: 'none',
-          }}
-        />
-      )}
-
-      {/* 4. إضاءة طوارئ شرطية للمطاردات */}
-      {isPolice && (
-        <AbsoluteFill
-          style={{
-            background: policeFlash
-              ? 'radial-gradient(circle at 25% 30%, rgba(220, 38, 38, 0.32), transparent 70%)'
-              : 'radial-gradient(circle at 75% 30%, rgba(37, 99, 235, 0.32), transparent 70%)',
-            transition: 'background 0.08s ease',
-            pointerEvents: 'none',
-          }}
-        />
-      )}
-
-      {/* 5. نواة الضوء المتنفسة خلف العناصر المركزية */}
-      <div
-        style={{
-          position: 'absolute',
-          top: '38%',
-          left: '50%',
-          width: 520,
-          height: 520,
-          borderRadius: '50%',
-          background: `radial-gradient(circle, ${theme.glow} 0%, transparent 70%)`,
-          transform: `translate(-50%, -50%) scale(${pulse})`,
-          filter: 'blur(45px)',
-          pointerEvents: 'none',
-        }}
-      />
-
-      {/* 6. شبكة وثائقية حركية Tech Grid */}
-      <div
-        style={{
-          position: 'absolute',
-          inset: -40,
-          backgroundImage: `linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px)`,
-          backgroundSize: '46px 46px',
-          transform: `scale(${scale}) translate(${panX}px, ${panY}px)`,
-          pointerEvents: 'none',
-        }}
-      />
-
-      {/* 7. ذرات البوكيه والغبار المتحرك */}
-      {particles}
-
-      {/* 8. تدرج سينمائي أسود للحواف Vignette يضمن وضوح النصوص 100% */}
-      <AbsoluteFill
-        style={{
-          background: 'radial-gradient(circle at center, transparent 35%, rgba(0, 0, 0, 0.82) 100%)',
-          pointerEvents: 'none',
-        }}
-      />
-    </AbsoluteFill>
-  );
-};
-
-const MotionGraphicScene = ({sc, tall}) => {
-  const f = useCurrentFrame();
-  const type = sc.type || 'wake_shock';
-  const totalFrames = Math.max(1, sc.frames || 90);
-  const scale = interpolate(f, [0, totalFrames], [1.0, 1.07], clamp);
-  const pulse = Math.sin(f / 7) * 0.05 + 1.0;
-  const spin = (f * 1.8) % 360;
-
-  return (
-    <div
-      style={{
-        position: 'absolute',
-        inset: 0,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        transform: `scale(${scale})`,
-        paddingBottom: tall ? '18%' : '6%',
-        pointerEvents: 'none',
-      }}
-    >
-      {type === 'wake_shock' && (
-        <div style={{position: 'relative', textAlign: 'center'}}>
-          <div
-            style={{
-              width: tall ? 280 : 220,
-              height: tall ? 280 : 220,
-              borderRadius: '50%',
-              border: '6px dashed #eab308',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              transform: `rotate(${spin}deg)`,
-              boxShadow: '0 0 60px rgba(234, 179, 8, 0.35)',
-            }}
-          />
-          <div
-            style={{
-              position: 'absolute',
-              inset: 0,
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              transform: `scale(${pulse})`,
-            }}
-          >
-            <span style={{fontSize: tall ? 80 : 60}}>👁️</span>
-            <span style={{fontSize: tall ? 28 : 22, fontWeight: 900, color: '#fef08a', marginTop: 12}}>
-              اسْتَيْقَاظٌ صَادِمٌ
-            </span>
-          </div>
-        </div>
-      )}
-
-      {type === 'city_ruler' && (
-        <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18}}>
-          <svg width={tall ? '400' : '340'} height="180" viewBox="0 0 360 180" fill="none">
-            <path d="M20 160 L60 80 L90 160 L140 50 L180 160 L240 70 L280 160 L340 90 L340 160 Z" fill="#1e293b" stroke="#d97706" strokeWidth="3.5" />
-            <circle cx="140" cy="45" r="9" fill="#ef4444" />
-            <circle cx="240" cy="65" r="7" fill="#f59e0b" />
-          </svg>
-          <div style={{background: 'rgba(30, 27, 24, 0.95)', border: '2px solid #d97706', padding: '12px 32px', borderRadius: 16, boxShadow: '0 12px 35px rgba(0,0,0,0.85)'}}>
-            <span style={{fontSize: tall ? 30 : 24, fontWeight: 900, color: '#fbbf24'}}>مَدِينَةُ مِيدِيلِين — كُولُومْبِيَا</span>
-          </div>
-        </div>
-      )}
-
-      {type === 'smuggler_start' && (
-        <div style={{textAlign: 'center', transform: `scale(${pulse})`}}>
-          <div style={{display: 'flex', gap: 24, justifyContent: 'center'}}>
-            <div style={{background: '#292524', border: '3px solid #78716c', padding: '24px 34px', borderRadius: 20}}>
-              <span style={{fontSize: 54}}>📦</span>
-              <div style={{fontSize: tall ? 22 : 19, fontWeight: 900, color: '#d6d3d1', marginTop: 10}}>شِحْنَاتٌ بَسِيطَةٌ</div>
-            </div>
-            <div style={{background: '#292524', border: '3px solid #eab308', padding: '24px 34px', borderRadius: 20}}>
-              <span style={{fontSize: 54}}>📈</span>
-              <div style={{fontSize: tall ? 22 : 19, fontWeight: 900, color: '#fde047', marginTop: 10}}>تَصَاعُدٌ جُنُونِيٌّ</div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {type === 'airplane_network' && (
-        <div style={{position: 'relative', width: tall ? 440 : 380, height: 260, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-          <svg width="100%" height="260" viewBox="0 0 440 260" fill="none">
-            <path d="M40 200 Q 220 30 400 120" stroke="#fbbf24" strokeWidth="4" strokeDasharray="10 10" />
-            <circle cx="40" cy="200" r="9" fill="#22c55e" />
-            <circle cx="400" cy="120" r="9" fill="#ef4444" />
-          </svg>
-          <div
-            style={{
-              position: 'absolute',
-              top: interpolate(f, [0, totalFrames], [160, 80], clamp),
-              left: interpolate(f, [0, totalFrames], [60, 340], clamp),
-              fontSize: tall ? 44 : 36,
-              transform: 'rotate(-15deg)',
-              filter: 'drop-shadow(0 0 14px #fbbf24)',
-            }}
-          >
-            ✈️
-          </div>
-          <div style={{position: 'absolute', bottom: 10, background: '#1c1917', border: '2px solid #fbbf24', padding: '8px 24px', borderRadius: 14}}>
-            <span style={{fontSize: tall ? 24 : 19, fontWeight: 900, color: '#fef08a'}}>مَسَارُ الرِّحْلَاتِ السِّرِّيَّةِ</span>
-          </div>
-        </div>
-      )}
-
-      {type === 'cash_counter' && (() => {
-        const val = Math.floor(interpolate(f, [0, totalFrames * 0.85], [1000000, 60000000], clamp));
-        const formatted = val.toLocaleString('en-US');
-        return (
-          <div style={{textAlign: 'center'}}>
-            <div style={{fontSize: tall ? 28 : 22, fontWeight: 900, color: '#86efac', marginBottom: 12}}>الدَّخْلُ الْيَوْمِيُّ الْهَائِلُ</div>
-            <div
-              style={{
-                fontSize: tall ? 66 : 52,
-                fontWeight: 900,
-                color: '#22c55e',
-                fontFamily: 'monospace',
-                background: '#052e16',
-                padding: tall ? '18px 40px' : '14px 32px',
-                borderRadius: 24,
-                border: '4px solid #16a34a',
-                boxShadow: '0 0 60px rgba(34, 197, 94, 0.45)',
-                transform: `scale(${pulse})`,
-              }}
-            >
-              ${formatted}
-            </div>
-            <div style={{fontSize: tall ? 22 : 18, color: '#cbd5e1', marginTop: 14, fontWeight: 700}}>كُلَّ صَبَاحٍ دُونَ تَوَقُّفٍ!</div>
-          </div>
-        );
-      })()}
-
-      {type === 'money_mountains' && (
-        <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16}}>
-          <div style={{display: 'flex', gap: 16, alignItems: 'flex-end'}}>
-            <div style={{width: tall ? 80 : 65, height: tall ? 130 : 100, background: '#15803d', borderRadius: '14px 14px 0 0', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 36}}>💵</div>
-            <div style={{width: tall ? 105 : 85, height: tall ? 200 : 160, background: '#16a34a', borderRadius: '16px 16px 0 0', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 50, transform: `scale(${pulse})`}}>💵</div>
-            <div style={{width: tall ? 85 : 70, height: tall ? 150 : 120, background: '#15803d', borderRadius: '14px 14px 0 0', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 38}}>💵</div>
-          </div>
-          <div style={{background: '#1c1917', border: '2px solid #22c55e', padding: '10px 28px', borderRadius: 14}}>
-            <span style={{fontSize: tall ? 24 : 20, fontWeight: 900, color: '#4ade80'}}>أَمْوَالٌ مَدْفُونَةٌ تَحْتَ الْأَرْضِ</span>
-          </div>
-        </div>
-      )}
-
-      {type === 'rubber_bands' && (
-        <div style={{textAlign: 'center', transform: `scale(${pulse})`}}>
-          <div style={{width: tall ? 240 : 200, height: tall ? 240 : 200, margin: '0 auto', border: '12px solid #eab308', borderRadius: 40, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: '#292524', boxShadow: '0 14px 45px rgba(234, 179, 8, 0.35)'}}>
-            <span style={{fontSize: tall ? 60 : 48}}>📦</span>
-            <span style={{fontSize: tall ? 28 : 22, fontWeight: 900, color: '#fef08a', marginTop: 10}}>أَرْبِطَةُ النُّقُودِ</span>
-          </div>
-          <div style={{marginTop: 18, fontSize: tall ? 24 : 20, fontWeight: 900, color: '#fde047'}}>
-            آلَافُ الدُّولَارَاتِ شَهْرِيّاً لِحَزْمِ الْأَوْرَاقِ
-          </div>
-        </div>
-      )}
-
-      {type === 'hacienda_palace' && (
-        <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16}}>
-          <div style={{position: 'relative', width: tall ? 380 : 320, height: 190, border: '6px solid #d97706', borderBottom: 'none', borderRadius: '40px 40px 0 0', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-start', paddingTop: 16, background: '#1c1917'}}>
-            <div style={{fontSize: 54, transform: 'scale(1.2)'}}>🛩️</div>
-            <div style={{fontSize: tall ? 24 : 19, fontWeight: 900, color: '#fde047', marginTop: 14}}>بَوَّابَةُ هَاسِيِنْدَا نَابُولِيس</div>
-          </div>
-          <div style={{background: '#78350f', border: '2px solid #f59e0b', padding: '8px 32px', borderRadius: 14}}>
-            <span style={{fontSize: tall ? 24 : 20, fontWeight: 900, color: '#fef3c7'}}>قَصْرُ الْإِمْبِرَاطُورِيَّةِ الْأُسْطُورِيُّ</span>
-          </div>
-        </div>
-      )}
-
-      {type === 'exotic_zoo' && (
-        <div style={{display: 'flex', gap: 26, justifyContent: 'center', transform: `scale(${pulse})`}}>
-          <div style={{background: '#1c1917', border: '3px solid #84cc16', padding: tall ? '24px 34px' : '18px 26px', borderRadius: 22, textAlign: 'center'}}>
-            <div style={{fontSize: tall ? 64 : 50}}>🦛</div>
-            <div style={{fontSize: tall ? 22 : 18, fontWeight: 900, color: '#bef264', marginTop: 8}}>فَرَسُ النَّهْرِ</div>
-          </div>
-          <div style={{background: '#1c1917', border: '3px solid #eab308', padding: tall ? '24px 34px' : '18px 26px', borderRadius: 22, textAlign: 'center'}}>
-            <div style={{fontSize: tall ? 64 : 50}}>🐘</div>
-            <div style={{fontSize: tall ? 22 : 18, fontWeight: 900, color: '#fde047', marginTop: 8}}>فِيَلَةٌ نَادِرَةٌ</div>
-          </div>
-        </div>
-      )}
-
-      {type === 'national_debt' && (
-        <div style={{textAlign: 'center'}}>
-          <div style={{fontSize: tall ? 80 : 64, marginBottom: 12}}>⚖️</div>
-          <div style={{background: '#7f1d1d', border: '3px solid #ef4444', padding: tall ? '16px 38px' : '12px 30px', borderRadius: 20, transform: `scale(${pulse})`}}>
-            <span style={{fontSize: tall ? 30 : 24, fontWeight: 900, color: '#fecaca'}}>عَرْضُ تَسْدِيدِ دُيُونِ الدَّوْلَةِ الْوَطَنِيَّةِ</span>
-          </div>
-          <div style={{fontSize: tall ? 22 : 18, color: '#f87171', marginTop: 12, fontWeight: 700}}>تَحَدٍّ مُبَاشِرٌ لِأَقْوَى حُكُومَاتِ الْعَالَمِ</div>
-        </div>
-      )}
-
-      {type === 'blood_war' && (
-        <div style={{position: 'relative', textAlign: 'center'}}>
-          <div style={{width: tall ? 220 : 180, height: tall ? 220 : 180, borderRadius: '50%', background: 'rgba(220, 38, 38, 0.25)', border: '4px solid #dc2626', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto', transform: `scale(${pulse})`}}>
-            <span style={{fontSize: tall ? 80 : 64}}>⚠️</span>
-          </div>
-          <div style={{marginTop: 18, fontSize: tall ? 32 : 26, fontWeight: 900, color: '#ef4444'}}>
-            حَرْبٌ شَامِلَةٌ وَانْفِجَارُ الصِّرَاعِ
-          </div>
-        </div>
-      )}
-
-      {type === 'paranoia_prison' && (
-        <div style={{position: 'relative', width: tall ? 360 : 300, height: 230, border: '8px solid #475569', borderRadius: 20, display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#0f172a'}}>
-          <div style={{position: 'absolute', inset: '10px 0', display: 'flex', justifyContent: 'space-evenly'}}>
-            {[...Array(6)].map((_, i) => (
-              <div key={i} style={{width: 6, height: '100%', background: '#64748b'}} />
-            ))}
-          </div>
-          <div style={{zIndex: 2, background: 'rgba(0,0,0,0.85)', padding: '12px 28px', borderRadius: 14, border: '2px solid #94a3b8'}}>
-            <span style={{fontSize: tall ? 26 : 22, fontWeight: 900, color: '#f8fafc'}}>سِجْنُ الْخَوْفِ الدَّائِمِ</span>
-          </div>
-        </div>
-      )}
-
-      {type === 'police_chase' && (() => {
-        const flash = Math.floor(f / 4) % 2 === 0;
-        return (
-          <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 22}}>
-            <div style={{display: 'flex', gap: 32}}>
-              <div style={{width: tall ? 120 : 100, height: tall ? 120 : 100, borderRadius: '50%', background: flash ? '#dc2626' : '#450a0a', boxShadow: flash ? '0 0 60px #dc2626' : 'none', border: '4px solid #ef4444', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: tall ? 50 : 40}}>
-                🚨
-              </div>
-              <div style={{width: tall ? 120 : 100, height: tall ? 120 : 100, borderRadius: '50%', background: !flash ? '#2563eb' : '#172554', boxShadow: !flash ? '0 0 60px #2563eb' : 'none', border: '4px solid #3b82f6', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: tall ? 50 : 40}}>
-                🚔
-              </div>
-            </div>
-            <div style={{background: '#1e293b', border: '2px solid #ef4444', padding: '12px 36px', borderRadius: 18}}>
-              <span style={{fontSize: tall ? 28 : 23, fontWeight: 900, color: '#fca5a5'}}>حِصَارُ قُوَّاتِ التَّدَخُّلِ السَّرِيعِ</span>
-            </div>
-          </div>
-        );
-      })()}
-
-      {type === 'rooftop_fall' && (
-        <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16}}>
-          <svg width={tall ? '400' : '340'} height="160" viewBox="0 0 360 160" fill="none">
-            <path d="M10 140 L100 60 L180 140 L260 70 L350 140 Z" fill="#334155" stroke="#64748b" strokeWidth="4" />
-            <circle cx="260" cy="65" r="11" fill="#ef4444" />
-          </svg>
-          <div style={{background: '#1c1917', border: '2px solid #ef4444', padding: '10px 32px', borderRadius: 16, transform: `scale(${pulse})`}}>
-            <span style={{fontSize: tall ? 26 : 22, fontWeight: 900, color: '#f87171'}}>النِّهَايَةُ عَلَى أَسْطُحِ مِيدِيلِين</span>
-          </div>
-        </div>
-      )}
-
-      {type === 'final_justice' && (
-        <div style={{textAlign: 'center', transform: `scale(${pulse})`}}>
-          <svg width={tall ? '240' : '200'} height={tall ? '240' : '200'} viewBox="0 0 24 24" fill="none" stroke="#eab308" strokeWidth="2" style={{filter: 'drop-shadow(0 0 45px #eab308)'}}>
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="#451a03" />
-            <path d="m9 12 2 2 4-4" stroke="#fef08a" strokeWidth="2.5" strokeLinecap="round" />
-          </svg>
-          <div style={{marginTop: 18, fontSize: tall ? 36 : 28, fontWeight: 900, color: '#fef08a'}}>
-            الْعَدَالَةُ دَائِماً هِيَ الْكَلِمَةُ الْأَخِيرَةُ
-          </div>
-        </div>
-      )}
-    </div>
-  );
-};
-
+/* =========================================================
+   5. شارة التأثير المركزي (Central Impact Badge)
+========================================================= */
 const CenterImpactBadge = ({word, tall}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -546,7 +617,7 @@ const CenterImpactBadge = ({word, tall}) => {
       dir="rtl"
       style={{
         position: 'absolute',
-        top: tall ? '22%' : '18%',
+        top: tall ? '18%' : '15%',
         left: '50%',
         transform: `translate(-50%, -50%) scale(${pop})`,
         opacity,
@@ -560,12 +631,12 @@ const CenterImpactBadge = ({word, tall}) => {
           fontFamily: 'Cairo, sans-serif',
           fontSize: tall ? 44 : 36,
           fontWeight: 900,
-          color: '#fbbf24',
-          background: 'rgba(12, 10, 8, 0.94)',
-          padding: '8px 28px',
-          borderRadius: '16px',
-          border: '2px solid #fbbf24',
-          boxShadow: '0 8px 35px rgba(0,0,0,0.95)',
+          color: '#ffffff',
+          background: '#ef4444',
+          padding: '8px 30px',
+          borderRadius: '18px',
+          border: '4px solid #ffffff',
+          boxShadow: '0 10px 30px rgba(0,0,0,0.5)',
         }}
       >
         {word}
@@ -574,12 +645,15 @@ const CenterImpactBadge = ({word, tall}) => {
   );
 };
 
+/* =========================================================
+   6. شخصية الشاص الرسمية للقناة (25% من اللقطات)
+========================================================= */
 const ChannelCharacter = ({pose, tall}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const enter = spring({frame: f, fps, config: {damping: 12, mass: 0.6}});
-  const floatY = Math.sin(f / 12) * 5;
-  const width = tall ? 340 : 260;
+  const floatY = Math.sin(f / 12) * 6;
+  const width = tall ? 330 : 250;
 
   return (
     <div
@@ -591,7 +665,7 @@ const ChannelCharacter = ({pose, tall}) => {
         transform: `translateY(${(1 - enter) * 120 + floatY}px) scale(${enter})`,
         transformOrigin: 'bottom left',
         zIndex: 42,
-        filter: 'drop-shadow(0 16px 32px rgba(0,0,0,0.95))',
+        filter: 'drop-shadow(0 16px 32px rgba(0,0,0,0.65))',
         pointerEvents: 'none',
       }}
     >
@@ -603,6 +677,9 @@ const ChannelCharacter = ({pose, tall}) => {
   );
 };
 
+/* =========================================================
+   7. عنوان اللقطة الكرتوني (Scene Comic Header)
+========================================================= */
 const SceneHeader = ({title, tall}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -614,40 +691,50 @@ const SceneHeader = ({title, tall}) => {
       dir="rtl"
       style={{
         position: 'absolute',
-        top: tall ? 50 : 25,
+        top: tall ? 45 : 25,
         right: tall ? 25 : 35,
         transform: `scale(${pop})`,
         transformOrigin: 'top right',
-        background: 'rgba(255, 255, 255, 0.96)',
-        borderRadius: '14px',
-        padding: tall ? '10px 24px' : '6px 18px',
-        boxShadow: '0 8px 25px rgba(0,0,0,0.65)',
+        background: '#ffffff',
+        border: '3px solid #1c1917',
+        borderRadius: '16px',
+        padding: tall ? '8px 24px' : '6px 18px',
+        boxShadow: '0 8px 20px rgba(0,0,0,0.3)',
         zIndex: 44,
         display: 'flex',
         alignItems: 'center',
         gap: '8px',
       }}
     >
-      <span style={{fontSize: tall ? 22 : 18}}>🎬</span>
-      <span style={{fontSize: tall ? 26 : 21, fontWeight: 900, color: '#1c1917', fontFamily: 'Cairo, sans-serif'}}>
+      <span style={{fontSize: tall ? 24 : 20}}>💥</span>
+      <span
+        style={{
+          fontSize: tall ? 26 : 21,
+          fontWeight: 900,
+          color: '#1c1917',
+          fontFamily: 'Cairo, sans-serif',
+        }}
+      >
         {title}
       </span>
     </div>
   );
 };
 
+/* =========================================================
+   8. الكابشن العربي المضيء كلمة بكلمة (Word-Lit Caption)
+========================================================= */
 const WordLitCaption = ({words, tall}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const currentTime = f / fps;
 
   if (!words || words.length === 0) return null;
-
   const wordsPerLine = tall ? 6 : 9;
-  
+
   let activeIndex = -1;
   for (let i = 0; i < words.length; i++) {
-    if (currentTime >= words[i].s && currentTime <= (words[i].e + 0.08)) {
+    if (currentTime >= words[i].s && currentTime <= words[i].e + 0.08) {
       activeIndex = i;
       break;
     }
@@ -672,9 +759,9 @@ const WordLitCaption = ({words, tall}) => {
       dir="rtl"
       style={{
         position: 'absolute',
-        bottom: tall ? 180 : 50,
-        left: tall ? 25 : 320,
-        right: tall ? 25 : 40,
+        bottom: tall ? 170 : 45,
+        left: tall ? 20 : 280,
+        right: tall ? 20 : 40,
         zIndex: 45,
         display: 'flex',
         justifyContent: 'center',
@@ -683,12 +770,12 @@ const WordLitCaption = ({words, tall}) => {
     >
       <div
         style={{
-          background: 'rgba(10, 8, 6, 0.85)',
+          background: 'rgba(15, 23, 42, 0.92)',
           backdropFilter: 'blur(10px)',
-          border: '1.5px solid rgba(255, 255, 255, 0.16)',
+          border: '3px solid #facc15',
           borderRadius: tall ? 24 : 18,
           padding: tall ? '18px 24px' : '12px 28px',
-          boxShadow: '0 12px 35px rgba(0,0,0,0.92)',
+          boxShadow: '0 12px 35px rgba(0,0,0,0.65)',
           display: 'flex',
           flexWrap: 'wrap',
           justifyContent: 'center',
@@ -700,17 +787,17 @@ const WordLitCaption = ({words, tall}) => {
       >
         {currentChunk.map((w, idx) => {
           const realIdx = chunkStart + idx;
-          const isCurrent = currentTime >= w.s && currentTime <= (w.e + 0.08);
-          const isPast = currentTime > (w.e + 0.08);
+          const isCurrent = currentTime >= w.s && currentTime <= w.e + 0.08;
+          const isPast = currentTime > w.e + 0.08;
 
           let color = 'rgba(255, 255, 255, 0.45)';
           let scale = 1.0;
-          let textShadow = '0 2px 6px rgba(0,0,0,0.9)';
+          let textShadow = '0 2px 4px rgba(0,0,0,0.8)';
 
           if (isCurrent) {
-            color = '#ffb703';
+            color = '#fde047';
             scale = 1.18;
-            textShadow = '0 0 18px rgba(255, 183, 3, 0.95), 0 2px 8px rgba(0,0,0,0.95)';
+            textShadow = '0 0 16px rgba(253, 224, 71, 0.95), 0 2px 8px rgba(0,0,0,0.9)';
           } else if (isPast) {
             color = '#ffffff';
           }
@@ -720,13 +807,12 @@ const WordLitCaption = ({words, tall}) => {
               key={realIdx}
               style={{
                 color,
-                fontSize: tall ? 44 : 36,
+                fontSize: tall ? 42 : 34,
                 fontWeight: 900,
                 transform: `scale(${scale})`,
                 transition: 'transform 0.05s ease, color 0.05s ease',
                 display: 'inline-block',
                 textShadow,
-                letterSpacing: '0.3px',
                 lineHeight: 1.35,
               }}
             >
@@ -739,8 +825,11 @@ const WordLitCaption = ({words, tall}) => {
   );
 };
 
+/* =========================================================
+   9. المكون الأساسي للفيديو (Video Main Component)
+========================================================= */
 export const Video = ({data, scenes, tall: isTallProp}) => {
-  const {width, height, durationInFrames} = useVideoConfig();
+  const {width, height, durationInFrames, fps} = useVideoConfig();
   const tall = isTallProp !== undefined ? isTallProp : height > width;
   const [handle] = useState(() => delayRender('fonts'));
 
@@ -750,32 +839,82 @@ export const Video = ({data, scenes, tall: isTallProp}) => {
   }, [handle]);
 
   let from = 0;
-  const poses = ['character.png', 'char_point.png', 'char_shock.png', 'char_explain.png'];
+  const posesList = ['character.png', 'char_point.png', 'char_shock.png', 'char_explain.png'];
 
   return (
-    <AbsoluteFill style={{background: '#040608', fontFamily: 'Cairo, sans-serif'}}>
+    <AbsoluteFill style={{background: '#fefce8', fontFamily: 'Cairo, sans-serif', overflow: 'hidden'}}>
       <TopProgressBar totalFrames={durationInFrames} />
       <Audio src={staticFile('music.mp3')} volume={0.08} loop />
+
       {scenes.map((sc, index) => {
         const offset = from;
         from += sc.frames;
 
         const showCharacter = sc.show_character !== undefined ? sc.show_character : index % 4 === 0;
-        const pose = poses[index % poses.length];
+        const chassPose = posesList[index % posesList.length];
 
         return (
           <Sequence key={sc.id} from={offset} durationInFrames={sc.frames}>
-            <KhaamBackground sc={sc} index={index} />
-            <MotionGraphicScene sc={sc} tall={tall} />
-            <SceneHeader title={sc.header} tall={tall} />
-            <CenterImpactBadge word={sc.center_word} tall={tall} />
-            {showCharacter && <ChannelCharacter pose={pose} tall={tall} />}
-            <WordLitCaption words={sc.words || []} tall={tall} />
-            {sc.sfx && <Audio src={staticFile(sc.sfx)} volume={0.8} />}
-            {sc.audio && <Audio src={staticFile(sc.audio)} volume={1.0} />}
+            {/* محرك المشهد الحركي */}
+            <SceneView sc={sc} index={index} tall={tall} showCharacter={showCharacter} chassPose={chassPose} />
           </Sequence>
         );
       })}
+    </AbsoluteFill>
+  );
+};
+
+const SceneView = ({sc, index, tall, showCharacter, chassPose}) => {
+  const f = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const totalFrames = Math.max(1, sc.frames || 90);
+  const progress = f / totalFrames;
+
+  // حركة الكاميرا الديناميكية P4 (Zoom & Subtle Pan)
+  const camScale = interpolate(f, [0, totalFrames], [1.0, 1.08], clamp);
+  const camPanX = interpolate(f, [0, totalFrames], [index % 2 === 0 ? -15 : 15, index % 2 === 0 ? 15 : -15], clamp);
+
+  // زنبرك ظهور الملصق المنبثق Prop Icon
+  const propSpring = spring({frame: f, fps, config: {damping: 10, mass: 0.5, stiffness: 200}});
+
+  return (
+    <AbsoluteFill style={{transform: `scale(${camScale}) translate(${camPanX}px, 0px)`}}>
+      {/* 1. الخلفية الكرتونية التفاعلية المضيئة */}
+      <SvgBackground type={sc.background_type || 'comic'} progress={progress} index={index} />
+
+      {/* 2. شخصية الستيكمان 2D التفاعلية */}
+      <div
+        style={{
+          position: 'absolute',
+          bottom: tall ? '24%' : '14%',
+          left: tall ? '50%' : '52%',
+          transform: 'translateX(-50%)',
+          zIndex: 30,
+        }}
+      >
+        <SvgStickman
+          expression={sc.expression || 'happy'}
+          pose={sc.pose || 'explain'}
+          frame={f}
+        />
+      </div>
+
+      {/* 3. الملصق والعنصر المنبثق المرن (Sticker Prop) */}
+      {sc.prop_icon && <StickerProp prop={sc.prop_icon} progress={propSpring} />}
+
+      {/* 4. عنوان اللقطة وشارة التأثير المركزي */}
+      <SceneHeader title={sc.header} tall={tall} />
+      <CenterImpactBadge word={sc.center_word} tall={tall} />
+
+      {/* 5. ظهور شخصية الشاص بنسبة 25% */}
+      {showCharacter && <ChannelCharacter pose={chassPose} tall={tall} />}
+
+      {/* 6. الكابشن العربي المضيء كلمة بكلمة Word-Lit */}
+      <WordLitCaption words={sc.words || []} tall={tall} />
+
+      {/* 7. المؤثرات الصوتية الحقيقية والصوت البشري */}
+      {sc.sfx && <Audio src={staticFile(sc.sfx)} volume={0.8} />}
+      {sc.audio && <Audio src={staticFile(sc.audio)} volume={1.0} />}
     </AbsoluteFill>
   );
 };
