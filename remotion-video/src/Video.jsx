@@ -27,18 +27,15 @@ const SvgBackground = ({type, progress, index}) => {
       return (
         <AbsoluteFill style={{background: 'linear-gradient(180deg, #fef08a 0%, #fed7aa 45%, #94a3b8 45%, #475569 100%)'}}>
           <svg width="100%" height="100%" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice">
-            {/* شمس كرتونية دافئة */}
             <circle cx="880" cy="280" r="90" fill="#f59e0b" opacity="0.9" />
             <circle cx="880" cy="280" r="130" fill="#fde047" opacity="0.3" />
 
-            {/* مباني كرتونية في الخلفية */}
             <rect x="40" y="500" width="180" height="650" fill="#cbd5e1" stroke="#1e293b" strokeWidth="6" />
             <rect x="240" y="420" width="220" height="730" fill="#94a3b8" stroke="#1e293b" strokeWidth="6" />
             <rect x="480" y="540" width="190" height="610" fill="#e2e8f0" stroke="#1e293b" strokeWidth="6" />
             <rect x="690" y="460" width="210" height="690" fill="#cbd5e1" stroke="#1e293b" strokeWidth="6" />
             <rect x="920" y="520" width="140" height="630" fill="#94a3b8" stroke="#1e293b" strokeWidth="6" />
 
-            {/* نوافذ المباني */}
             {[...Array(6)].map((_, i) => (
               <g key={i}>
                 <rect x="270" y={470 + i * 90} width="45" height="55" rx="6" fill="#fef08a" stroke="#1e293b" strokeWidth="4" />
@@ -48,19 +45,16 @@ const SvgBackground = ({type, progress, index}) => {
               </g>
             ))}
 
-            {/* رصيف الشارع */}
             <rect x="0" y="1150" width="1080" height="120" fill="#e2e8f0" stroke="#1e293b" strokeWidth="6" />
             {[...Array(12)].map((_, i) => (
               <line key={i} x1={i * 95} y1="1150" x2={i * 95 - 40} y2="1270" stroke="#94a3b8" strokeWidth="5" />
             ))}
 
-            {/* أرضية الشارع والأسفلت */}
             <rect x="0" y="1270" width="1080" height="650" fill="#334155" />
             {[...Array(6)].map((_, i) => (
               <rect key={i} x={i * 200 + 40} y="1540" width="110" height="24" rx="8" fill="#fef08a" />
             ))}
 
-            {/* سيارة كرتونية تمر بالشارع */}
             <g transform={`translate(${carX}, 1450)`}>
               <rect x="0" y="30" width="160" height="60" rx="14" fill="#ef4444" stroke="#000" strokeWidth="5" />
               <polygon points="30,30 55,0 125,0 145,30" fill="#fca5a5" stroke="#000" strokeWidth="5" />
@@ -75,28 +69,23 @@ const SvgBackground = ({type, progress, index}) => {
       return (
         <AbsoluteFill style={{background: 'linear-gradient(180deg, #fef3c7 0%, #fed7aa 60%, #fdba74 100%)'}}>
           <svg width="100%" height="100%" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice">
-            {/* نافذة مطلة على سماء وأشجار */}
             <rect x="180" y="300" width="380" height="440" rx="16" fill="#93c5fd" stroke="#1e293b" strokeWidth="8" />
             <line x1="370" y1="300" x2="370" y2="740" stroke="#1e293b" strokeWidth="7" />
             <line x1="180" y1="520" x2="560" y2="520" stroke="#1e293b" strokeWidth="7" />
             <circle cx="470" cy="420" r="40" fill="#fef08a" />
 
-            {/* لوحة إعلانات وملاحظات جدارية */}
             <rect x="640" y="330" width="320" height="360" rx="12" fill="#d97706" stroke="#1e293b" strokeWidth="8" />
             <rect x="670" y="360" width="110" height="110" fill="#fef08a" stroke="#78350f" strokeWidth="3" />
             <rect x="810" y="380" width="110" height="120" fill="#bbf7d0" stroke="#166534" strokeWidth="3" />
             <rect x="690" y="510" width="130" height="130" fill="#fecdd3" stroke="#9f1239" strokeWidth="3" />
 
-            {/* جدار وفاصل مكتبي */}
             <rect x="0" y="1100" width="1080" height="40" fill="#78350f" stroke="#1e293b" strokeWidth="6" />
             <rect x="0" y="1140" width="1080" height="780" fill="#b45309" />
 
-            {/* مكتب خشبي كرتوني ضخم */}
             <rect x="120" y="1200" width="840" height="180" rx="20" fill="#d97706" stroke="#1e293b" strokeWidth="8" />
             <rect x="160" y="1380" width="90" height="400" fill="#92400e" stroke="#1e293b" strokeWidth="7" />
             <rect x="830" y="1380" width="90" height="400" fill="#92400e" stroke="#1e293b" strokeWidth="7" />
 
-            {/* حاسوب محمول وملفات */}
             <rect x="440" y="1130" width="180" height="110" rx="10" fill="#0284c7" stroke="#1e293b" strokeWidth="6" />
             <polygon points="410,1240 650,1240 680,1270 380,1270" fill="#cbd5e1" stroke="#1e293b" strokeWidth="6" />
             <rect x="220" y="1160" width="130" height="60" rx="6" fill="#f8fafc" stroke="#1e293b" strokeWidth="5" />
@@ -109,7 +98,6 @@ const SvgBackground = ({type, progress, index}) => {
       return (
         <AbsoluteFill style={{background: 'linear-gradient(180deg, #1e293b 0%, #0f172a 100%)'}}>
           <svg width="100%" height="100%" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice">
-            {/* جدار من الطوب الكرتوني */}
             {[...Array(16)].map((_, r) => (
               <g key={r}>
                 {[...Array(6)].map((_, c) => (
@@ -127,10 +115,8 @@ const SvgBackground = ({type, progress, index}) => {
                 ))}
               </g>
             ))}
-            {/* كشاف ضوء مخروطي درامي */}
             <polygon points="540,100 120,1800 960,1800" fill="rgba(254, 240, 138, 0.15)" />
 
-            {/* قضبان سجن سميكة في المقدمة */}
             {[...Array(7)].map((_, i) => (
               <rect
                 key={i}
@@ -155,7 +141,6 @@ const SvgBackground = ({type, progress, index}) => {
       return (
         <AbsoluteFill style={{background: 'linear-gradient(180deg, #dbeafe 0%, #bfdbfe 50%, #93c5fd 100%)'}}>
           <svg width="100%" height="100%" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice">
-            {/* خطوط الطول والعرض لورقة الملاحة */}
             {[...Array(9)].map((_, i) => (
               <line key={`v-${i}`} x1={i * 130 + 20} y1="0" x2={i * 130 + 20} y2="1920" stroke="#60a5fa" strokeWidth="2" strokeDasharray="8 8" />
             ))}
@@ -163,17 +148,14 @@ const SvgBackground = ({type, progress, index}) => {
               <line key={`h-${i}`} x1="0" y1={i * 140} x2="1080" y2={i * 140} stroke="#60a5fa" strokeWidth="2" strokeDasharray="8 8" />
             ))}
 
-            {/* قارات كرتونية */}
             <path d="M80,300 Q200,260 320,380 T260,700 Q150,850 80,650 Z" fill="#86efac" stroke="#16a34a" strokeWidth="7" />
             <path d="M620,400 Q880,320 950,560 T780,950 Q600,820 620,400 Z" fill="#bbf7d0" stroke="#16a34a" strokeWidth="7" />
             <path d="M220,1100 Q480,1050 520,1350 T320,1650 Q160,1500 220,1100 Z" fill="#86efac" stroke="#16a34a" strokeWidth="7" />
 
-            {/* مسار الرحلة المتعرج باللون الأحمر */}
             <path d="M240,1150 Q480,800 820,520" fill="none" stroke="#ef4444" strokeWidth="8" strokeDasharray="20 16" />
             <circle cx="240" cy="1150" r="20" fill="#ef4444" stroke="#fff" strokeWidth="5" />
             <circle cx="820" cy="520" r="20" fill="#22c55e" stroke="#fff" strokeWidth="5" />
 
-            {/* طائرة تتبع المسار */}
             <g transform={`translate(${planeX}, ${planeY}) rotate(-25)`}>
               <polygon points="0,-35 45,35 0,20 -45,35" fill="#f59e0b" stroke="#000" strokeWidth="6" />
             </g>
@@ -186,7 +168,6 @@ const SvgBackground = ({type, progress, index}) => {
       return (
         <AbsoluteFill style={{background: 'linear-gradient(180deg, #38bdf8 0%, #7dd3fc 60%, #bae6fd 100%)'}}>
           <svg width="100%" height="100%" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice">
-            {/* شمس مشعة مبتسمة */}
             <circle cx="240" cy="300" r="90" fill="#facc15" stroke="#ca8a04" strokeWidth="8" />
             {[...Array(12)].map((_, i) => {
               const angle = (i * 30 * Math.PI) / 180;
@@ -197,7 +178,6 @@ const SvgBackground = ({type, progress, index}) => {
               return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#facc15" strokeWidth="8" strokeLinecap="round" />;
             })}
 
-            {/* غيوم كرتونية بيضاء طافية */}
             <g transform={`translate(${150 + cloudShift}, 450)`}>
               <ellipse cx="100" cy="60" rx="90" ry="50" fill="#ffffff" stroke="#0284c7" strokeWidth="6" />
               <ellipse cx="170" cy="45" rx="70" ry="55" fill="#ffffff" stroke="#0284c7" strokeWidth="6" />
@@ -209,7 +189,6 @@ const SvgBackground = ({type, progress, index}) => {
               <ellipse cx="270" cy="65" rx="85" ry="50" fill="#ffffff" stroke="#0284c7" strokeWidth="6" />
             </g>
 
-            {/* تلال خضراء في الأسفل */}
             <circle cx="200" cy="1980" r="700" fill="#4ade80" stroke="#15803d" strokeWidth="8" />
             <circle cx="900" cy="1960" r="650" fill="#22c55e" stroke="#15803d" strokeWidth="8" />
           </svg>
@@ -221,13 +200,11 @@ const SvgBackground = ({type, progress, index}) => {
       return (
         <AbsoluteFill style={{background: '#fefce8'}}>
           <svg width="100%" height="100%" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice">
-            {/* شبكة نقاط كوميك هالفتون Halftone Comic Dots */}
             <pattern id="halftone" width="40" height="40" patternUnits="userSpaceOnUse">
               <circle cx="20" cy="20" r="4.5" fill="rgba(234, 179, 8, 0.28)" />
             </pattern>
             <rect width="100%" height="100%" fill="url(#halftone)" />
 
-            {/* أشعة طاقة كرتونية هزلية تنبثق من المنتصف Sunburst */}
             <g opacity="0.15" transform="translate(540, 960)">
               {[...Array(24)].map((_, i) => (
                 <polygon
@@ -238,7 +215,6 @@ const SvgBackground = ({type, progress, index}) => {
                 />
               ))}
             </g>
-            {/* إطار مجلة الكوميك الأبيض مع حدود الحبر */}
             <rect x="30" y="30" width="1020" height="1860" rx="24" fill="none" stroke="#1c1917" strokeWidth="10" />
             <rect x="45" y="45" width="990" height="1830" rx="16" fill="none" stroke="#ca8a04" strokeWidth="3" />
           </svg>
@@ -316,7 +292,6 @@ const StickerProp = ({prop, progress}) => {
             <rect x="45" y="15" width="95" height="160" rx="18" fill="#0f172a" stroke="#334155" strokeWidth="7" />
             <rect x="55" y="32" width="75" height="120" rx="10" fill="#38bdf8" />
             <circle cx="92" cy="162" r="6" fill="#94a3b8" />
-            {/* رسالة تنبيه منبثقة */}
             <rect x="62" y="55" width="60" height="35" rx="6" fill="#fef08a" stroke="#000" strokeWidth="2" />
             <line x1="68" y1="68" x2="100" y2="68" stroke="#000" strokeWidth="3" />
           </g>
@@ -364,75 +339,58 @@ const SvgStickman = ({expression = 'happy', pose = 'explain', frame}) => {
   const speechMouth = Math.sin(frame / 2.5) * 6;
   const breathing = Math.sin(frame / 8) * 4;
 
-  // العين والحواجب والفم حسب التعبير expression
   const renderFace = () => {
     switch (expression) {
       case 'shocked':
         return (
           <g>
-            {/* حواجب مرتفعة */}
             <line x1="160" y1="100" x2="185" y2="90" stroke="#000" strokeWidth="6" strokeLinecap="round" />
             <line x1="215" y1="90" x2="240" y2="100" stroke="#000" strokeWidth="6" strokeLinecap="round" />
-            {/* عيون كبيرة مستديرة */}
             <circle cx="175" cy="125" r="14" fill="#000" />
             <circle cx="225" cy="125" r="14" fill="#000" />
             <circle cx="172" cy="122" r="4" fill="#fff" />
             <circle cx="222" cy="122" r="4" fill="#fff" />
-            {/* فم مفتوح دائري مصدوم */}
             <ellipse cx="200" cy="170" rx="16" ry={22 + speechMouth} fill="#000" />
           </g>
         );
       case 'angry':
         return (
           <g>
-            {/* حواجب مائلة حادة */}
             <line x1="160" y1="105" x2="190" y2="120" stroke="#000" strokeWidth="7" strokeLinecap="round" />
             <line x1="210" y1="120" x2="240" y2="105" stroke="#000" strokeWidth="7" strokeLinecap="round" />
-            {/* عيون غاضبة */}
             <circle cx="175" cy="130" r="10" fill="#000" />
             <circle cx="225" cy="130" r="10" fill="#000" />
-            {/* فم غاضب مزمجر */}
             <path d="M175,175 Q200,155 225,175" fill="none" stroke="#000" strokeWidth="6" strokeLinecap="round" />
           </g>
         );
       case 'thinking':
         return (
           <g>
-            {/* حاجب مرتفع والآخر منخفض */}
             <line x1="160" y1="115" x2="185" y2="115" stroke="#000" strokeWidth="6" strokeLinecap="round" />
             <line x1="215" y1="100" x2="240" y2="110" stroke="#000" strokeWidth="6" strokeLinecap="round" />
-            {/* عيون تنظر لأعلى اليمين */}
             <circle cx="180" cy="122" r="9" fill="#000" />
             <circle cx="230" cy="122" r="9" fill="#000" />
-            {/* فم متفكر معوج */}
             <path d="M185,170 Q205,175 220,162" fill="none" stroke="#000" strokeWidth="6" strokeLinecap="round" />
           </g>
         );
       case 'scared':
         return (
           <g>
-            {/* حواجب هلع متعرجة */}
             <path d="M160,110 Q175,95 190,115" fill="none" stroke="#000" strokeWidth="6" strokeLinecap="round" />
             <path d="M210,115 Q225,95 240,110" fill="none" stroke="#000" strokeWidth="6" strokeLinecap="round" />
-            {/* عيون مرتجفة صغيرة */}
             <circle cx="175" cy="130" r="8" fill="#000" />
             <circle cx="225" cy="130" r="8" fill="#000" />
-            {/* فم يرتجف خوفاً */}
             <path d="M175,175 Q185,165 195,175 T215,175" fill="none" stroke="#000" strokeWidth="6" strokeLinecap="round" />
-            {/* قطرات عرق التوتر */}
             <ellipse cx="245" cy="110" rx="6" ry="10" fill="#38bdf8" />
           </g>
         );
       case 'confident':
         return (
           <g>
-            {/* حواجب واثقة مرتاحة */}
             <line x1="160" y1="110" x2="185" y2="105" stroke="#000" strokeWidth="6" strokeLinecap="round" />
             <line x1="215" y1="105" x2="240" y2="110" stroke="#000" strokeWidth="6" strokeLinecap="round" />
-            {/* عيون مبتسمة مقوسة */}
             <path d="M165,130 Q175,120 185,130" fill="none" stroke="#000" strokeWidth="6" strokeLinecap="round" />
             <path d="M215,130 Q225,120 235,130" fill="none" stroke="#000" strokeWidth="6" strokeLinecap="round" />
-            {/* ابتسامة نصر عريضة */}
             <path d="M175,160 Q200,190 225,160" fill="none" stroke="#000" strokeWidth="6" strokeLinecap="round" />
           </g>
         );
@@ -440,15 +398,12 @@ const SvgStickman = ({expression = 'happy', pose = 'explain', frame}) => {
       default:
         return (
           <g>
-            {/* حواجب مرحة */}
             <line x1="160" y1="105" x2="185" y2="100" stroke="#000" strokeWidth="6" strokeLinecap="round" />
             <line x1="215" y1="100" x2="240" y2="105" stroke="#000" strokeWidth="6" strokeLinecap="round" />
-            {/* عيون سعيدة لامعة */}
             <circle cx="175" cy="125" r="10" fill="#000" />
             <circle cx="225" cy="125" r="10" fill="#000" />
             <circle cx="172" cy="122" r="3.5" fill="#fff" />
             <circle cx="222" cy="122" r="3.5" fill="#fff" />
-            {/* فم يبتسم ويتكلم مع الصوت */}
             <path
               d={`M175,160 Q200,${185 + speechMouth} 225,160`}
               fill="#000"
@@ -461,18 +416,14 @@ const SvgStickman = ({expression = 'happy', pose = 'explain', frame}) => {
     }
   };
 
-  // الجسد والأطراف حسب الوضعية pose
   const renderBodyAndLimbs = () => {
     switch (pose) {
       case 'point':
         return (
           <g>
-            {/* يد يسرى على الخاصرة */}
             <path d="M185,250 L140,290 L165,320" fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
-            {/* يد يمنى تشير بقوة للأعلى واليمين */}
             <path d="M215,250 L275,230 L350,190" fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
             <circle cx="355" cy="187" r="10" fill="#000" />
-            {/* أرجل ثابتة واثقة */}
             <line x1="200" y1="370" x2="160" y2="500" stroke="#000" strokeWidth="13" strokeLinecap="round" />
             <line x1="200" y1="370" x2="240" y2="500" stroke="#000" strokeWidth="13" strokeLinecap="round" />
           </g>
@@ -481,10 +432,8 @@ const SvgStickman = ({expression = 'happy', pose = 'explain', frame}) => {
         const legSwing = Math.sin(frame / 2) * 35;
         return (
           <g>
-            {/* أذرع تركض متناوبة */}
             <path d={`M185,250 L${130 - legSwing},280 L${110 - legSwing},340`} fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
             <path d={`M215,250 L${270 + legSwing},270 L${310 + legSwing},250`} fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
-            {/* أرجل تركض بسرعة */}
             <path d={`M200,370 L${150 - legSwing},430 L${120 - legSwing * 1.3},500`} fill="none" stroke="#000" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round" />
             <path d={`M200,370 L${250 + legSwing},430 L${280 + legSwing * 1.3},500`} fill="none" stroke="#000" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round" />
           </g>
@@ -493,10 +442,8 @@ const SvgStickman = ({expression = 'happy', pose = 'explain', frame}) => {
       case 'desk':
         return (
           <g>
-            {/* يدين على لوحة المفاتيح */}
             <path d="M185,250 L150,300 L210,320" fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
             <path d="M215,250 L250,300 L230,320" fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
-            {/* أرجل جالسة */}
             <path d="M200,370 L170,430 L160,500" fill="none" stroke="#000" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round" />
             <path d="M200,370 L220,430 L230,500" fill="none" stroke="#000" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round" />
           </g>
@@ -504,13 +451,9 @@ const SvgStickman = ({expression = 'happy', pose = 'explain', frame}) => {
       case 'holding':
         return (
           <g>
-            {/* يد يسرى ممسكة بغرض أمام الصدر */}
             <path d="M185,250 L140,280 L180,290" fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
-            {/* هاتف أو غرض في اليد */}
             <rect x="175" y="265" width="28" height="45" rx="6" fill="#0284c7" stroke="#000" strokeWidth="4" />
-            {/* يد يمنى تشرح */}
             <path d="M215,250 L270,270 L290,240" fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
-            {/* أرجل مستقيمة */}
             <line x1="200" y1="370" x2="170" y2="500" stroke="#000" strokeWidth="13" strokeLinecap="round" />
             <line x1="200" y1="370" x2="230" y2="500" stroke="#000" strokeWidth="13" strokeLinecap="round" />
           </g>
@@ -518,10 +461,8 @@ const SvgStickman = ({expression = 'happy', pose = 'explain', frame}) => {
       case 'hands_up':
         return (
           <g>
-            {/* كِلتا اليدين مرفوعتان دهشة واستسلاماً */}
             <path d="M185,250 L130,200 L110,130" fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
             <path d="M215,250 L270,200 L290,130" fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
-            {/* أرجل متباعدة من الصدمة */}
             <line x1="200" y1="370" x2="150" y2="500" stroke="#000" strokeWidth="13" strokeLinecap="round" />
             <line x1="200" y1="370" x2="250" y2="500" stroke="#000" strokeWidth="13" strokeLinecap="round" />
           </g>
@@ -531,11 +472,8 @@ const SvgStickman = ({expression = 'happy', pose = 'explain', frame}) => {
         const handMove = Math.sin(frame / 4) * 15;
         return (
           <g>
-            {/* يد يمنى تشرح وتتحرك بتناغم */}
             <path d={`M215,250 L275,${270 + handMove} L325,${240 + handMove}`} fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
-            {/* يد يسرى متفاعلة */}
             <path d="M185,250 L140,290 L120,330" fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
-            {/* أرجل طبيعية */}
             <line x1="200" y1="370" x2="175" y2="500" stroke="#000" strokeWidth="13" strokeLinecap="round" />
             <line x1="200" y1="370" x2="225" y2="500" stroke="#000" strokeWidth="13" strokeLinecap="round" />
           </g>
@@ -555,16 +493,9 @@ const SvgStickman = ({expression = 'happy', pose = 'explain', frame}) => {
         transform: `translateY(${breathing}px)`,
       }}
     >
-      {/* الجذع الفقري */}
       <line x1="200" y1="200" x2="200" y2="370" stroke="#000" strokeWidth="14" strokeLinecap="round" />
-
-      {/* الأطراف والوضعية */}
       {renderBodyAndLimbs()}
-
-      {/* الرأس الأبيض الدائري بحدود حبر سميكة Clean Black Ink */}
       <circle cx="200" cy="140" r="65" fill="#ffffff" stroke="#000000" strokeWidth="10" />
-
-      {/* تعابير الوجه */}
       {renderFace()}
     </svg>
   );
@@ -835,7 +766,8 @@ export const Video = ({data, scenes, tall: isTallProp}) => {
 
   useEffect(() => {
     Promise.all(['700', '900'].map((w) => document.fonts.load(`${w} 40px Cairo`, 'عربي')))
-      .then(() => continueRender(handle));
+      .then(() => continueRender(handle))
+      .catch(() => continueRender(handle));
   }, [handle]);
 
   let from = 0;
@@ -854,8 +786,7 @@ export const Video = ({data, scenes, tall: isTallProp}) => {
         const chassPose = posesList[index % posesList.length];
 
         return (
-          <Sequence key={sc.id} from={offset} durationInFrames={sc.frames}>
-            {/* محرك المشهد الحركي */}
+          <Sequence key={sc.id || index} from={offset} durationInFrames={sc.frames}>
             <SceneView sc={sc} index={index} tall={tall} showCharacter={showCharacter} chassPose={chassPose} />
           </Sequence>
         );
@@ -870,19 +801,15 @@ const SceneView = ({sc, index, tall, showCharacter, chassPose}) => {
   const totalFrames = Math.max(1, sc.frames || 90);
   const progress = f / totalFrames;
 
-  // حركة الكاميرا الديناميكية P4 (Zoom & Subtle Pan)
   const camScale = interpolate(f, [0, totalFrames], [1.0, 1.08], clamp);
   const camPanX = interpolate(f, [0, totalFrames], [index % 2 === 0 ? -15 : 15, index % 2 === 0 ? 15 : -15], clamp);
 
-  // زنبرك ظهور الملصق المنبثق Prop Icon
   const propSpring = spring({frame: f, fps, config: {damping: 10, mass: 0.5, stiffness: 200}});
 
   return (
     <AbsoluteFill style={{transform: `scale(${camScale}) translate(${camPanX}px, 0px)`}}>
-      {/* 1. الخلفية الكرتونية التفاعلية المضيئة */}
       <SvgBackground type={sc.background_type || 'comic'} progress={progress} index={index} />
 
-      {/* 2. شخصية الستيكمان 2D التفاعلية */}
       <div
         style={{
           position: 'absolute',
@@ -899,20 +826,15 @@ const SceneView = ({sc, index, tall, showCharacter, chassPose}) => {
         />
       </div>
 
-      {/* 3. الملصق والعنصر المنبثق المرن (Sticker Prop) */}
       {sc.prop_icon && <StickerProp prop={sc.prop_icon} progress={propSpring} />}
 
-      {/* 4. عنوان اللقطة وشارة التأثير المركزي */}
       <SceneHeader title={sc.header} tall={tall} />
       <CenterImpactBadge word={sc.center_word} tall={tall} />
 
-      {/* 5. ظهور شخصية الشاص بنسبة 25% */}
       {showCharacter && <ChannelCharacter pose={chassPose} tall={tall} />}
 
-      {/* 6. الكابشن العربي المضيء كلمة بكلمة Word-Lit */}
       <WordLitCaption words={sc.words || []} tall={tall} />
 
-      {/* 7. المؤثرات الصوتية الحقيقية والصوت البشري */}
       {sc.sfx && <Audio src={staticFile(sc.sfx)} volume={0.8} />}
       {sc.audio && <Audio src={staticFile(sc.audio)} volume={1.0} />}
     </AbsoluteFill>
