@@ -120,22 +120,22 @@ def main():
 5. ظهور شخصية القناة بالشاص بنسبة 25% من اللقطات.
 
 أمر المستخدم عبر تليجرام:
-\"\"\"{cmd}\"\"\"
+"""{cmd}"""
 
 جميع ملفات المستودع الحالية:
 {repo_snapshot}
 
 المطلوب بدقة:
 1. نفّذ أمر المستخدم بالكامل.
-2. حدد قيمة \"run_video\": اجعلها \"true\" لإنتاج فيديو جديد، أو \"false\" إذا كان تعديلاً برمجياً فقط.
+2. حدد قيمة "run_video": اجعلها "true" لإنتاج فيديو جديد، أو "false" إذا كان تعديلاً برمجياً فقط.
 3. يجب أن يكون الرد بصيغة JSON صالحة فقط:
 {{
-  \"summary\": \"تقرير مفصل بكل ما تم تنفيذه بالعربي\",
-  \"run_video\": true,
-  \"files\": {{
-    \"path/to/file\": \"المحتوى الجديد\"
+  "summary": "تقرير مفصل بكل ما تم تنفيذه بالعربي",
+  "run_video": true,
+  "files": {{
+    "path/to/file": "المحتوى الجديد"
   }},
-  \"delete_files\": []
+  "delete_files": []
 }}"""
 
     available = [m.name.replace("models/", "") for m in client.models.list() if "gemini" in m.name and ("flash" in m.name or "pro" in m.name) and "2.5" not in m.name]
@@ -163,6 +163,8 @@ def main():
 
     if last_id:
         STATE_FILE.write_text(last_id)
+
+    if isinstance(result, list): result = result[0] if result and isinstance(result[0], dict) else {}
 
     for del_path in result.get("delete_files", []):
         p = Path(del_path)
