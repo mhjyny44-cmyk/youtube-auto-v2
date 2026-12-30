@@ -1,1 +1,61 @@
-{"title": "لغز الساعة المعكوسة", "description": "قصة لغز الساعة التي تعود للوراء", "tags": ["غموض", "خيال", "ساعة"], "scenes": [{"id": 1, "text": "اكتشفت شيئاً مرعباً في غرفتي", "expression": "shocked", "pose": "explain", "background_type": "office", "show_character": true, "sfx": "sfx/pop.mp3"}, {"id": 2, "text": "ساعتي تعيد الزمن للوراء دائماً", "expression": "thinking", "pose": "point", "background_type": "comic", "show_character": false, "sfx": "none"}, {"id": 3, "text": "كلما نمت، أستيقظ بالأمس", "expression": "scared", "pose": "explain", "background_type": "street", "show_character": false, "sfx": "sfx/whoosh.mp3"}, {"id": 4, "text": "حاولت كسرها، لكن الزمن يعيد نفسه", "expression": "angry", "pose": "explain", "background_type": "vault", "show_character": false, "sfx": "none"}, {"id": 5, "text": "أنا عالق في حلقة مفرغة", "expression": "sad", "pose": "shrug", "background_type": "sky", "show_character": true, "sfx": "sfx/alert.mp3"}]}
+{
+  "title": "أسرار النجاح المالي",
+  "description": "خطوات عملية وبسيطة لتحقيق الاستقلال والنجاح المالي في حياتك",
+  "tags": ["النجاح_المالي", "تطوير_الذات", "المال", "الاستثمار"],
+  "scenes": [
+    {
+      "id": 1,
+      "text": "النجاح المالي لا يأتي بالصدفة",
+      "expression": "confident",
+      "pose": "explain",
+      "background_type": "office",
+      "show_character": true,
+      "sfx": "sfx/pop.mp3"
+    },
+    {
+      "id": 2,
+      "text": "بل يبدأ بتبني عادات يومية حكيمة",
+      "expression": "thinking",
+      "pose": "point",
+      "background_type": "street",
+      "show_character": false,
+      "sfx": "none"
+    },
+    {
+      "id": 3,
+      "text": "ادخر جزءا من دخلك أولا",
+      "expression": "happy",
+      "pose": "explain",
+      "background_type": "vault",
+      "show_character": false,
+      "sfx": "none"
+    },
+    {
+      "id": 4,
+      "text": "واستثمره بعناية لتنمو ثروتك باستمرار",
+      "expression": "happy",
+      "pose": "point",
+      "background_type": "sky",
+      "show_character": false,
+      "sfx": "sfx/whoosh.mp3"
+    },
+    {
+      "id": 5,
+      "text": "تجنب الديون الاستهلاكية الضارة بالكامل",
+      "expression": "shocked",
+      "pose": "shrug",
+      "background_type": "comic",
+      "show_character": true,
+      "sfx": "sfx/alert.mp3"
+    },
+    {
+      "id": 6,
+      "text": "وابن مصدر دخل ثان لمستقبلك",
+      "expression": "confident",
+      "pose": "explain",
+      "background_type": "office",
+      "show_character": false,
+      "sfx": "none"
+    }
+  ]
+}

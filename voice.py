@@ -11,6 +11,63 @@ def clean_text(text):
 
 async def speak(text, out_path):
     clean = clean_text(text)
-    # استخدام ar-SA-HamedNeural مع إعدادات طبيعية
     tts = edge_tts.Communicate(clean, VOICE, rate='+0%', pitch='+0Hz')
-    # ... تنفيذ الحفظ بدون تشكيل ...
+    await tts.save(out_path)
+
+def get_audio_duration(file_path):
+    cmd = ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", str(file_path)]
+    res = subprocess.run(cmd, capture_output=True, text=True)
+    try:
+        return float(res.stdout.strip())
+    except Exception:
+        return 3.0
+
+def main():
+    story_path = ROOT / "scripts" / "story.json"
+    if not story_path.exists():
+        return
+    
+    with open(story_path, "r", encoding="utf-8") as f:
+        story = json.load(f)
+
+    PUB.mkdir(parents=True, exist_ok=True)
+
+    custom_voice = None
+    for ext in [".mp3", ".wav", ".m4a", ".ogg"]:
+        for p in PUB.glob(f"*{ext}"):
+            if p.name.startswith("scene_"):
+                continue
+            custom_voice = p
+            break
+        if custom_voice:
+            break
+
+    scenes = story.get("scenes", [])
+    current_frame = 0
+
+    if custom_voice:
+        total_dur = get_audio_duration(custom_voice)
+        dur_per_scene = total_dur / len(scenes) if scenes else 3.0
+        for sc in scenes:
+            frames = int(dur_per_scene * FPS)
+            sc["start"] = current_frame
+            sc["frames"] = frames
+            sc["audio"] = custom_voice.name
+            current_frame += frames
+    else:
+        for i, sc in enumerate(scenes):
+            aud_file = PUB / f"scene_{i}.mp3"
+            asyncio.run(speak(sc["text"], aud_file))
+            dur = get_audio_duration(aud_file)
+            frames = max(30, int(math.ceil(dur * FPS)))
+            sc["start"] = current_frame
+            sc["frames"] = frames
+            sc["audio"] = f"scene_{i}.mp3"
+            current_frame += frames
+
+    out_data = {"title": story.get("title", ""), "scenes": scenes}
+    with open(PUB / "data.json", "w", encoding="utf-8") as f:
+        json.dump(out_data, f, ensure_ascii=False, indent=2)
+
+if __name__ == "__main__":
+    main()
