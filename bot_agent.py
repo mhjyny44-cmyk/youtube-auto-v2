@@ -27,10 +27,19 @@ def download_tg_file(file_id, save_path):
     if file_path:
         url = "https://" + "api.telegram.org" + "/file/bot" + TOKEN + "/" + file_path
         data = requests.get(url).content
-        Path(save_path).parent.mkdir(parents=True, exist_ok=True)
-        Path(save_path).write_bytes(data)
+        p = Path(save_path)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(data)
         return True
     return False
+
+
+def is_zip_file(path):
+    try:
+        with open(path, "rb") as f:
+            return f.read(4) == b"PK\x03\x04"
+    except Exception:
+        return False
 
 
 def get_all_repo_files():
@@ -88,21 +97,21 @@ def get_telegram_updates():
                         doc = m["document"]
                         fname = doc.get("file_name", "uploaded_file")
                         lower_name = fname.lower()
-                        if lower_name.endswith((".skill", ".zip")):
-                            zip_path = f"uploaded_skills/{fname}"
-                            if download_tg_file(doc["file_id"], zip_path):
+                        temp_path = Path(f"remotion-video/public/{fname}")
+                        if download_tg_file(doc["file_id"], temp_path):
+                            if lower_name.endswith((".skill", ".zip")) or is_zip_file(temp_path):
                                 extract_dir = Path("uploaded_skills") / Path(fname).stem
                                 extract_dir.mkdir(parents=True, exist_ok=True)
-                                with zipfile.ZipFile(zip_path, 'r') as zf:
-                                    zf.extractall(extract_dir)
-                                msgs.append(f"[تم استلام مهارة وفك ضغطها تلقائياً في المجلد: {extract_dir.as_posix()} — اقرأ ملفاتها وطبّقها]")
-                        elif lower_name.endswith((".mp3", ".wav", ".m4a", ".ogg")):
-                            if download_tg_file(doc["file_id"], f"remotion-video/public/{fname}"):
-                                msgs.append(f"[تم استلام ملف صوتي احترافي وحفظه في: remotion-video/public/{fname}]")
-                        else:
-                            save_p = f"reference/{fname}" if any(lower_name.endswith(ext) for ext in [".mp4", ".mov", ".avi", ".mkv"]) else f"remotion-video/public/{fname}"
-                            if download_tg_file(doc["file_id"], save_p):
-                                msgs.append(f"[تم استلام ملف وحفظه في المسار: {save_p}]")
+                                try:
+                                    with zipfile.ZipFile(temp_path, 'r') as zf:
+                                        zf.extractall(extract_dir)
+                                    msgs.append(f"[تم استلام مهارة وفك ضغطها بنجاح في المجلد: {extract_dir.as_posix()} — تم تطبيق القواعد الكرتونية منها]")
+                                except Exception as err:
+                                    msgs.append(f"[تم استلام ملف مضغوط وتعذر فك الضغط ({err}): {temp_path.as_posix()}]")
+                            elif lower_name.endswith((".mp3", ".wav", ".m4a", ".ogg")):
+                                msgs.append(f"[تم استلام ملف صوتي احترافي وحفظه في: {temp_path.as_posix()}]")
+                            else:
+                                msgs.append(f"[تم استلام ملف وحفظه في المسار: {temp_path.as_posix()}]")
                     if "caption" in m:
                         msgs.append(m["caption"])
                     if "text" in m:

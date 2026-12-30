@@ -19,48 +19,50 @@ const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'};
 const stripDiacritics = (txt) => (txt || '').replace(/[\u064B-\u0652\u0670\u06D6-\u06ED]/g, '');
 
 /* =========================================================
-   1. محرك خلفيات الكوميك والكرتون 2D المتنوعة هندسياً
+   1. محرك خلفيات الكوميك والكرتون 2D الغنية بالألوان
 ========================================================= */
 const SvgBackground = ({type, progress, index}) => {
   switch (type) {
     case 'street': {
-      const carX = interpolate(progress, [0, 1], [-200, 1200], clamp);
+      const carX = interpolate(progress, [0, 1], [-250, 1250], clamp);
       return (
-        <AbsoluteFill style={{background: 'linear-gradient(180deg, #fef08a 0%, #fed7aa 45%, #94a3b8 45%, #475569 100%)'}}>
+        <AbsoluteFill style={{background: 'linear-gradient(180deg, #fef08a 0%, #fed7aa 40%, #94a3b8 40%, #475569 100%)'}}>
           <svg width="100%" height="100%" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice">
             <circle cx="880" cy="280" r="90" fill="#f59e0b" opacity="0.9" />
             <circle cx="880" cy="280" r="130" fill="#fde047" opacity="0.3" />
 
-            <rect x="40" y="500" width="180" height="650" fill="#cbd5e1" stroke="#1e293b" strokeWidth="6" />
-            <rect x="240" y="420" width="220" height="730" fill="#94a3b8" stroke="#1e293b" strokeWidth="6" />
-            <rect x="480" y="540" width="190" height="610" fill="#e2e8f0" stroke="#1e293b" strokeWidth="6" />
-            <rect x="690" y="460" width="210" height="690" fill="#cbd5e1" stroke="#1e293b" strokeWidth="6" />
-            <rect x="920" y="520" width="140" height="630" fill="#94a3b8" stroke="#1e293b" strokeWidth="6" />
+            {/* مباني كرتونية بألوان دافئة */}
+            <rect x="30" y="480" width="190" height="670" fill="#cbd5e1" stroke="#1e293b" strokeWidth="8" />
+            <rect x="240" y="400" width="230" height="750" fill="#94a3b8" stroke="#1e293b" strokeWidth="8" />
+            <rect x="490" y="520" width="190" height="630" fill="#f8fafc" stroke="#1e293b" strokeWidth="8" />
+            <rect x="700" y="440" width="220" height="710" fill="#cbd5e1" stroke="#1e293b" strokeWidth="8" />
+            <rect x="935" y="500" width="135" height="650" fill="#94a3b8" stroke="#1e293b" strokeWidth="8" />
 
             {[...Array(6)].map((_, i) => (
               <g key={i}>
-                <rect x="270" y="470 + i * 90" width="45" height="55" rx="6" fill="#fef08a" stroke="#1e293b" strokeWidth="4" />
-                <rect x="350" y="470 + i * 90" width="45" height="55" rx="6" fill="#fef08a" stroke="#1e293b" strokeWidth="4" />
-                <rect x="720" y="500 + i * 85" width="45" height="55" rx="6" fill="#fef08a" stroke="#1e293b" strokeWidth="4" />
-                <rect x="800" y="500 + i * 85" width="45" height="55" rx="6" fill="#fef08a" stroke="#1e293b" strokeWidth="4" />
+                <rect x="265" y={450 + i * 90} width="45" height="55" rx="6" fill="#fef08a" stroke="#1e293b" strokeWidth="4" />
+                <rect x="350" y={450 + i * 90} width="45" height="55" rx="6" fill="#fef08a" stroke="#1e293b" strokeWidth="4" />
+                <rect x="730" y={480 + i * 85} width="45" height="55" rx="6" fill="#fef08a" stroke="#1e293b" strokeWidth="4" />
+                <rect x="815" y={480 + i * 85} width="45" height="55" rx="6" fill="#fef08a" stroke="#1e293b" strokeWidth="4" />
               </g>
             ))}
 
-            <rect x="0" y="1150" width="1080" height="120" fill="#e2e8f0" stroke="#1e293b" strokeWidth="6" />
+            {/* الرصيف والشارع */}
+            <rect x="0" y="1150" width="1080" height="120" fill="#e2e8f0" stroke="#1e293b" strokeWidth="8" />
             {[...Array(12)].map((_, i) => (
-              <line key={i} x1={i * 95} y1="1150" x2={i * 95 - 40} y2="1270" stroke="#94a3b8" strokeWidth="5" />
+              <line key={i} x1={i * 95} y1="1150" x2={i * 95 - 40} y2="1270" stroke="#94a3b8" strokeWidth="6" />
             ))}
-
             <rect x="0" y="1270" width="1080" height="650" fill="#334155" />
             {[...Array(6)].map((_, i) => (
               <rect key={i} x={i * 200 + 40} y="1540" width="110" height="24" rx="8" fill="#fef08a" />
             ))}
 
+            {/* سيارة كرتونية مارة */}
             <g transform={`translate(${carX}, 1450)`}>
-              <rect x="0" y="30" width="160" height="60" rx="14" fill="#ef4444" stroke="#000" strokeWidth="5" />
-              <polygon points="30,30 55,0 125,0 145,30" fill="#fca5a5" stroke="#000" strokeWidth="5" />
-              <circle cx="40" cy="90" r="22" fill="#0f172a" stroke="#fff" strokeWidth="5" />
-              <circle cx="120" cy="90" r="22" fill="#0f172a" stroke="#fff" strokeWidth="5" />
+              <rect x="0" y="30" width="160" height="60" rx="16" fill="#ef4444" stroke="#000" strokeWidth="7" />
+              <polygon points="30,30 55,0 125,0 145,30" fill="#fca5a5" stroke="#000" strokeWidth="7" />
+              <circle cx="40" cy="90" r="22" fill="#0f172a" stroke="#fff" strokeWidth="6" />
+              <circle cx="120" cy="90" r="22" fill="#0f172a" stroke="#fff" strokeWidth="6" />
             </g>
           </svg>
         </AbsoluteFill>
@@ -70,25 +72,25 @@ const SvgBackground = ({type, progress, index}) => {
       return (
         <AbsoluteFill style={{background: 'linear-gradient(180deg, #fef3c7 0%, #fed7aa 60%, #fdba74 100%)'}}>
           <svg width="100%" height="100%" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice">
-            <rect x="180" y="300" width="380" height="440" rx="16" fill="#93c5fd" stroke="#1e293b" strokeWidth="8" />
-            <line x1="370" y1="300" x2="370" y2="740" stroke="#1e293b" strokeWidth="7" />
-            <line x1="180" y1="520" x2="560" y2="520" stroke="#1e293b" strokeWidth="7" />
-            <circle cx="470" cy="420" r="40" fill="#fef08a" />
+            <rect x="160" y="280" width="400" height="460" rx="16" fill="#93c5fd" stroke="#1e293b" strokeWidth="8" />
+            <line x1="360" y1="280" x2="360" y2="740" stroke="#1e293b" strokeWidth="7" />
+            <line x1="160" y1="510" x2="560" y2="510" stroke="#1e293b" strokeWidth="7" />
+            <circle cx="470" cy="390" r="42" fill="#fef08a" />
 
-            <rect x="640" y="330" width="320" height="360" rx="12" fill="#d97706" stroke="#1e293b" strokeWidth="8" />
-            <rect x="670" y="360" width="110" height="110" fill="#fef08a" stroke="#78350f" strokeWidth="3" />
-            <rect x="810" y="380" width="110" height="120" fill="#bbf7d0" stroke="#166534" strokeWidth="3" />
-            <rect x="690" y="510" width="130" height="130" fill="#fecdd3" stroke="#9f1239" strokeWidth="3" />
+            <rect x="630" y="310" width="330" height="380" rx="14" fill="#d97706" stroke="#1e293b" strokeWidth="8" />
+            <rect x="660" y="340" width="115" height="115" fill="#fef08a" stroke="#78350f" strokeWidth="4" />
+            <rect x="805" y="365" width="115" height="125" fill="#bbf7d0" stroke="#166534" strokeWidth="4" />
+            <rect x="685" y="495" width="130" height="135" fill="#fecdd3" stroke="#9f1239" strokeWidth="4" />
 
-            <rect x="0" y="1100" width="1080" height="40" fill="#78350f" stroke="#1e293b" strokeWidth="6" />
+            <rect x="0" y="1100" width="1080" height="40" fill="#78350f" stroke="#1e293b" strokeWidth="7" />
             <rect x="0" y="1140" width="1080" height="780" fill="#b45309" />
 
-            <rect x="120" y="1200" width="840" height="180" rx="20" fill="#d97706" stroke="#1e293b" strokeWidth="8" />
-            <rect x="160" y="1380" width="90" height="400" fill="#92400e" stroke="#1e293b" strokeWidth="7" />
-            <rect x="830" y="1380" width="90" height="400" fill="#92400e" stroke="#1e293b" strokeWidth="7" />
+            <rect x="110" y="1200" width="860" height="180" rx="20" fill="#d97706" stroke="#1e293b" strokeWidth="8" />
+            <rect x="150" y="1380" width="95" height="400" fill="#92400e" stroke="#1e293b" strokeWidth="7" />
+            <rect x="835" y="1380" width="95" height="400" fill="#92400e" stroke="#1e293b" strokeWidth="7" />
 
-            <rect x="440" y="1130" width="180" height="110" rx="10" fill="#0284c7" stroke="#1e293b" strokeWidth="6" />
-            <polygon points="410,1240 650,1240 680,1270 380,1270" fill="#cbd5e1" stroke="#1e293b" strokeWidth="6" />
+            <rect x="435" y="1130" width="190" height="115" rx="10" fill="#0284c7" stroke="#1e293b" strokeWidth="7" />
+            <polygon points="400,1245 660,1245 690,1275 370,1275" fill="#cbd5e1" stroke="#1e293b" strokeWidth="6" />
           </svg>
         </AbsoluteFill>
       );
@@ -114,7 +116,7 @@ const SvgBackground = ({type, progress, index}) => {
                 ))}
               </g>
             ))}
-            <polygon points="540,100 120,1800 960,1800" fill="rgba(254, 240, 138, 0.15)" />
+            <polygon points="540,100 120,1800 960,1800" fill="rgba(254, 240, 138, 0.16)" />
             {[...Array(7)].map((_, i) => (
               <rect
                 key={i}
@@ -124,7 +126,7 @@ const SvgBackground = ({type, progress, index}) => {
                 height="1920"
                 fill="#94a3b8"
                 stroke="#020617"
-                strokeWidth="6"
+                strokeWidth="7"
               />
             ))}
           </svg>
@@ -146,8 +148,8 @@ const SvgBackground = ({type, progress, index}) => {
             <path d="M80,300 Q200,260 320,380 T260,700 Q150,850 80,650 Z" fill="#86efac" stroke="#16a34a" strokeWidth="7" />
             <path d="M620,400 Q880,320 950,560 T780,950 Q600,820 620,400 Z" fill="#bbf7d0" stroke="#16a34a" strokeWidth="7" />
             <path d="M240,1150 Q480,800 820,520" fill="none" stroke="#ef4444" strokeWidth="8" strokeDasharray="20 16" />
-            <circle cx="240" cy="1150" r="20" fill="#ef4444" stroke="#fff" strokeWidth="5" />
-            <circle cx="820" cy="520" r="20" fill="#22c55e" stroke="#fff" strokeWidth="5" />
+            <circle cx="240" cy="1150" r="22" fill="#ef4444" stroke="#fff" strokeWidth="5" />
+            <circle cx="820" cy="520" r="22" fill="#22c55e" stroke="#fff" strokeWidth="5" />
             <g transform={`translate(${planeX}, ${planeY}) rotate(-25)`}>
               <polygon points="0,-35 45,35 0,20 -45,35" fill="#f59e0b" stroke="#000" strokeWidth="6" />
             </g>
@@ -195,7 +197,7 @@ const SvgBackground = ({type, progress, index}) => {
 };
 
 /* =========================================================
-   2. محرك ملصقات العناصر المنبثقة المرنة (Sticker Prop Engine)
+   2. محرك الملصقات المنبثقة المرنة (Sticker Prop Engine)
 ========================================================= */
 const StickerProp = ({prop, progress}) => {
   if (!prop) return null;
@@ -254,6 +256,16 @@ const StickerProp = ({prop, progress}) => {
             <circle cx="90" cy="90" r="8" fill="#0f172a" />
           </g>
         );
+      case 'phone':
+        return (
+          <g>
+            <rect x="45" y="20" width="95" height="160" rx="18" fill="#1e293b" stroke="#0f172a" strokeWidth="7" />
+            <rect x="55" y="38" width="75" height="120" rx="8" fill="#38bdf8" />
+            <circle cx="92" cy="168" r="6" fill="#94a3b8" />
+            <circle cx="92" cy="75" r="16" fill="#ef4444" />
+            <text x="92" y="81" fontSize="18" fontWeight="900" fill="#fff" textAnchor="middle">!</text>
+          </g>
+        );
       case 'airplane':
       default:
         return (
@@ -270,8 +282,8 @@ const StickerProp = ({prop, progress}) => {
     <div
       style={{
         position: 'absolute',
-        top: '26%',
-        right: '12%',
+        top: '24%',
+        right: '10%',
         width: 220,
         height: 220,
         transform: `scale(${progress}) rotate(${(1 - progress) * 20}deg)`,
@@ -288,59 +300,110 @@ const StickerProp = ({prop, progress}) => {
 };
 
 /* =========================================================
-   3. محرك الستيكمان التفاعلي 2D (SVG Stickman)
+   3. محرك الستيكمان التعبيري 2D المتكامل (SVG Cartoon Stickman)
 ========================================================= */
 const SvgStickman = ({expression = 'happy', pose = 'explain', frame}) => {
-  const speechMouth = Math.sin(frame / 2.5) * 6;
+  const speechMouth = Math.sin(frame / 2.5) * 5;
   const breathing = Math.sin(frame / 8) * 4;
+  const jitter = expression === 'scared' ? Math.sin(frame * 1.6) * 4 : 0;
 
+  // رسم تعابير الوجه الكرتونية المتطورة
   const renderFace = () => {
     switch (expression) {
       case 'shocked':
         return (
           <g>
-            <line x1="160" y1="100" x2="185" y2="90" stroke="#000" strokeWidth="6" strokeLinecap="round" />
-            <line x1="215" y1="90" x2="240" y2="100" stroke="#000" strokeWidth="6" strokeLinecap="round" />
-            <circle cx="175" cy="125" r="14" fill="#000" />
-            <circle cx="225" cy="125" r="14" fill="#000" />
-            <ellipse cx="200" cy="170" rx="16" ry={22 + speechMouth} fill="#000" />
+            {/* حواجب مرتفعة دهشة */}
+            <line x1="155" y1="85" x2="185" y2="75" stroke="#000" strokeWidth="6" strokeLinecap="round" />
+            <line x1="215" y1="75" x2="245" y2="85" stroke="#000" strokeWidth="6" strokeLinecap="round" />
+            {/* عيون جاحظة */}
+            <circle cx="175" cy="120" r="20" fill="#fff" stroke="#000" strokeWidth="5" />
+            <circle cx="225" cy="120" r="20" fill="#fff" stroke="#000" strokeWidth="5" />
+            <circle cx="175" cy="120" r="7" fill="#000" />
+            <circle cx="225" cy="120" r="7" fill="#000" />
+            {/* فم مفتوح بيضاوي مع لسان */}
+            <ellipse cx="200" cy="175" rx="18" ry={25 + speechMouth} fill="#000" />
+            <path d="M190,190 Q200,180 210,190" fill="#ef4444" />
+            {/* خطوط صدمة كرتونية */}
+            <line x1="130" y1="70" x2="110" y2="50" stroke="#f59e0b" strokeWidth="5" strokeLinecap="round" />
+            <line x1="270" y1="70" x2="290" y2="50" stroke="#f59e0b" strokeWidth="5" strokeLinecap="round" />
           </g>
         );
       case 'angry':
         return (
           <g>
-            <line x1="160" y1="105" x2="190" y2="120" stroke="#000" strokeWidth="7" strokeLinecap="round" />
-            <line x1="210" y1="120" x2="240" y2="105" stroke="#000" strokeWidth="7" strokeLinecap="round" />
-            <circle cx="175" cy="130" r="10" fill="#000" />
-            <circle cx="225" cy="130" r="10" fill="#000" />
-            <path d="M175,175 Q200,155 225,175" fill="none" stroke="#000" strokeWidth="6" strokeLinecap="round" />
+            {/* حواجب حادة مائلة للغضب */}
+            <line x1="155" y1="100" x2="192" y2="122" stroke="#000" strokeWidth="8" strokeLinecap="round" />
+            <line x1="208" y1="122" x2="245" y2="100" stroke="#000" strokeWidth="8" strokeLinecap="round" />
+            <circle cx="175" cy="130" r="9" fill="#000" />
+            <circle cx="225" cy="130" r="9" fill="#000" />
+            {/* فم مزمجر مع أسنان */}
+            <path d="M175,178 Q200,160 225,178" fill="none" stroke="#000" strokeWidth="6" strokeLinecap="round" />
+            <line x1="185" y1="172" x2="185" y2="178" stroke="#000" strokeWidth="3" />
+            <line x1="215" y1="172" x2="215" y2="178" stroke="#000" strokeWidth="3" />
+            {/* علامة غضب كوميك (💢) */}
+            <g transform="translate(245, 75)">
+              <path d="M0,5 Q5,5 5,0 M5,15 Q5,10 10,10 M-5,10 Q0,10 0,15 M0,-5 Q0,0 -5,0" fill="none" stroke="#dc2626" strokeWidth="4" strokeLinecap="round" />
+            </g>
           </g>
         );
       case 'thinking':
         return (
           <g>
-            <circle cx="180" cy="122" r="9" fill="#000" />
-            <circle cx="230" cy="122" r="9" fill="#000" />
-            <path d="M185,170 Q205,175 220,162" fill="none" stroke="#000" strokeWidth="6" strokeLinecap="round" />
+            {/* نظرة للأعلى بتفكير */}
+            <circle cx="178" cy="118" r="10" fill="#000" />
+            <circle cx="228" cy="118" r="10" fill="#000" />
+            <circle cx="181" cy="115" r="3" fill="#fff" />
+            <circle cx="231" cy="115" r="3" fill="#fff" />
+            {/* فم ملتوي */}
+            <path d="M185,170 Q205,175 220,160" fill="none" stroke="#000" strokeWidth="6" strokeLinecap="round" />
+            {/* فقاعات فكرة كرتونية */}
+            <circle cx="255" cy="85" r="7" fill="#cbd5e1" />
+            <circle cx="275" cy="65" r="12" fill="#cbd5e1" />
+            <circle cx="305" cy="45" r="18" fill="#fef08a" stroke="#ca8a04" strokeWidth="3" />
+            <text x="305" y="52" fontSize="20" fontWeight="900" fill="#ca8a04" textAnchor="middle">?</text>
           </g>
         );
       case 'scared':
         return (
           <g>
-            <circle cx="175" cy="130" r="8" fill="#000" />
-            <circle cx="225" cy="130" r="8" fill="#000" />
-            <path d="M175,175 Q185,165 195,175 T215,175" fill="none" stroke="#000" strokeWidth="6" strokeLinecap="round" />
+            {/* عيون مرتجفة مع حواجب مقوسة للأعلى */}
+            <path d="M160,105 Q175,90 190,105" fill="none" stroke="#000" strokeWidth="5" strokeLinecap="round" />
+            <path d="M210,105 Q225,90 240,105" fill="none" stroke="#000" strokeWidth="5" strokeLinecap="round" />
+            <circle cx="175" cy="128" r="7" fill="#000" />
+            <circle cx="225" cy="128" r="7" fill="#000" />
+            {/* فم متموج يرتجف */}
+            <path d="M175,175 Q185,165 195,175 T215,175 T225,175" fill="none" stroke="#000" strokeWidth="5" strokeLinecap="round" />
+            {/* قطرة عرق زرقاء كرتونية */}
+            <path d="M245,110 C245,110 255,125 255,135 A8,8 0 0,1 239,135 C239,125 245,110 245,110 Z" fill="#38bdf8" />
           </g>
         );
       case 'confident':
+        return (
+          <g>
+            {/* نظارات شمسية كرتونية واثقة */}
+            <polygon points="155,110 195,110 185,140 155,135" fill="#0f172a" />
+            <polygon points="205,110 245,110 245,135 215,140" fill="#0f172a" />
+            <line x1="195" y1="115" x2="205" y2="115" stroke="#0f172a" strokeWidth="5" />
+            {/* ابتسامة واثقة */}
+            <path d="M178,165 Q205,185 228,160" fill="none" stroke="#000" strokeWidth="6" strokeLinecap="round" />
+            {/* لمعة نجمية ✨ */}
+            <path d="M250,110 L253,100 L256,110 L266,113 L256,116 L253,126 L250,116 L240,113 Z" fill="#facc15" />
+          </g>
+        );
       case 'happy':
       default:
         return (
           <g>
+            {/* ابتسامة عريضة مع خدود وردية */}
             <circle cx="175" cy="125" r="10" fill="#000" />
             <circle cx="225" cy="125" r="10" fill="#000" />
+            <circle cx="178" cy="122" r="3" fill="#fff" />
+            <circle cx="228" cy="122" r="3" fill="#fff" />
+            <ellipse cx="155" cy="145" rx="10" ry="6" fill="#fca5a5" opacity="0.6" />
+            <ellipse cx="245" cy="145" rx="10" ry="6" fill="#fca5a5" opacity="0.6" />
             <path
-              d={`M175,160 Q200,${185 + speechMouth} 225,160`}
+              d={`M175,158 Q200,${188 + speechMouth} 225,158`}
               fill="#000"
               stroke="#000"
               strokeWidth="5"
@@ -351,46 +414,81 @@ const SvgStickman = ({expression = 'happy', pose = 'explain', frame}) => {
     }
   };
 
+  // رسم الأطراف والوضعيات الجسدية (Squash and Stretch & Cartoon Poses)
   const renderLimbs = () => {
     switch (pose) {
       case 'point':
         return (
           <g>
-            <path d="M185,250 L140,290 L165,320" fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" />
-            <path d="M215,250 L275,230 L350,190" fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" />
-            <line x1="200" y1="370" x2="160" y2="500" stroke="#000" strokeWidth="13" strokeLinecap="round" />
-            <line x1="200" y1="370" x2="240" y2="500" stroke="#000" strokeWidth="13" strokeLinecap="round" />
+            <path d="M185,250 L140,290 L165,320" fill="none" stroke="#000" strokeWidth="13" strokeLinecap="round" />
+            {/* ذراع تشير مع إصبع كرتوني */}
+            <path d="M215,250 L280,230 L360,190" fill="none" stroke="#000" strokeWidth="13" strokeLinecap="round" />
+            <circle cx="365" cy="187" r="8" fill="#000" />
+            <line x1="200" y1="370" x2="160" y2="500" stroke="#000" strokeWidth="14" strokeLinecap="round" />
+            <line x1="200" y1="370" x2="240" y2="500" stroke="#000" strokeWidth="14" strokeLinecap="round" />
           </g>
         );
       case 'run': {
-        const legSwing = Math.sin(frame / 2) * 35;
+        const legSwing = Math.sin(frame / 2.2) * 38;
         return (
           <g>
-            <path d={`M185,250 L${130 - legSwing},280 L${110 - legSwing},340`} fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" />
-            <path d={`M215,250 L${270 + legSwing},270 L${310 + legSwing},250`} fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" />
-            <path d={`M200,370 L${150 - legSwing},430 L${120 - legSwing * 1.3},500`} fill="none" stroke="#000" strokeWidth="13" strokeLinecap="round" />
-            <path d={`M200,370 L${250 + legSwing},430 L${280 + legSwing * 1.3},500`} fill="none" stroke="#000" strokeWidth="13" strokeLinecap="round" />
+            {/* أذرع تركض */}
+            <path d={`M185,250 L${130 - legSwing},280 L${110 - legSwing},340`} fill="none" stroke="#000" strokeWidth="13" strokeLinecap="round" />
+            <path d={`M215,250 L${270 + legSwing},270 L${310 + legSwing},250`} fill="none" stroke="#000" strokeWidth="13" strokeLinecap="round" />
+            {/* أرجل تركض */}
+            <path d={`M200,370 L${150 - legSwing},430 L${120 - legSwing * 1.3},500`} fill="none" stroke="#000" strokeWidth="14" strokeLinecap="round" />
+            <path d={`M200,370 L${250 + legSwing},430 L${280 + legSwing * 1.3},500`} fill="none" stroke="#000" strokeWidth="14" strokeLinecap="round" />
+            {/* سحابة غبار ركض كرتونية */}
+            <circle cx="90" cy="500" r="16" fill="#cbd5e1" />
+            <circle cx="70" cy="490" r="12" fill="#e2e8f0" />
+            <line x1="70" y1="515" x2="30" y2="515" stroke="#94a3b8" strokeWidth="5" strokeLinecap="round" />
           </g>
         );
       }
+      case 'desk':
+        return (
+          <g>
+            {/* مكتب وحاسوب كرتوني */}
+            <rect x="80" y="380" width="260" height="35" rx="8" fill="#b45309" stroke="#000" strokeWidth="8" />
+            <line x1="110" y1="415" x2="110" y2="510" stroke="#000" strokeWidth="10" strokeLinecap="round" />
+            <line x1="310" y1="415" x2="310" y2="510" stroke="#000" strokeWidth="10" strokeLinecap="round" />
+            {/* كمبيوتر محمول */}
+            <polygon points="170,380 230,380 245,340 185,340" fill="#64748b" stroke="#000" strokeWidth="5" />
+            <rect x="170" y="380" width="65" height="8" fill="#0284c7" />
+            {/* يدين على الكيبورد */}
+            <path d="M185,250 L160,330 L190,375" fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" />
+            <path d="M215,250 L240,330 L220,375" fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" />
+            <line x1="200" y1="370" x2="170" y2="480" stroke="#000" strokeWidth="13" strokeLinecap="round" />
+            <line x1="200" y1="370" x2="230" y2="480" stroke="#000" strokeWidth="13" strokeLinecap="round" />
+          </g>
+        );
+      case 'holding':
+        return (
+          <g>
+            <path d="M185,250 L140,290 L130,340" fill="none" stroke="#000" strokeWidth="13" strokeLinecap="round" />
+            <path d="M215,250 L270,270 L300,240" fill="none" stroke="#000" strokeWidth="13" strokeLinecap="round" />
+            <line x1="200" y1="370" x2="175" y2="500" stroke="#000" strokeWidth="14" strokeLinecap="round" />
+            <line x1="200" y1="370" x2="225" y2="500" stroke="#000" strokeWidth="14" strokeLinecap="round" />
+          </g>
+        );
       case 'hands_up':
         return (
           <g>
-            <path d="M185,250 L130,200 L110,130" fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" />
-            <path d="M215,250 L270,200 L290,130" fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" />
-            <line x1="200" y1="370" x2="150" y2="500" stroke="#000" strokeWidth="13" strokeLinecap="round" />
-            <line x1="200" y1="370" x2="250" y2="500" stroke="#000" strokeWidth="13" strokeLinecap="round" />
+            <path d="M185,250 L130,200 L110,130" fill="none" stroke="#000" strokeWidth="13" strokeLinecap="round" />
+            <path d="M215,250 L270,200 L290,130" fill="none" stroke="#000" strokeWidth="13" strokeLinecap="round" />
+            <line x1="200" y1="370" x2="150" y2="500" stroke="#000" strokeWidth="14" strokeLinecap="round" />
+            <line x1="200" y1="370" x2="250" y2="500" stroke="#000" strokeWidth="14" strokeLinecap="round" />
           </g>
         );
       case 'explain':
       default: {
-        const handMove = Math.sin(frame / 4) * 15;
+        const handMove = Math.sin(frame / 4) * 16;
         return (
           <g>
-            <path d={`M215,250 L275,${270 + handMove} L325,${240 + handMove}`} fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" />
-            <path d="M185,250 L140,290 L120,330" fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" />
-            <line x1="200" y1="370" x2="175" y2="500" stroke="#000" strokeWidth="13" strokeLinecap="round" />
-            <line x1="200" y1="370" x2="225" y2="500" stroke="#000" strokeWidth="13" strokeLinecap="round" />
+            <path d={`M215,250 L275,${270 + handMove} L325,${240 + handMove}`} fill="none" stroke="#000" strokeWidth="13" strokeLinecap="round" />
+            <path d="M185,250 L140,290 L120,330" fill="none" stroke="#000" strokeWidth="13" strokeLinecap="round" />
+            <line x1="200" y1="370" x2="175" y2="500" stroke="#000" strokeWidth="14" strokeLinecap="round" />
+            <line x1="200" y1="370" x2="225" y2="500" stroke="#000" strokeWidth="14" strokeLinecap="round" />
           </g>
         );
       }
@@ -405,11 +503,15 @@ const SvgStickman = ({expression = 'happy', pose = 'explain', frame}) => {
       style={{
         overflow: 'visible',
         filter: 'drop-shadow(0 14px 28px rgba(0,0,0,0.3))',
-        transform: `translateY(${breathing}px)`,
+        transform: `translate(${jitter}px, ${breathing}px)`,
       }}
     >
-      <line x1="200" y1="200" x2="200" y2="370" stroke="#000" strokeWidth="14" strokeLinecap="round" />
+      {/* ظل كرتوني أسفل الشخصية */}
+      <ellipse cx="200" cy="515" rx="80" ry="16" fill="rgba(0,0,0,0.18)" />
+      {/* الجذع */}
+      <line x1="200" y1="200" x2="200" y2="370" stroke="#000" strokeWidth="15" strokeLinecap="round" />
       {renderLimbs()}
+      {/* الرأس */}
       <circle cx="200" cy="140" r="65" fill="#ffffff" stroke="#000000" strokeWidth="10" />
       {renderFace()}
     </svg>
@@ -417,7 +519,7 @@ const SvgStickman = ({expression = 'happy', pose = 'explain', frame}) => {
 };
 
 /* =========================================================
-   4. شريط التقدم العلوي
+   4. شريط التقدم العلوي المتناسق
 ========================================================= */
 const TopProgressBar = ({totalFrames}) => {
   const f = useCurrentFrame();
@@ -498,7 +600,7 @@ const CenterImpactBadge = ({word, tall}) => {
 const ChannelCharacter = ({pose, tall}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const visibleFrames = Math.round(fps * 2.4); // يظهر لمدة 2.4 ثانية فقط
+  const visibleFrames = Math.round(fps * 2.5); // يظهر لمدة 2.5 ثانية فقط
 
   if (f > visibleFrames) return null;
 
