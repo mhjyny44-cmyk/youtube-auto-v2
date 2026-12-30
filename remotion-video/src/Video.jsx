@@ -135,7 +135,7 @@ const CharacterLayer = ({sc, frame, fps}) => {
     extrapolateRight: 'clamp',
   });
   const opacity = Math.min(intro, outro);
-  const translateY = interpolate(intro, [0, 1], [150, 0]) + interpolate(outro, [1, 0], [0, 150]);
+  const translateY = interpolate(intro, [0, 1], [150, 0]) + interpolate(outro, [0, 1], [150, 0]);
 
   if (opacity <= 0.01) return null;
 
