@@ -1,10 +1,6 @@
 name: auto-video
 
 on:
-  push:
-    paths:
-      - 'scripts/story.json'
-      - 'remotion-video/src/**'
   workflow_dispatch:
 
 concurrency:
