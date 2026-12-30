@@ -10,7 +10,7 @@
       "pose": "explain",
       "background_type": "office",
       "show_character": true,
-      "sfx": "sfx/pop.mp3"
+      "sfx": "none"
     },
     {
       "id": 2,
@@ -46,7 +46,7 @@
       "pose": "shrug",
       "background_type": "comic",
       "show_character": true,
-      "sfx": "sfx/alert.mp3"
+      "sfx": "none"
     },
     {
       "id": 6,

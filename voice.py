@@ -13,10 +13,7 @@ def ensure_sfx():
     sfx_dir = PUB / "sfx"
     sfx_dir.mkdir(parents=True, exist_ok=True)
     sounds = {
-        "pop.mp3": "sine=frequency=800:duration=0.1",
-        "whoosh.mp3": "anoisesrc=d=0.3:c=pink:r=44100:a=0.4",
-        "alert.mp3": "sine=frequency=1000:duration=0.2",
-        "cash.mp3": "sine=frequency=1200:duration=0.2"
+        "whoosh.mp3": "anoisesrc=d=0.3:c=pink:r=44100:a=0.4"
     }
     for fname, src in sounds.items():
         fpath = sfx_dir / fname

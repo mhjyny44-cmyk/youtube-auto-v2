@@ -175,7 +175,7 @@ export const SceneView = ({sc, index, tall}) => {
   return (
     <AbsoluteFill style={{overflow: 'hidden'}}>
       {sc.sfx && sc.sfx !== 'none' && (
-        <Audio src={staticFile(sc.sfx)} volume={0.5} />
+        <Audio src={staticFile('sfx/whoosh.mp3')} volume={0.5} />
       )}
       {sc.audio && (
         <Audio src={staticFile(sc.audio)} />

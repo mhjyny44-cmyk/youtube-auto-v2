@@ -179,7 +179,7 @@ export const SceneView: React.FC<{sc: any; index: number; tall: boolean}> = ({sc
   return (
     <AbsoluteFill style={{overflow: 'hidden'}}>
       {sc.sfx && sc.sfx !== 'none' && (
-        <Audio src={staticFile(sc.sfx)} volume={0.5} />
+        <Audio src={staticFile('sfx/whoosh.mp3')} volume={0.5} />
       )}
       {sc.audio && (
         <Audio src={staticFile(sc.audio)} />
