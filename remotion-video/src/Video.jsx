@@ -19,7 +19,7 @@ const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'};
 const stripDiacritics = (txt) => (txt || '').replace(/[\u064B-\u0652\u0670\u06D6-\u06ED]/g, '');
 
 /* =========================================================
-   1. محرك خلفيات الكوميك والكرتون 2D الغنية بالألوان
+   1. محرك خلفيات الكوميك والكرتون 2D (Khaam + Yalla)
 ========================================================= */
 const SvgBackground = ({type, progress, index}) => {
   switch (type) {
@@ -30,34 +30,22 @@ const SvgBackground = ({type, progress, index}) => {
           <svg width="100%" height="100%" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice">
             <circle cx="880" cy="280" r="90" fill="#f59e0b" opacity="0.9" />
             <circle cx="880" cy="280" r="130" fill="#fde047" opacity="0.3" />
-
-            {/* مباني كرتونية بألوان دافئة */}
             <rect x="30" y="480" width="190" height="670" fill="#cbd5e1" stroke="#1e293b" strokeWidth="8" />
             <rect x="240" y="400" width="230" height="750" fill="#94a3b8" stroke="#1e293b" strokeWidth="8" />
             <rect x="490" y="520" width="190" height="630" fill="#f8fafc" stroke="#1e293b" strokeWidth="8" />
             <rect x="700" y="440" width="220" height="710" fill="#cbd5e1" stroke="#1e293b" strokeWidth="8" />
             <rect x="935" y="500" width="135" height="650" fill="#94a3b8" stroke="#1e293b" strokeWidth="8" />
-
             {[...Array(6)].map((_, i) => (
               <g key={i}>
-                <rect x="265" y={450 + i * 90} width="45" height="55" rx="6" fill="#fef08a" stroke="#1e293b" strokeWidth="4" />
-                <rect x="350" y={450 + i * 90} width="45" height="55" rx="6" fill="#fef08a" stroke="#1e293b" strokeWidth="4" />
-                <rect x="730" y={480 + i * 85} width="45" height="55" rx="6" fill="#fef08a" stroke="#1e293b" strokeWidth="4" />
-                <rect x="815" y={480 + i * 85} width="45" height="55" rx="6" fill="#fef08a" stroke="#1e293b" strokeWidth="4" />
+                <rect x="265" y="450" width="45" height="55" rx="6" fill="#fef08a" stroke="#1e293b" strokeWidth="4" transform={`translate(0, ${i * 90})`} />
+                <rect x="350" y="450" width="45" height="55" rx="6" fill="#fef08a" stroke="#1e293b" strokeWidth="4" transform={`translate(0, ${i * 90})`} />
               </g>
             ))}
-
-            {/* الرصيف والشارع */}
             <rect x="0" y="1150" width="1080" height="120" fill="#e2e8f0" stroke="#1e293b" strokeWidth="8" />
-            {[...Array(12)].map((_, i) => (
-              <line key={i} x1={i * 95} y1="1150" x2={i * 95 - 40} y2="1270" stroke="#94a3b8" strokeWidth="6" />
-            ))}
             <rect x="0" y="1270" width="1080" height="650" fill="#334155" />
             {[...Array(6)].map((_, i) => (
               <rect key={i} x={i * 200 + 40} y="1540" width="110" height="24" rx="8" fill="#fef08a" />
             ))}
-
-            {/* سيارة كرتونية مارة */}
             <g transform={`translate(${carX}, 1450)`}>
               <rect x="0" y="30" width="160" height="60" rx="16" fill="#ef4444" stroke="#000" strokeWidth="7" />
               <polygon points="30,30 55,0 125,0 145,30" fill="#fca5a5" stroke="#000" strokeWidth="7" />
@@ -76,21 +64,11 @@ const SvgBackground = ({type, progress, index}) => {
             <line x1="360" y1="280" x2="360" y2="740" stroke="#1e293b" strokeWidth="7" />
             <line x1="160" y1="510" x2="560" y2="510" stroke="#1e293b" strokeWidth="7" />
             <circle cx="470" cy="390" r="42" fill="#fef08a" />
-
             <rect x="630" y="310" width="330" height="380" rx="14" fill="#d97706" stroke="#1e293b" strokeWidth="8" />
-            <rect x="660" y="340" width="115" height="115" fill="#fef08a" stroke="#78350f" strokeWidth="4" />
-            <rect x="805" y="365" width="115" height="125" fill="#bbf7d0" stroke="#166534" strokeWidth="4" />
-            <rect x="685" y="495" width="130" height="135" fill="#fecdd3" stroke="#9f1239" strokeWidth="4" />
-
             <rect x="0" y="1100" width="1080" height="40" fill="#78350f" stroke="#1e293b" strokeWidth="7" />
             <rect x="0" y="1140" width="1080" height="780" fill="#b45309" />
-
             <rect x="110" y="1200" width="860" height="180" rx="20" fill="#d97706" stroke="#1e293b" strokeWidth="8" />
-            <rect x="150" y="1380" width="95" height="400" fill="#92400e" stroke="#1e293b" strokeWidth="7" />
-            <rect x="835" y="1380" width="95" height="400" fill="#92400e" stroke="#1e293b" strokeWidth="7" />
-
             <rect x="435" y="1130" width="190" height="115" rx="10" fill="#0284c7" stroke="#1e293b" strokeWidth="7" />
-            <polygon points="400,1245 660,1245 690,1275 370,1275" fill="#cbd5e1" stroke="#1e293b" strokeWidth="6" />
           </svg>
         </AbsoluteFill>
       );
@@ -102,32 +80,13 @@ const SvgBackground = ({type, progress, index}) => {
             {[...Array(16)].map((_, r) => (
               <g key={r}>
                 {[...Array(6)].map((_, c) => (
-                  <rect
-                    key={c}
-                    x={c * 190 + (r % 2 === 0 ? 0 : -90)}
-                    y={r * 120}
-                    width="175"
-                    height="105"
-                    rx="10"
-                    fill="#334155"
-                    stroke="#0f172a"
-                    strokeWidth="6"
-                  />
+                  <rect key={c} x={c * 190 + (r % 2 === 0 ? 0 : -90)} y={r * 120} width="175" height="105" rx="10" fill="#334155" stroke="#0f172a" strokeWidth="6" />
                 ))}
               </g>
             ))}
             <polygon points="540,100 120,1800 960,1800" fill="rgba(254, 240, 138, 0.16)" />
             {[...Array(7)].map((_, i) => (
-              <rect
-                key={i}
-                x={80 + i * 150}
-                y="0"
-                width="28"
-                height="1920"
-                fill="#94a3b8"
-                stroke="#020617"
-                strokeWidth="7"
-              />
+              <rect key={i} x={80 + i * 150} y="0" width="28" height="1920" fill="#94a3b8" stroke="#020617" strokeWidth="7" />
             ))}
           </svg>
         </AbsoluteFill>
@@ -142,9 +101,6 @@ const SvgBackground = ({type, progress, index}) => {
             {[...Array(9)].map((_, i) => (
               <line key={`v-${i}`} x1={i * 130 + 20} y1="0" x2={i * 130 + 20} y2="1920" stroke="#60a5fa" strokeWidth="2" strokeDasharray="8 8" />
             ))}
-            {[...Array(14)].map((_, i) => (
-              <line key={`h-${i}`} x1="0" y1={i * 140} x2="1080" y2={i * 140} stroke="#60a5fa" strokeWidth="2" strokeDasharray="8 8" />
-            ))}
             <path d="M80,300 Q200,260 320,380 T260,700 Q150,850 80,650 Z" fill="#86efac" stroke="#16a34a" strokeWidth="7" />
             <path d="M620,400 Q880,320 950,560 T780,950 Q600,820 620,400 Z" fill="#bbf7d0" stroke="#16a34a" strokeWidth="7" />
             <path d="M240,1150 Q480,800 820,520" fill="none" stroke="#ef4444" strokeWidth="8" strokeDasharray="20 16" />
@@ -153,6 +109,21 @@ const SvgBackground = ({type, progress, index}) => {
             <g transform={`translate(${planeX}, ${planeY}) rotate(-25)`}>
               <polygon points="0,-35 45,35 0,20 -45,35" fill="#f59e0b" stroke="#000" strokeWidth="6" />
             </g>
+          </svg>
+        </AbsoluteFill>
+      );
+    }
+    case 'vault':
+    case 'courtroom': {
+      return (
+        <AbsoluteFill style={{background: 'linear-gradient(180deg, #1e1b4b 0%, #312e81 60%, #4338ca 100%)'}}>
+          <svg width="100%" height="100%" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice">
+            <rect x="100" y="300" width="880" height="900" rx="30" fill="#1e293b" stroke="#cbd5e1" strokeWidth="12" />
+            <circle cx="540" cy="750" r="260" fill="#334155" stroke="#e2e8f0" strokeWidth="14" />
+            <circle cx="540" cy="750" r="80" fill="#f59e0b" stroke="#000" strokeWidth="8" />
+            {[...Array(8)].map((_, i) => (
+              <line key={i} x1="540" y1="750" x2={540 + 200 * Math.cos(i * Math.PI / 4)} y2={750 + 200 * Math.sin(i * Math.PI / 4)} stroke="#e2e8f0" strokeWidth="10" strokeLinecap="round" />
+            ))}
           </svg>
         </AbsoluteFill>
       );
@@ -197,7 +168,7 @@ const SvgBackground = ({type, progress, index}) => {
 };
 
 /* =========================================================
-   2. محرك الملصقات المنبثقة المرنة (Sticker Prop Engine)
+   2. محرك الملصقات المنبثقة المرنة (Khaam Props Engine)
 ========================================================= */
 const StickerProp = ({prop, progress}) => {
   if (!prop) return null;
@@ -266,6 +237,13 @@ const StickerProp = ({prop, progress}) => {
             <text x="92" y="81" fontSize="18" fontWeight="900" fill="#fff" textAnchor="middle">!</text>
           </g>
         );
+      case 'hammer':
+        return (
+          <g>
+            <rect x="60" y="30" width="80" height="45" rx="8" fill="#78350f" stroke="#000" strokeWidth="6" />
+            <line x1="100" y1="75" x2="100" y2="160" stroke="#d97706" strokeWidth="14" strokeLinecap="round" />
+          </g>
+        );
       case 'airplane':
       default:
         return (
@@ -282,17 +260,17 @@ const StickerProp = ({prop, progress}) => {
     <div
       style={{
         position: 'absolute',
-        top: '24%',
-        right: '10%',
-        width: 220,
-        height: 220,
-        transform: `scale(${progress}) rotate(${(1 - progress) * 20}deg)`,
+        top: '22%',
+        right: '8%',
+        width: 200,
+        height: 200,
+        transform: `scale(${progress}) rotate(${(1 - progress) * 15}deg)`,
         filter: 'drop-shadow(0 15px 25px rgba(0,0,0,0.35)) drop-shadow(0 0 0 8px #ffffff)',
         zIndex: 35,
         pointerEvents: 'none',
       }}
     >
-      <svg width="220" height="220" viewBox="0 0 200 200" style={{overflow: 'visible'}}>
+      <svg width="200" height="200" viewBox="0 0 200 200" style={{overflow: 'visible'}}>
         {renderIcon()}
       </svg>
     </div>
@@ -300,64 +278,132 @@ const StickerProp = ({prop, progress}) => {
 };
 
 /* =========================================================
-   3. محرك الستيكمان التعبيري 2D المتكامل (SVG Cartoon Stickman)
+   3. عنصر الأدلة والوثائق من يلا ستوري (Evidence Feature)
+========================================================= */
+const EvidenceOverlay = ({evidence, tall}) => {
+  const f = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  if (!evidence) return null;
+
+  const pop = spring({frame: f, fps, config: {damping: 12, mass: 0.6, stiffness: 180}});
+  const title = typeof evidence === 'string' ? evidence : evidence.title || 'وثيقة رسمية';
+  const imagePath = evidence.image ? staticFile(evidence.image) : null;
+
+  return (
+    <div
+      dir="rtl"
+      style={{
+        position: 'absolute',
+        top: tall ? '26%' : '20%',
+        left: tall ? '10%' : '14%',
+        width: tall ? 320 : 380,
+        padding: '14px 18px',
+        background: '#ffffff',
+        border: '4px solid #b91c1c',
+        borderRadius: '16px',
+        boxShadow: '0 16px 40px rgba(0,0,0,0.4)',
+        transform: `scale(${pop}) rotate(-3deg)`,
+        zIndex: 36,
+        fontFamily: 'Cairo, sans-serif',
+      }}
+    >
+      <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '2px dashed #b91c1c', paddingBottom: 6}}>
+        <span style={{fontSize: 16, fontWeight: 900, color: '#b91c1c'}}>📁 مستند رسمي / دليل</span>
+        <span style={{fontSize: 14, fontWeight: 700, color: '#64748b'}}>TOP SECRET</span>
+      </div>
+      {imagePath && (
+        <div style={{marginTop: 8, borderRadius: 8, overflow: 'hidden', maxHeight: 160}}>
+          <Img src={imagePath} style={{width: '100%', height: 'auto', display: 'block'}} />
+        </div>
+      )}
+      <p style={{fontSize: 18, fontWeight: 800, color: '#1e293b', margin: '8px 0 0'}}>
+        {stripDiacritics(title)}
+      </p>
+    </div>
+  );
+};
+
+/* =========================================================
+   4. وسم التاريخ والتسلسل الزمني من يلا ستوري (Date Badge)
+========================================================= */
+const DateBadge = ({date, tall}) => {
+  const f = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  if (!date) return null;
+
+  const pop = spring({frame: f, fps, config: {damping: 14, stiffness: 200}});
+
+  return (
+    <div
+      dir="rtl"
+      style={{
+        position: 'absolute',
+        top: tall ? 45 : 25,
+        left: tall ? 25 : 35,
+        transform: `scale(${pop})`,
+        transformOrigin: 'top left',
+        background: '#1e293b',
+        border: '3px solid #facc15',
+        borderRadius: '14px',
+        padding: tall ? '6px 20px' : '6px 16px',
+        boxShadow: '0 8px 20px rgba(0,0,0,0.4)',
+        zIndex: 44,
+        display: 'flex',
+        alignItems: 'center',
+        gap: '6px',
+        fontFamily: 'Cairo, sans-serif',
+        color: '#facc15',
+        fontWeight: 900,
+        fontSize: tall ? 22 : 18,
+      }}
+    >
+      <span>📅</span>
+      <span>{stripDiacritics(date)}</span>
+    </div>
+  );
+};
+
+/* =========================================================
+   5. محرك الستيكمان التعبيري 2D (Khaam P9 & P10)
 ========================================================= */
 const SvgStickman = ({expression = 'happy', pose = 'explain', frame}) => {
   const speechMouth = Math.sin(frame / 2.5) * 5;
   const breathing = Math.sin(frame / 8) * 4;
   const jitter = expression === 'scared' ? Math.sin(frame * 1.6) * 4 : 0;
 
-  // رسم تعابير الوجه الكرتونية المتطورة
   const renderFace = () => {
     switch (expression) {
       case 'shocked':
         return (
           <g>
-            {/* حواجب مرتفعة دهشة */}
             <line x1="155" y1="85" x2="185" y2="75" stroke="#000" strokeWidth="6" strokeLinecap="round" />
             <line x1="215" y1="75" x2="245" y2="85" stroke="#000" strokeWidth="6" strokeLinecap="round" />
-            {/* عيون جاحظة */}
             <circle cx="175" cy="120" r="20" fill="#fff" stroke="#000" strokeWidth="5" />
             <circle cx="225" cy="120" r="20" fill="#fff" stroke="#000" strokeWidth="5" />
             <circle cx="175" cy="120" r="7" fill="#000" />
             <circle cx="225" cy="120" r="7" fill="#000" />
-            {/* فم مفتوح بيضاوي مع لسان */}
             <ellipse cx="200" cy="175" rx="18" ry={25 + speechMouth} fill="#000" />
             <path d="M190,190 Q200,180 210,190" fill="#ef4444" />
-            {/* خطوط صدمة كرتونية */}
-            <line x1="130" y1="70" x2="110" y2="50" stroke="#f59e0b" strokeWidth="5" strokeLinecap="round" />
-            <line x1="270" y1="70" x2="290" y2="50" stroke="#f59e0b" strokeWidth="5" strokeLinecap="round" />
           </g>
         );
       case 'angry':
         return (
           <g>
-            {/* حواجب حادة مائلة للغضب */}
             <line x1="155" y1="100" x2="192" y2="122" stroke="#000" strokeWidth="8" strokeLinecap="round" />
             <line x1="208" y1="122" x2="245" y2="100" stroke="#000" strokeWidth="8" strokeLinecap="round" />
             <circle cx="175" cy="130" r="9" fill="#000" />
             <circle cx="225" cy="130" r="9" fill="#000" />
-            {/* فم مزمجر مع أسنان */}
             <path d="M175,178 Q200,160 225,178" fill="none" stroke="#000" strokeWidth="6" strokeLinecap="round" />
-            <line x1="185" y1="172" x2="185" y2="178" stroke="#000" strokeWidth="3" />
-            <line x1="215" y1="172" x2="215" y2="178" stroke="#000" strokeWidth="3" />
-            {/* علامة غضب كوميك (💢) */}
-            <g transform="translate(245, 75)">
-              <path d="M0,5 Q5,5 5,0 M5,15 Q5,10 10,10 M-5,10 Q0,10 0,15 M0,-5 Q0,0 -5,0" fill="none" stroke="#dc2626" strokeWidth="4" strokeLinecap="round" />
-            </g>
           </g>
         );
       case 'thinking':
         return (
           <g>
-            {/* نظرة للأعلى بتفكير */}
             <circle cx="178" cy="118" r="10" fill="#000" />
             <circle cx="228" cy="118" r="10" fill="#000" />
             <circle cx="181" cy="115" r="3" fill="#fff" />
             <circle cx="231" cy="115" r="3" fill="#fff" />
-            {/* فم ملتوي */}
             <path d="M185,170 Q205,175 220,160" fill="none" stroke="#000" strokeWidth="6" strokeLinecap="round" />
-            {/* فقاعات فكرة كرتونية */}
             <circle cx="255" cy="85" r="7" fill="#cbd5e1" />
             <circle cx="275" cy="65" r="12" fill="#cbd5e1" />
             <circle cx="305" cy="45" r="18" fill="#fef08a" stroke="#ca8a04" strokeWidth="3" />
@@ -367,61 +413,45 @@ const SvgStickman = ({expression = 'happy', pose = 'explain', frame}) => {
       case 'scared':
         return (
           <g>
-            {/* عيون مرتجفة مع حواجب مقوسة للأعلى */}
             <path d="M160,105 Q175,90 190,105" fill="none" stroke="#000" strokeWidth="5" strokeLinecap="round" />
             <path d="M210,105 Q225,90 240,105" fill="none" stroke="#000" strokeWidth="5" strokeLinecap="round" />
             <circle cx="175" cy="128" r="7" fill="#000" />
             <circle cx="225" cy="128" r="7" fill="#000" />
-            {/* فم متموج يرتجف */}
             <path d="M175,175 Q185,165 195,175 T215,175 T225,175" fill="none" stroke="#000" strokeWidth="5" strokeLinecap="round" />
-            {/* قطرة عرق زرقاء كرتونية */}
             <path d="M245,110 C245,110 255,125 255,135 A8,8 0 0,1 239,135 C239,125 245,110 245,110 Z" fill="#38bdf8" />
           </g>
         );
       case 'confident':
         return (
           <g>
-            {/* نظارات شمسية كرتونية واثقة */}
             <polygon points="155,110 195,110 185,140 155,135" fill="#0f172a" />
             <polygon points="205,110 245,110 245,135 215,140" fill="#0f172a" />
             <line x1="195" y1="115" x2="205" y2="115" stroke="#0f172a" strokeWidth="5" />
-            {/* ابتسامة واثقة */}
             <path d="M178,165 Q205,185 228,160" fill="none" stroke="#000" strokeWidth="6" strokeLinecap="round" />
-            {/* لمعة نجمية ✨ */}
-            <path d="M250,110 L253,100 L256,110 L266,113 L256,116 L253,126 L250,116 L240,113 Z" fill="#facc15" />
           </g>
         );
       case 'happy':
       default:
         return (
           <g>
-            {/* ابتسامة عريضة مع خدود وردية */}
             <circle cx="175" cy="125" r="10" fill="#000" />
             <circle cx="225" cy="125" r="10" fill="#000" />
             <circle cx="178" cy="122" r="3" fill="#fff" />
             <circle cx="228" cy="122" r="3" fill="#fff" />
             <ellipse cx="155" cy="145" rx="10" ry="6" fill="#fca5a5" opacity="0.6" />
             <ellipse cx="245" cy="145" rx="10" ry="6" fill="#fca5a5" opacity="0.6" />
-            <path
-              d={`M175,158 Q200,${188 + speechMouth} 225,158`}
-              fill="#000"
-              stroke="#000"
-              strokeWidth="5"
-              strokeLinecap="round"
-            />
+            <path d={`M175,158 Q200,${188 + speechMouth} 225,158`} fill="#000" stroke="#000" strokeWidth="5" strokeLinecap="round" />
           </g>
         );
     }
   };
 
-  // رسم الأطراف والوضعيات الجسدية (Squash and Stretch & Cartoon Poses)
   const renderLimbs = () => {
     switch (pose) {
       case 'point':
         return (
           <g>
             <path d="M185,250 L140,290 L165,320" fill="none" stroke="#000" strokeWidth="13" strokeLinecap="round" />
-            {/* ذراع تشير مع إصبع كرتوني */}
             <path d="M215,250 L280,230 L360,190" fill="none" stroke="#000" strokeWidth="13" strokeLinecap="round" />
             <circle cx="365" cy="187" r="8" fill="#000" />
             <line x1="200" y1="370" x2="160" y2="500" stroke="#000" strokeWidth="14" strokeLinecap="round" />
@@ -432,43 +462,22 @@ const SvgStickman = ({expression = 'happy', pose = 'explain', frame}) => {
         const legSwing = Math.sin(frame / 2.2) * 38;
         return (
           <g>
-            {/* أذرع تركض */}
             <path d={`M185,250 L${130 - legSwing},280 L${110 - legSwing},340`} fill="none" stroke="#000" strokeWidth="13" strokeLinecap="round" />
             <path d={`M215,250 L${270 + legSwing},270 L${310 + legSwing},250`} fill="none" stroke="#000" strokeWidth="13" strokeLinecap="round" />
-            {/* أرجل تركض */}
             <path d={`M200,370 L${150 - legSwing},430 L${120 - legSwing * 1.3},500`} fill="none" stroke="#000" strokeWidth="14" strokeLinecap="round" />
             <path d={`M200,370 L${250 + legSwing},430 L${280 + legSwing * 1.3},500`} fill="none" stroke="#000" strokeWidth="14" strokeLinecap="round" />
-            {/* سحابة غبار ركض كرتونية */}
-            <circle cx="90" cy="500" r="16" fill="#cbd5e1" />
-            <circle cx="70" cy="490" r="12" fill="#e2e8f0" />
-            <line x1="70" y1="515" x2="30" y2="515" stroke="#94a3b8" strokeWidth="5" strokeLinecap="round" />
           </g>
         );
       }
       case 'desk':
         return (
           <g>
-            {/* مكتب وحاسوب كرتوني */}
             <rect x="80" y="380" width="260" height="35" rx="8" fill="#b45309" stroke="#000" strokeWidth="8" />
             <line x1="110" y1="415" x2="110" y2="510" stroke="#000" strokeWidth="10" strokeLinecap="round" />
             <line x1="310" y1="415" x2="310" y2="510" stroke="#000" strokeWidth="10" strokeLinecap="round" />
-            {/* كمبيوتر محمول */}
             <polygon points="170,380 230,380 245,340 185,340" fill="#64748b" stroke="#000" strokeWidth="5" />
-            <rect x="170" y="380" width="65" height="8" fill="#0284c7" />
-            {/* يدين على الكيبورد */}
             <path d="M185,250 L160,330 L190,375" fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" />
             <path d="M215,250 L240,330 L220,375" fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" />
-            <line x1="200" y1="370" x2="170" y2="480" stroke="#000" strokeWidth="13" strokeLinecap="round" />
-            <line x1="200" y1="370" x2="230" y2="480" stroke="#000" strokeWidth="13" strokeLinecap="round" />
-          </g>
-        );
-      case 'holding':
-        return (
-          <g>
-            <path d="M185,250 L140,290 L130,340" fill="none" stroke="#000" strokeWidth="13" strokeLinecap="round" />
-            <path d="M215,250 L270,270 L300,240" fill="none" stroke="#000" strokeWidth="13" strokeLinecap="round" />
-            <line x1="200" y1="370" x2="175" y2="500" stroke="#000" strokeWidth="14" strokeLinecap="round" />
-            <line x1="200" y1="370" x2="225" y2="500" stroke="#000" strokeWidth="14" strokeLinecap="round" />
           </g>
         );
       case 'hands_up':
@@ -478,6 +487,15 @@ const SvgStickman = ({expression = 'happy', pose = 'explain', frame}) => {
             <path d="M215,250 L270,200 L290,130" fill="none" stroke="#000" strokeWidth="13" strokeLinecap="round" />
             <line x1="200" y1="370" x2="150" y2="500" stroke="#000" strokeWidth="14" strokeLinecap="round" />
             <line x1="200" y1="370" x2="250" y2="500" stroke="#000" strokeWidth="14" strokeLinecap="round" />
+          </g>
+        );
+      case 'holding':
+        return (
+          <g>
+            <path d="M185,250 L140,290 L130,340" fill="none" stroke="#000" strokeWidth="13" strokeLinecap="round" />
+            <path d="M215,250 L270,270 L300,240" fill="none" stroke="#000" strokeWidth="13" strokeLinecap="round" />
+            <line x1="200" y1="370" x2="175" y2="500" stroke="#000" strokeWidth="14" strokeLinecap="round" />
+            <line x1="200" y1="370" x2="225" y2="500" stroke="#000" strokeWidth="14" strokeLinecap="round" />
           </g>
         );
       case 'explain':
@@ -506,12 +524,9 @@ const SvgStickman = ({expression = 'happy', pose = 'explain', frame}) => {
         transform: `translate(${jitter}px, ${breathing}px)`,
       }}
     >
-      {/* ظل كرتوني أسفل الشخصية */}
       <ellipse cx="200" cy="515" rx="80" ry="16" fill="rgba(0,0,0,0.18)" />
-      {/* الجذع */}
       <line x1="200" y1="200" x2="200" y2="370" stroke="#000" strokeWidth="15" strokeLinecap="round" />
       {renderLimbs()}
-      {/* الرأس */}
       <circle cx="200" cy="140" r="65" fill="#ffffff" stroke="#000000" strokeWidth="10" />
       {renderFace()}
     </svg>
@@ -519,7 +534,7 @@ const SvgStickman = ({expression = 'happy', pose = 'explain', frame}) => {
 };
 
 /* =========================================================
-   4. شريط التقدم العلوي المتناسق
+   6. شريط التقدم العلوي (P11)
 ========================================================= */
 const TopProgressBar = ({totalFrames}) => {
   const f = useCurrentFrame();
@@ -549,7 +564,7 @@ const TopProgressBar = ({totalFrames}) => {
 };
 
 /* =========================================================
-   5. شارة التأثير المركزي النظيفة
+   7. شارة التأثير المركزي النظيفة (P5 Impact Badge)
 ========================================================= */
 const CenterImpactBadge = ({word, tall}) => {
   const f = useCurrentFrame();
@@ -595,18 +610,16 @@ const CenterImpactBadge = ({word, tall}) => {
 };
 
 /* =========================================================
-   6. شخصية الراوي (أبو ثوب): تظهر فقط 2-3 ثوانٍ ثم تختفي
+   8. شخصية الراوي (أبو ثوب) - تظهر 2-3 ثوانٍ فقط ثم تختفي (P12)
 ========================================================= */
 const ChannelCharacter = ({pose, tall}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const visibleFrames = Math.round(fps * 2.5); // يظهر لمدة 2.5 ثانية فقط
+  const visibleFrames = Math.round(fps * 2.5); // 2.5 ثانية بدقة هندسية
 
   if (f > visibleFrames) return null;
 
-  // حركة الدخول بالـ Spring
   const enter = spring({frame: f, fps, config: {damping: 12, mass: 0.6}});
-  // حركة الاختفاء والنزول بنهاية المدة ليكمل المشهد الأساسي
   const exitProgress = interpolate(f, [visibleFrames - 15, visibleFrames], [0, 1], clamp);
   const translateY = (1 - enter) * 120 + exitProgress * 220;
   const opacity = 1 - exitProgress;
@@ -636,7 +649,7 @@ const ChannelCharacter = ({pose, tall}) => {
 };
 
 /* =========================================================
-   7. عنوان اللقطة الكرتوني بدون تشكيل زائد
+   9. ترويسة اللقطة الكرتونية (Scene Header)
 ========================================================= */
 const SceneHeader = ({title, tall}) => {
   const f = useCurrentFrame();
@@ -680,7 +693,7 @@ const SceneHeader = ({title, tall}) => {
 };
 
 /* =========================================================
-   8. الكابشن العربي المضيء كلمة بكلمة بنقاء تيبوغرافي
+   10. الكابشن العربي المضيء كلمة بكلمة (P6 Word-Lit Caption)
 ========================================================= */
 const WordLitCaption = ({words, tall}) => {
   const f = useCurrentFrame();
@@ -784,7 +797,7 @@ const WordLitCaption = ({words, tall}) => {
 };
 
 /* =========================================================
-   9. المكون الأساسي للفيديو (Video Main Component)
+   11. المكون الرئيسي للفيديو (Video Main Component)
 ========================================================= */
 export const Video = ({data, scenes, tall: isTallProp}) => {
   const {width, height, durationInFrames, fps} = useVideoConfig();
@@ -808,8 +821,6 @@ export const Video = ({data, scenes, tall: isTallProp}) => {
       {scenes.map((sc, index) => {
         const offset = from;
         from += sc.frames;
-
-        // يظهر الراوي فقط عند التوجيه المباشر في السكربت
         const showCharacter = Boolean(sc.show_character);
         const chassPose = posesList[index % posesList.length];
 
@@ -829,7 +840,7 @@ const SceneView = ({sc, index, tall, showCharacter, chassPose}) => {
   const totalFrames = Math.max(1, sc.frames || 90);
   const progress = f / totalFrames;
 
-  // تنويع زوايا الكاميرا وحركاتها Spring لمنع التكرار البصري
+  // P4: الكاميرا الحية المستمرة بنعومة هندسية وزوايا متغيرة تمنع التكرار البصري
   const camAngles = [
     {scaleStart: 1.0, scaleEnd: 1.09, panStartX: -20, panEndX: 20},
     {scaleStart: 1.08, scaleEnd: 1.0, panStartX: 20, panEndX: -20},
@@ -863,6 +874,9 @@ const SceneView = ({sc, index, tall, showCharacter, chassPose}) => {
       </div>
 
       {sc.prop_icon && <StickerProp prop={sc.prop_icon} progress={propSpring} />}
+      {sc.evidence && <EvidenceOverlay evidence={sc.evidence} tall={tall} />}
+      {sc.date && <DateBadge date={sc.date} tall={tall} />}
+
       <SceneHeader title={sc.header} tall={tall} />
       <CenterImpactBadge word={sc.center_word} tall={tall} />
 

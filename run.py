@@ -1,4 +1,4 @@
-"""تشغيل خط إنتاج فيديو موشن خام والستيكمان 2D بالكود الكامل"""
+"""تشغيل خط إنتاج فيديو موشن خام والستيكمان 2D بالكود الكامل مع دمج ميزات يلا ستوري"""
 import os, shutil, subprocess, sys
 from pathlib import Path
 import download_khaam
@@ -9,10 +9,24 @@ APP = ROOT / "remotion-video"
 PUB = APP / "public"
 SFX_DIR = PUB / "sfx"
 KHAAM_SOUNDS = ROOT / "khaam_skill" / "sounds" / "library"
+UPLOADED_SKILLS = ROOT / "uploaded_skills"
 NPX = shutil.which("npx")
 
 def sh(*cmd, cwd=ROOT):
     subprocess.run(cmd, cwd=cwd, check=True)
+
+def find_sound_in_dirs(candidates):
+    search_dirs = [KHAAM_SOUNDS]
+    if UPLOADED_SKILLS.exists():
+        search_dirs.extend(list(UPLOADED_SKILLS.rglob("*")))
+    for d in search_dirs:
+        if not d.is_dir():
+            continue
+        for cand in candidates:
+            target = d / cand
+            if target.exists() and target.is_file():
+                return target
+    return None
 
 def create_sfx():
     try:
@@ -33,28 +47,14 @@ def create_sfx():
         "siren.mp3": ["siren.wav", "alert.flac", "alert.wav"]
     }
     
-    fallback_source = None
-    for cand in ["pop.flac", "pop.wav", "pop.mp3", "whoosh.flac"]:
-        p = KHAAM_SOUNDS / cand
-        if p.exists():
-            fallback_source = p
-            break
+    fallback_source = find_sound_in_dirs(["pop.flac", "pop.wav", "pop.mp3", "whoosh.flac"])
 
     for target_name, candidates in effects_map.items():
         out_f = SFX_DIR / target_name
-        if out_f.exists():
+        if out_f.exists() and out_f.stat().st_size > 0:
             continue
             
-        source_file = None
-        for cand in candidates:
-            p = KHAAM_SOUNDS / cand
-            if p.exists():
-                source_file = p
-                break
-        
-        if not source_file and fallback_source and fallback_source.exists():
-            source_file = fallback_source
-        
+        source_file = find_sound_in_dirs(candidates) or fallback_source
         if source_file and source_file.exists():
             sh("ffmpeg", "-y", "-v", "error", "-i", str(source_file), "-c:a", "libmp3lame", "-b:a", "128k", str(out_f))
         else:
@@ -63,15 +63,15 @@ def create_sfx():
 print("🔍 1. فحص وتطبيق أسلوب الفيديو المرجعي...")
 ref_info = get_reference_info()
 comp_name = ref_info["comp"] if ref_info else "Short"
-print(f"🎯 النمط المعتمد للمقطع القادم: {comp_name} ({'عمودي 9:16 Shorts' if comp_name == 'Short' else 'أفقي 16:9'})")
+print(f"🎯 النمط المعتمد للمقطع: {comp_name} ({'عمودي 9:16 Shorts' if comp_name == 'Short' else 'أفقي 16:9'})")
 
 print("🎨 2. معالجة وتجهيز وضعيات شخصية الشاص...")
 sh(sys.executable, "slice_character.py")
 
-print("🔊 3. هندسة المؤثرات الصوتية الحقيقية (SFX) من مكتبة موشن خام...")
+print("🔊 3. هندسة المؤثرات الصوتية الحقيقية (SFX) من موشن خام والمكتبات المرفوعة...")
 create_sfx()
 
-print("🎙️ 4. توليد الصوت البشري وضبط الكابشن المضيء Word-Lit...")
+print("🎙️ 4. فحص الصوت الجاهز المرفوع أو توليد الصوت البشري (P1 & P2) وضبط الكابشن المضيء Word-Lit...")
 sh(sys.executable, "voice.py")
 
 music = PUB / "music.mp3"

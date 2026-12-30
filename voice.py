@@ -1,4 +1,4 @@
-"""توليد الصوت البشري المتصل بدون سكتات وفق معايير موشن خام P1 & P2"""
+"""توليد الصوت البشري المتصل بدون سكتات وفق معايير موشن خام P1 & P2 ودعم الصوت المرفوع الجاهز"""
 import asyncio, json, math, os, shutil, subprocess
 from pathlib import Path
 import edge_tts
@@ -8,7 +8,6 @@ PUB = ROOT / "remotion-video" / "public"
 FPS, VOICE = 30, "ar-SA-HamedNeural"
 
 def get_voice_params(text):
-    # معدل سرعة مضبوط بين 2.0 و 2.2 كلمة/ثانية وفق معيار موشن خام P2
     return "+18%", "+0Hz"
 
 def duration(path):
@@ -84,6 +83,17 @@ async def speak(text, out_path):
                 raise
             await asyncio.sleep(1.0 * (attempt + 1))
 
+def find_custom_audio():
+    """البحث عن أي ملف صوتي جاهز قام المستخدم برفعه في remotion-video/public/"""
+    for name in ["custom_voice.mp3", "voice.mp3", "audio.mp3", "custom_audio.mp3"]:
+        p = PUB / name
+        if p.exists() and p.stat().st_size > 1000:
+            return p
+    for p in PUB.glob("*.mp3"):
+        if p.name not in ["music.mp3"] and not p.name.startswith("0") and p.stat().st_size > 10000:
+            return p
+    return None
+
 async def main():
     story = json.loads((ROOT / "scripts/story.json").read_text(encoding="utf-8"))
     scenes = story.get("scenes", [])
@@ -92,20 +102,36 @@ async def main():
     
     shutil.rmtree(PUB / "audio", ignore_errors=True)
     (PUB / "audio").mkdir(parents=True, exist_ok=True)
-    
-    for i, sc in enumerate(scenes):
-        sc["id"] = sc.get("id", i + 1)
-        audio_file = PUB / f"audio/{i+1:03}.mp3"
-        sc["audio"] = f"audio/{i+1:03}.mp3"
-        sc["words"] = await speak(sc["text"], audio_file)
-        
-        audio_len = duration(audio_file)
-        seconds = audio_len + 0.05
-        sc["frames"] = math.ceil(seconds * FPS)
-        print(f"مشهد {sc['id']:02}: {seconds:.2f}ث | {sc['text'][:45]}...")
+
+    custom_audio_file = find_custom_audio()
+    if custom_audio_file:
+        print(f"🎧 تم اكتشاف ملف صوت جاهز مرفوع: {custom_audio_file.name} — سيتم استخدامه مباشرة!")
+        total_len = duration(custom_audio_file)
+        seg_duration = total_len / len(scenes)
+        for i, sc in enumerate(scenes):
+            sc["id"] = sc.get("id", i + 1)
+            audio_file = PUB / f"audio/{i+1:03}.mp3"
+            start_t = i * seg_duration
+            cmd = ["ffmpeg", "-y", "-v", "error", "-ss", str(start_t), "-t", str(seg_duration), "-i", str(custom_audio_file), "-c:a", "libmp3lame", "-b:a", "192k", str(audio_file)]
+            subprocess.run(cmd, check=True)
+            sc["audio"] = f"audio/{i+1:03}.mp3"
+            raw_words = sc["text"].split()
+            step = seg_duration / max(1, len(raw_words))
+            sc["words"] = [{"w": w, "s": round(j * step, 3), "e": round((j + 1) * step, 3)} for j, w in enumerate(raw_words)]
+            sc["frames"] = math.ceil(seg_duration * FPS)
+    else:
+        for i, sc in enumerate(scenes):
+            sc["id"] = sc.get("id", i + 1)
+            audio_file = PUB / f"audio/{i+1:03}.mp3"
+            sc["audio"] = f"audio/{i+1:03}.mp3"
+            sc["words"] = await speak(sc["text"], audio_file)
+            audio_len = duration(audio_file)
+            seconds = audio_len + 0.05
+            sc["frames"] = math.ceil(seconds * FPS)
+            print(f"مشهد {sc['id']:02}: {seconds:.2f}ث | {sc['text'][:45]}...")
         
     (PUB / "data.json").write_text(json.dumps(story, ensure_ascii=False, indent=2), encoding="utf-8")
-    print("✅ تم تجهيز وضبط الصوت والكابشن وفق مهارة موشن خام بنجاح.")
+    print("✅ تم تجهيز وضبط الصوت والكابشن وفق مهارة موشن خام ويلا ستوري بنجاح.")
 
 if __name__ == "__main__":
     asyncio.run(main())
