@@ -2,6 +2,11 @@ name: auto-video
 
 on:
   workflow_dispatch:
+    inputs:
+      tg_update:
+        description: 'JSON string of Telegram update'
+        required: false
+        type: string
 
 concurrency:
   group: auto-video-group
@@ -32,6 +37,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GH_PAT: ${{ secrets.GH_PAT }}
+          TG_UPDATE_JSON: ${{ github.event.inputs.tg_update }}
         run: |
           pip install --quiet requests google-genai Pillow
           python bot_agent.py 2>&1 | tee -a pipeline.log
@@ -87,4 +93,3 @@ jobs:
             out/*.mp4
             remotion-video/out/*.mp4
           if-no-files-found: ignore
-
