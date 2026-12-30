@@ -28,7 +28,6 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-          cache: 'pip'
 
       - name: Check Telegram Bot Agent
         id: tg_agent
@@ -51,8 +50,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
-          cache: 'npm'
-          cache-dependency-path: remotion-video/package-lock.json
 
       - name: Install system dependencies
         if: steps.tg_agent.outputs.skip != 'true'
@@ -104,4 +101,3 @@ jobs:
             out/*.mp4
             remotion-video/out/*.mp4
           if-no-files-found: ignore
-
