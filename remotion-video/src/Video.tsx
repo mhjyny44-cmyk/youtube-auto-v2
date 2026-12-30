@@ -128,7 +128,16 @@ const Background: React.FC<{type?: string}> = ({type}) => {
 const CharacterLayer: React.FC<{sc: any; frame: number; fps: number}> = ({sc, frame, fps}) => {
   if (!sc.show_character) return null;
   const intro = spring({frame, fps, config: {damping: 12, stiffness: 120}});
-  const outro = interpolate(frame, [65, 80], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  
+  const totalFrames = sc.frames || 90;
+  const outroEnd = Math.max(30, Math.min(80, totalFrames));
+  const outroStart = Math.max(15, outroEnd - 15);
+  const safeStart = Math.min(outroStart, outroEnd - 1);
+  
+  const outro = interpolate(frame, [safeStart, outroEnd], [1, 0], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
   const opacity = Math.min(intro, outro);
   const translateY = interpolate(intro, [0, 1], [150, 0]) + interpolate(outro, [1, 0], [0, 150]);
 
