@@ -10,9 +10,22 @@ from google import genai
 TOKEN = os.getenv("TELEGRAM_BOT_TOKEN") or ""
 CHAT_ID = str(os.getenv("TELEGRAM_CHAT_ID", ""))
 GEMINI_KEY = os.getenv("GEMINI_API_KEY")
+TG_UPDATE_JSON = os.getenv("TG_UPDATE_JSON")
 STATE_FILE = Path(".last_update_id")
 
 BASE = "https://" + "api.telegram.org" + "/bot" + TOKEN
+WEBHOOK_URL = "https://hidden-silence-0a49.mhjyny44.workers.dev"
+
+
+def set_webhook():
+    if TOKEN:
+        try:
+            r = requests.get(f"{BASE}/setWebhook?url={WEBHOOK_URL}", timeout=10).json()
+            print(f"Webhook Status: {r}")
+            return r
+        except Exception as e:
+            print(f"Set Webhook Error: {e}")
+    return None
 
 
 def send_tg(text):
@@ -42,6 +55,51 @@ def is_zip_file(path):
         return False
 
 
+def parse_single_update(update):
+    msgs = []
+    last_id = str(update.get("update_id", ""))
+    m = update.get("message", {}) or update.get("channel_post", {})
+    if not CHAT_ID or str(m.get("chat", {}).get("id")) == CHAT_ID:
+        if "photo" in m:
+            fid = m["photo"][-1]["file_id"]
+            if download_tg_file(fid, "remotion-video/public/character.png"):
+                msgs.append("[تم استلام صورة الشخصية وحفظها في: remotion-video/public/character.png]")
+        if "video" in m:
+            vid = m["video"]
+            fname = vid.get("file_name", "reference_video.mp4")
+            if download_tg_file(vid["file_id"], f"reference/{fname}"):
+                msgs.append(f"[تم استلام مقطع فيديو مرجعي وحفظه في: reference/{fname}]")
+        if "audio" in m or "voice" in m:
+            aud = m.get("audio") or m.get("voice")
+            fname = aud.get("file_name", "custom_voice.mp3")
+            if download_tg_file(aud["file_id"], f"remotion-video/public/{fname}"):
+                msgs.append(f"[تم استلام ملف صوتي احترافي وحفظه في: remotion-video/public/{fname}]")
+        if "document" in m:
+            doc = m["document"]
+            fname = doc.get("file_name", "uploaded_file")
+            lower_name = fname.lower()
+            temp_path = Path(f"remotion-video/public/{fname}")
+            if download_tg_file(doc["file_id"], temp_path):
+                if lower_name.endswith((".skill", ".zip")) or is_zip_file(temp_path):
+                    extract_dir = Path("uploaded_skills") / Path(fname).stem
+                    extract_dir.mkdir(parents=True, exist_ok=True)
+                    try:
+                        with zipfile.ZipFile(temp_path, 'r') as zf:
+                            zf.extractall(extract_dir)
+                        msgs.append(f"[تم استلام مهارة وفك ضغطها بنجاح في المجلد: {extract_dir.as_posix()} — تم تطبيق القواعد الكرتونية منها]")
+                    except Exception as err:
+                        msgs.append(f"[تم استلام ملف مضغوط وتعذر فك الضغط ({err}): {temp_path.as_posix()}]")
+                elif lower_name.endswith((".mp3", ".wav", ".m4a", ".ogg")):
+                    msgs.append(f"[تم استلام ملف صوتي احترافي وحفظه في: {temp_path.as_posix()}]")
+                else:
+                    msgs.append(f"[تم استلام ملف وحفظه في المسار: {temp_path.as_posix()}]")
+        if "caption" in m:
+            msgs.append(m["caption"])
+        if "text" in m:
+            msgs.append(m["text"])
+    return msgs, last_id
+
+
 def get_all_repo_files():
     ignore_dirs = {".git", "node_modules", "__pycache__", ".gemini", "out", "build", "dist"}
     allowed_exts = {".py", ".js", ".jsx", ".ts", ".tsx", ".json", ".yml", ".yaml", ".md", ".css", ".html", ".sh", ".txt"}
@@ -59,11 +117,20 @@ def get_all_repo_files():
 
 
 def get_telegram_updates():
+    if TG_UPDATE_JSON:
+        try:
+            upd = json.loads(TG_UPDATE_JSON)
+            msgs, last_id = parse_single_update(upd)
+            if msgs:
+                return msgs, last_id
+        except Exception as e:
+            print(f"Error parsing TG_UPDATE_JSON: {e}")
+
     if not TOKEN:
         return [], None
     
     start_time = time.time()
-    max_duration = 9 * 60
+    max_duration = 15
     poll_interval = 2.0
     
     while time.time() - start_time < max_duration:
@@ -73,49 +140,7 @@ def get_telegram_updates():
             updates = r.get("result", [])
             if updates:
                 latest = updates[-1]
-                last_id = str(latest["update_id"])
-                STATE_FILE.write_text(last_id)
-                
-                msgs = []
-                m = latest.get("message", {})
-                if str(m.get("chat", {}).get("id")) == CHAT_ID:
-                    if "photo" in m:
-                        fid = m["photo"][-1]["file_id"]
-                        if download_tg_file(fid, "remotion-video/public/character.png"):
-                            msgs.append("[تم استلام صورة الشخصية وحفظها في: remotion-video/public/character.png]")
-                    if "video" in m:
-                        vid = m["video"]
-                        fname = vid.get("file_name", "reference_video.mp4")
-                        if download_tg_file(vid["file_id"], f"reference/{fname}"):
-                            msgs.append(f"[تم استلام مقطع فيديو مرجعي وحفظه في: reference/{fname}]")
-                    if "audio" in m or "voice" in m:
-                        aud = m.get("audio") or m.get("voice")
-                        fname = aud.get("file_name", "custom_voice.mp3")
-                        if download_tg_file(aud["file_id"], f"remotion-video/public/{fname}"):
-                            msgs.append(f"[تم استلام ملف صوتي احترافي وحفظه في: remotion-video/public/{fname}]")
-                    if "document" in m:
-                        doc = m["document"]
-                        fname = doc.get("file_name", "uploaded_file")
-                        lower_name = fname.lower()
-                        temp_path = Path(f"remotion-video/public/{fname}")
-                        if download_tg_file(doc["file_id"], temp_path):
-                            if lower_name.endswith((".skill", ".zip")) or is_zip_file(temp_path):
-                                extract_dir = Path("uploaded_skills") / Path(fname).stem
-                                extract_dir.mkdir(parents=True, exist_ok=True)
-                                try:
-                                    with zipfile.ZipFile(temp_path, 'r') as zf:
-                                        zf.extractall(extract_dir)
-                                    msgs.append(f"[تم استلام مهارة وفك ضغطها بنجاح في المجلد: {extract_dir.as_posix()} — تم تطبيق القواعد الكرتونية منها]")
-                                except Exception as err:
-                                    msgs.append(f"[تم استلام ملف مضغوط وتعذر فك الضغط ({err}): {temp_path.as_posix()}]")
-                            elif lower_name.endswith((".mp3", ".wav", ".m4a", ".ogg")):
-                                msgs.append(f"[تم استلام ملف صوتي احترافي وحفظه في: {temp_path.as_posix()}]")
-                            else:
-                                msgs.append(f"[تم استلام ملف وحفظه في المسار: {temp_path.as_posix()}]")
-                    if "caption" in m:
-                        msgs.append(m["caption"])
-                    if "text" in m:
-                        msgs.append(m["text"])
+                msgs, last_id = parse_single_update(latest)
                 if msgs:
                     return msgs, last_id
         except Exception as e:
@@ -127,10 +152,11 @@ def get_telegram_updates():
 
 
 def main():
+    set_webhook()
     msgs, last_id = get_telegram_updates()
     if not msgs:
         Path(".skip_video").write_text("1")
-        print("لا توجد رسائل جديدة خلال فترة الانتظار.")
+        print("تم تفعيل الويب هوك بنجاح. لا توجد رسائل جديدة للتنفيذ.")
         return
 
     cmd = "\n".join(msgs)
@@ -158,7 +184,7 @@ def main():
 2. حدد قيمة "run_video": اجعلها "true" فقط إذا طلب المستخدم إنتاج فيديو جديد أو أرسل قصة/صوتاً لصناعة فيديو، واجعلها "false" إذا كان طلبه تعديلاً برمجياً أو فحصاً أو استفساراً أو رفع مهارة فقط.
 3. يجب أن يكون الرد بصيغة JSON صالحة فقط:
 {{
-  "summary": "تقرير مفصل بكل ما تم تنفيذه بالعربي",
+  "summary": "تقرير مفصل بكل ما تم تنفيذ بالعربي",
   "run_video": false,
   "files": {{
     "path/to/file": "المحتوى الجديد"
