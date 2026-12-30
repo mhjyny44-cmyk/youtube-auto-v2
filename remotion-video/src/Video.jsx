@@ -33,7 +33,7 @@ export const TopProgressBar = ({totalFrames}) => {
   );
 };
 
-/* محرك رسم الشخصية الكرتونية بتعابير الوجه وحبر الكرتون من Yalla-Story */
+/* محرك رسم الشخصية الكرتونية بتعابير الوجه وحبر الكرتون وقواعد Yalla-Story المدمجة */
 export const CartoonCharacter = ({
   expression = 'happy',
   pose = 'explain',
@@ -46,7 +46,6 @@ export const CartoonCharacter = ({
   const blink = (frame % 75) > 71;
   const talk = Math.abs(Math.sin(frame * 0.45));
 
-  // ألوان البشرة والتظليل الكرتوني
   const skinBase = '#efbd90';
   const skinShadow = '#d4966a';
   const skinHighlight = '#fbd9b4';
@@ -78,7 +77,6 @@ export const CartoonCharacter = ({
         </linearGradient>
       </defs>
 
-      {/* تأثيرات التفكير أو الترقب من المهارة */}
       {expression === 'thinking' && (
         <g transform="translate(210, 30)">
           <circle cx="-20" cy="40" r="6" fill="#fff" stroke={INK} strokeWidth="3" />
@@ -88,10 +86,8 @@ export const CartoonCharacter = ({
         </g>
       )}
 
-      {/* الجسم والملابس */}
       <g id="body">
         {costume === 'thobe' ? (
-          /* ثوب عربي أنيق */
           <g>
             <path
               d="M 85 190 Q 70 230 55 350 L 225 350 Q 210 230 195 190 Z"
@@ -100,14 +96,12 @@ export const CartoonCharacter = ({
               strokeWidth="6"
               strokeLinejoin="round"
             />
-            {/* ياقة الثوب والأزرار */}
             <rect x="130" y="190" width="20" height="75" rx="4" fill="#f8fafc" stroke={INK} strokeWidth="3" />
             <circle cx="140" cy="205" r="2.5" fill="#64748b" />
             <circle cx="140" cy="225" r="2.5" fill="#64748b" />
             <circle cx="140" cy="245" r="2.5" fill="#64748b" />
           </g>
         ) : (
-          /* هودي كرتوني عصري */
           <g>
             <path
               d="M 85 190 Q 75 220 70 340 L 210 340 Q 205 220 195 190 Z"
@@ -116,7 +110,6 @@ export const CartoonCharacter = ({
               strokeWidth="6"
               strokeLinejoin="round"
             />
-            {/* جيب الكنغر وخيوط الهودي */}
             <path d="M 100 270 Q 140 280 180 270 L 175 320 L 105 320 Z" fill="#1d4ed8" stroke={INK} strokeWidth="4" />
             <path d="M 125 195 Q 120 220 125 240" stroke="#e2e8f0" strokeWidth="4" strokeLinecap="round" />
             <path d="M 155 195 Q 160 220 155 240" stroke="#e2e8f0" strokeWidth="4" strokeLinecap="round" />
@@ -124,17 +117,13 @@ export const CartoonCharacter = ({
         )}
       </g>
 
-      {/* الأطراف والأيدي حسب الوضعية */}
       <g id="arms">
         {pose === 'point' ? (
           <g>
-            {/* ذراع تشير لليسار أو اليمين */}
             <path d="M 75 200 Q 40 180 15 150" stroke={costume === 'thobe' ? '#e2e8f0' : '#1e3a8a'} strokeWidth="26" strokeLinecap="round" />
             <path d="M 75 200 Q 40 180 15 150" stroke={INK} strokeWidth="6" fill="none" />
-            {/* الكف المشير */}
             <circle cx="10" cy="145" r="16" fill="url(#skinGrad)" stroke={INK} strokeWidth="5" />
             <line x1="10" y1="145" x2="-14" y2="135" stroke={INK} strokeWidth="6" strokeLinecap="round" />
-            {/* اليد الأخرى مستريحة */}
             <path d="M 205 200 Q 225 240 220 280" stroke={costume === 'thobe' ? '#e2e8f0' : '#1e3a8a'} strokeWidth="24" strokeLinecap="round" />
             <circle cx="220" cy="285" r="14" fill="url(#skinGrad)" stroke={INK} strokeWidth="5" />
           </g>
@@ -153,7 +142,6 @@ export const CartoonCharacter = ({
             <circle cx="70" cy="285" r="14" fill="url(#skinGrad)" stroke={INK} strokeWidth="5" />
           </g>
         ) : (
-          /* الوضعية التوضيحية الافتراضية (explain) */
           <g>
             <path d="M 80 200 Q 45 220 40 190" stroke={costume === 'thobe' ? '#e2e8f0' : '#1e3a8a'} strokeWidth="24" strokeLinecap="round" />
             <circle cx="38" cy="185" r="15" fill="url(#skinGrad)" stroke={INK} strokeWidth="5" />
@@ -163,25 +151,17 @@ export const CartoonCharacter = ({
         )}
       </g>
 
-      {/* الرقبة */}
       <rect x="126" y="165" width="28" height="30" rx="6" fill="url(#skinGrad)" stroke={INK} strokeWidth="5" />
-
-      {/* الرأس الدائري الكرتوني */}
       <circle cx="140" cy="110" r="62" fill="url(#skinGrad)" stroke={INK} strokeWidth="6" />
-
-      {/* الشعر الكرتوني العصري */}
       <path
         d="M 80 110 Q 75 55 125 45 Q 155 35 190 55 Q 205 75 202 110 Q 185 85 160 85 Q 130 85 110 95 Q 90 98 80 110 Z"
         fill="#1e1b4b"
         stroke={INK}
         strokeWidth="5"
       />
-
-      {/* الأذنان */}
       <circle cx="78" cy="116" r="12" fill="url(#skinGrad)" stroke={INK} strokeWidth="5" />
       <circle cx="202" cy="116" r="12" fill="url(#skinGrad)" stroke={INK} strokeWidth="5" />
 
-      {/* الحواجب التعبيرية الكرتونية */}
       <g id="eyebrows">
         {expression === 'angry' ? (
           <>
@@ -204,7 +184,6 @@ export const CartoonCharacter = ({
             <line x1="150" y1="82" x2="180" y2="76" stroke={INK} strokeWidth="6" strokeLinecap="round" />
           </>
         ) : (
-          /* حواجب واثقة/مبتسمة */
           <>
             <path d="M 102 88 Q 116 80 130 88" stroke={INK} strokeWidth="6" fill="none" strokeLinecap="round" />
             <path d="M 150 88 Q 164 80 178 88" stroke={INK} strokeWidth="6" fill="none" strokeLinecap="round" />
@@ -212,7 +191,6 @@ export const CartoonCharacter = ({
         )}
       </g>
 
-      {/* العيون وبؤبؤ العين مع الرمش الكرتوني */}
       <g id="eyes">
         {blink ? (
           <>
@@ -230,7 +208,6 @@ export const CartoonCharacter = ({
           </>
         ) : (
           <>
-            {/* عيون كرتونية حية مع بريق النور */}
             <ellipse cx="116" cy="112" rx="11" ry="13" fill="#ffffff" stroke={INK} strokeWidth="4" />
             <ellipse cx="164" cy="112" rx="11" ry="13" fill="#ffffff" stroke={INK} strokeWidth="4" />
             <circle cx="117" cy="112" r="7" fill="#0f172a" />
@@ -241,7 +218,6 @@ export const CartoonCharacter = ({
         )}
       </g>
 
-      {/* الخدود الموردة (Blush) */}
       {(expression === 'happy' || expression === 'confident' || expression === 'smile') && (
         <g opacity="0.55">
           <ellipse cx="100" cy="126" rx="10" ry="5" fill="#f43f5e" />
@@ -249,15 +225,12 @@ export const CartoonCharacter = ({
         </g>
       )}
 
-      {/* قطرة العرق في حالة الخوف أو الصدمة */}
       {(expression === 'scared' || expression === 'shocked') && (
         <path d="M 195 90 Q 202 105 195 110 Q 188 105 195 90" fill="#38bdf8" stroke={INK} strokeWidth="2" />
       )}
 
-      {/* الأنف الكرتوني */}
       <path d="M 137 118 Q 140 124 144 122" stroke={INK} strokeWidth="3.5" fill="none" strokeLinecap="round" />
 
-      {/* الفم المتحرك والمتزامن مع المشهد */}
       <g id="mouth">
         {expression === 'shocked' ? (
           <ellipse cx="140" cy="148" rx="12" ry="18" fill="#7f1d1d" stroke={INK} strokeWidth="4" />
@@ -266,13 +239,11 @@ export const CartoonCharacter = ({
         ) : expression === 'smirk' || expression === 'sly' ? (
           <path d="M 128 146 Q 142 144 158 138" stroke={INK} strokeWidth="5" fill="none" strokeLinecap="round" />
         ) : talk > 0.3 ? (
-          /* فم يتحدث مفتوح */
           <g>
             <path d="M 124 142 Q 140 160 156 142 Z" fill="#991b1b" stroke={INK} strokeWidth="4" />
             <path d="M 128 143 Q 140 148 152 143" fill="#ffffff" />
           </g>
         ) : (
-          /* ابتسامة كرتونية واثقة */
           <path d="M 124 142 Q 140 156 156 142" stroke={INK} strokeWidth="5" fill="none" strokeLinecap="round" />
         )}
       </g>
@@ -280,16 +251,13 @@ export const CartoonCharacter = ({
   );
 };
 
-/* بيئات الكوميك والكرتون المستوحاة من Yalla-Story بالكود النظيف */
 const Background = ({type = 'comic'}) => {
   switch (type) {
     case 'majlis':
       return (
         <div style={{position: 'absolute', inset: 0, background: 'radial-gradient(circle at 50% 30%, #7c2d12 0%, #290806 100%)'}}>
-          {/* تفاصيل المجلس الكرتوني العربي: الجدران والجلسة */}
           <div style={{position: 'absolute', bottom: 0, left: 0, right: 0, height: '42%', background: '#991b1b', borderTop: '8px solid #f59e0b'}}>
             <div style={{position: 'absolute', top: 0, left: 0, right: 0, height: 16, background: '#b45309'}} />
-            {/* وسائد الجلسة العربية */}
             <div style={{position: 'absolute', bottom: 20, left: '10%', right: '10%', height: '55%', background: '#7f1d1d', borderRadius: 18, border: '4px solid #fef08a', boxShadow: 'inset 0 0 20px rgba(0,0,0,0.5)'}} />
           </div>
         </div>
@@ -297,7 +265,6 @@ const Background = ({type = 'comic'}) => {
     case 'school':
       return (
         <div style={{position: 'absolute', inset: 0, background: 'radial-gradient(circle at 50% 40%, #1e293b 0%, #0f172a 100%)'}}>
-          {/* السبورة الخضراء الكرتونية الكبيرة */}
           <div style={{
             position: 'absolute', top: '15%', left: '10%', right: '10%', height: '45%',
             background: 'linear-gradient(180deg, #164e63 0%, #0e7490 100%)',
@@ -313,7 +280,6 @@ const Background = ({type = 'comic'}) => {
     case 'street':
       return (
         <div style={{position: 'absolute', inset: 0, background: 'radial-gradient(circle at 50% 25%, #f59e0b 0%, #78350f 70%, #1c1917 100%)'}}>
-          {/* مظلات السوق التراثي والشارع */}
           <div style={{position: 'absolute', top: '18%', left: 0, right: 0, height: '14%', background: 'repeating-linear-gradient(90deg, #ef4444 0px, #ef4444 40px, #f8fafc 40px, #f8fafc 80px)', borderBottom: '6px solid #2a1430', boxShadow: '0 10px 20px rgba(0,0,0,0.4)'}} />
           <div style={{position: 'absolute', bottom: 0, left: 0, right: 0, height: '38%', background: '#292524', borderTop: '8px dashed #f59e0b'}} />
         </div>
@@ -335,7 +301,6 @@ const Background = ({type = 'comic'}) => {
     case 'sky':
       return (
         <div style={{position: 'absolute', inset: 0, background: 'radial-gradient(circle at 50% 15%, #38bdf8 0%, #0284c7 50%, #0f172a 100%)'}}>
-          {/* غيوم كرتونية ناصعة */}
           <div style={{position: 'absolute', top: '20%', left: '10%', width: 140, height: 45, background: 'rgba(255,255,255,0.7)', borderRadius: 25}} />
           <div style={{position: 'absolute', top: '28%', right: '12%', width: 180, height: 55, background: 'rgba(255,255,255,0.65)', borderRadius: 30}} />
         </div>
@@ -355,7 +320,6 @@ const Background = ({type = 'comic'}) => {
   }
 };
 
-/* طبقة الراوي العربي الذكي (أبو ثوب) - تظهر 2 إلى 3 ثوانٍ فقط ثم تتلاشى بسلاسة */
 const CharacterLayer = ({sc, frame, fps}) => {
   if (!sc.show_character) return null;
   const intro = spring({frame, fps, config: {damping: 12, stiffness: 120}});
@@ -404,7 +368,6 @@ export const SceneView = ({sc, index, tall}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
 
-  // حركة كاميرا حية وسلسة مستمرة طوال المشهد لمنع الرتابة
   const scale = interpolate(frame, [0, sc.frames || 90], [1.0, 1.08], {
     extrapolateRight: 'clamp',
   });
@@ -418,7 +381,6 @@ export const SceneView = ({sc, index, tall}) => {
       {sc.audio && (
         <Audio src={staticFile(sc.audio)} />
       )}
-      {/* طبقة الخلفية مع التكبير الديناميكي للكاميرا */}
       <div
         style={{
           position: 'absolute',
@@ -430,7 +392,6 @@ export const SceneView = ({sc, index, tall}) => {
         <Background type={sc.background_type} />
       </div>
 
-      {/* محرك الشخصية الكرتونية 2D المعبرة في مركز المشهد */}
       <div
         style={{
           position: 'absolute',
@@ -449,10 +410,8 @@ export const SceneView = ({sc, index, tall}) => {
         />
       </div>
 
-      {/* الراوي أبو ثوب يظهر لفترة قصيرة محددة */}
       <CharacterLayer sc={sc} frame={frame} fps={fps} />
 
-      {/* شريط الكابشن المضيء بالتيبوغرافيا العربية النقية */}
       <div
         style={{
           position: 'absolute',
