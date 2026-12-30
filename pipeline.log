@@ -1,0 +1,6 @@
+[main 9ddd575] Bot Agent Update
+ 2 files changed, 1 insertion(+), 5 deletions(-)
+To https://github.com/mhjyny44-cmyk/youtube-auto-v2
+ + 6f9b09c...9ddd575 main -> main (forced update)
+Polling error: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+Trying model: gemini-3.8-flash

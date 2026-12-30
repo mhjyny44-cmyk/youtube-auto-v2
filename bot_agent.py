@@ -18,19 +18,25 @@ BASE = "https://" + "api.telegram.org" + "/bot" + TOKEN
 def send_tg(text):
     if TOKEN and CHAT_ID:
         for i in range(0, len(text), 4000):
-            requests.post(f"{BASE}/sendMessage", data={"chat_id": CHAT_ID, "text": text[i:i+4000]})
+            try:
+                requests.post(f"{BASE}/sendMessage", data={"chat_id": CHAT_ID, "text": text[i:i+4000]})
+            except Exception as e:
+                print(f"Telegram send error: {e}")
 
 
 def download_tg_file(file_id, save_path):
-    info = requests.get(f"{BASE}/getFile", params={"file_id": file_id}).json()
-    file_path = info.get("result", {}).get("file_path")
-    if file_path:
-        url = "https://" + "api.telegram.org" + "/file/bot" + TOKEN + "/" + file_path
-        data = requests.get(url).content
-        p = Path(save_path)
-        p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_bytes(data)
-        return True
+    try:
+        info = requests.get(f"{BASE}/getFile", params={"file_id": file_id}, timeout=10).json()
+        file_path = info.get("result", {}).get("file_path")
+        if file_path:
+            url = "https://" + "api.telegram.org" + "/file/bot" + TOKEN + "/" + file_path
+            data = requests.get(url, timeout=30).content
+            p = Path(save_path)
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_bytes(data)
+            return True
+    except Exception as e:
+        print(f"Download file error: {e}")
     return False
 
 
@@ -166,10 +172,17 @@ def main():
   "delete_files": []
 }}"""
 
-    available = [m.name.replace("models/", "") for m in client.models.list() if "gemini" in m.name and ("flash" in m.name or "pro" in m.name) and "2.5" not in m.name]
-    candidates = [m for m in reversed(available) if "flash" in m and "lite" not in m] + [m for m in reversed(available) if "lite" in m] + list(reversed(available))
+    candidates = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash", "gemini-1.5-pro"]
+    try:
+        listed = [m.name.replace("models/", "") for m in client.models.list() if "gemini" in m.name and ("flash" in m.name or "pro" in m.name)]
+        for item in listed:
+            if item not in candidates:
+                candidates.append(item)
+    except Exception as err:
+        print(f"List models error: {err}")
+
     resp = None
-    for m_name in dict.fromkeys(candidates):
+    for m_name in candidates:
         try:
             print(f"Trying model: {m_name}")
             resp = client.models.generate_content(

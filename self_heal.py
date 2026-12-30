@@ -71,11 +71,19 @@ def main():
   }}
 }}"""
 
-    available = [m.name.replace("models/", "") for m in client.models.list() if "gemini" in m.name and ("flash" in m.name or "pro" in m.name) and "2.5" not in m.name]
-    candidates = [m for m in reversed(available) if "flash" in m and "lite" not in m] + [m for m in reversed(available) if "lite" in m] + list(reversed(available))
+    candidates = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash", "gemini-1.5-pro"]
+    try:
+        listed = [m.name.replace("models/", "") for m in client.models.list() if "gemini" in m.name and ("flash" in m.name or "pro" in m.name)]
+        for item in listed:
+            if item not in candidates:
+                candidates.append(item)
+    except Exception as err:
+        print(f"List models error: {err}")
+
     resp = None
-    for m_name in dict.fromkeys(candidates):
+    for m_name in candidates:
         try:
+            print(f"Trying model: {m_name}")
             resp = client.models.generate_content(
                 model=m_name,
                 contents=prompt,
