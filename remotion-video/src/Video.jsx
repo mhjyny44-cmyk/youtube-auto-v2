@@ -23,6 +23,68 @@ const stripDiacritics = (txt) => (txt || '').replace(/[\u064B-\u0652\u0670\u06D6
 ========================================================= */
 const SvgBackground = ({type, progress, index}) => {
   switch (type) {
+    case 'dawn': {
+      const lightMove = interpolate(progress, [0, 1], [-20, 20], clamp);
+      return (
+        <AbsoluteFill style={{background: 'linear-gradient(180deg, #090d16 0%, #1e1b4b 45%, #7c2d12 85%, #b45309 100%)'}}>
+          <svg width="100%" height="100%" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice">
+            {/* هلال الفجر */}
+            <path d="M820,240 A60,60 0 1,0 870,330 A48,48 0 1,1 820,240 Z" fill="#fef08a" opacity="0.9" />
+            <circle cx="840" cy="285" r="80" fill="#fde047" opacity="0.15" />
+            {/* نجوم الفجر الخافتة */}
+            {[...Array(12)].map((_, i) => (
+              <circle key={i} cx={(i * 97 + 50) % 1000} cy={(i * 63 + 120) % 500} r={i % 2 === 0 ? 3 : 2} fill="#fff" opacity={0.6 + (i % 4) * 0.1} />
+            ))}
+            {/* ظلال مباني الحارة وسكون الفجر */}
+            <rect x="0" y="580" width="280" height="800" fill="#0f172a" stroke="#020617" strokeWidth="8" />
+            <rect x="250" y="460" width="320" height="920" fill="#1e293b" stroke="#020617" strokeWidth="8" />
+            <rect x="540" y="540" width="290" height="840" fill="#0f172a" stroke="#020617" strokeWidth="8" />
+            <rect x="800" y="500" width="280" height="880" fill="#1e293b" stroke="#020617" strokeWidth="8" />
+            {/* نوافذ صفراء مضيئة خافتة */}
+            <rect x="310" y="520" width="55" height="65" rx="6" fill="#fef08a" opacity="0.75" />
+            <rect x="610" y="620" width="50" height="60" rx="6" fill="#fef08a" opacity="0.6" />
+            {/* عمود إنارة الشارع الخافت */}
+            <g transform={`translate(${160 + lightMove}, 0)`}>
+              <line x1="160" y1="850" x2="160" y2="1300" stroke="#334155" strokeWidth="14" strokeLinecap="round" />
+              <path d="M120,850 Q160,820 200,850" fill="none" stroke="#334155" strokeWidth="14" strokeLinecap="round" />
+              <polygon points="130,850 190,850 210,875 110,875" fill="#cbd5e1" />
+              <circle cx="160" cy="885" r="22" fill="#fef08a" />
+              <polygon points="160,890 30,1400 290,1400" fill="rgba(254, 240, 138, 0.18)" />
+            </g>
+            {/* أرضية الشارع والرصيف */}
+            <rect x="0" y="1320" width="1080" height="100" fill="#334155" stroke="#0f172a" strokeWidth="8" />
+            <rect x="0" y="1420" width="1080" height="500" fill="#1e293b" />
+          </svg>
+        </AbsoluteFill>
+      );
+    }
+    case 'alley': {
+      return (
+        <AbsoluteFill style={{background: 'linear-gradient(180deg, #111827 0%, #1f2937 60%, #374151 100%)'}}>
+          <svg width="100%" height="100%" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice">
+            {/* جدار الزقاق الحجري */}
+            {[...Array(14)].map((_, r) => (
+              <g key={r}>
+                {[...Array(6)].map((_, c) => (
+                  <rect key={c} x={c * 200 + (r % 2 === 0 ? 0 : -100)} y={r * 110 + 200} width="190" height="95" rx="8" fill={r % 3 === 0 ? "#1f2937" : "#111827"} stroke="#030712" strokeWidth="6" />
+                ))}
+              </g>
+            ))}
+            {/* صندوق القمامة وبرميل الحارة المشهور */}
+            <rect x="720" y="1100" width="280" height="360" rx="16" fill="#475569" stroke="#0f172a" strokeWidth="10" />
+            <line x1="720" y1="1180" x2="1000" y2="1180" stroke="#0f172a" strokeWidth="8" />
+            <line x1="720" y1="1270" x2="1000" y2="1270" stroke="#0f172a" strokeWidth="8" />
+            <rect x="700" y="1080" width="320" height="35" rx="10" fill="#64748b" stroke="#0f172a" strokeWidth="8" />
+            {/* مصباح جداري يلقي ظلالاً درامية */}
+            <circle cx="240" cy="650" r="26" fill="#f59e0b" />
+            <circle cx="240" cy="650" r="55" fill="rgba(245, 158, 11, 0.25)" />
+            <rect x="200" y="610" width="80" height="40" rx="8" fill="#0f172a" />
+            <line x1="240" y1="650" x2="180" y2="750" stroke="#0f172a" strokeWidth="8" strokeLinecap="round" />
+            <rect x="0" y="1450" width="1080" height="470" fill="#0f172a" />
+          </svg>
+        </AbsoluteFill>
+      );
+    }
     case 'street': {
       const carX = interpolate(progress, [0, 1], [-250, 1250], clamp);
       return (
@@ -35,12 +97,6 @@ const SvgBackground = ({type, progress, index}) => {
             <rect x="490" y="520" width="190" height="630" fill="#f8fafc" stroke="#1e293b" strokeWidth="8" />
             <rect x="700" y="440" width="220" height="710" fill="#cbd5e1" stroke="#1e293b" strokeWidth="8" />
             <rect x="935" y="500" width="135" height="650" fill="#94a3b8" stroke="#1e293b" strokeWidth="8" />
-            {[...Array(6)].map((_, i) => (
-              <g key={i}>
-                <rect x="265" y="450" width="45" height="55" rx="6" fill="#fef08a" stroke="#1e293b" strokeWidth="4" transform={`translate(0, ${i * 90})`} />
-                <rect x="350" y="450" width="45" height="55" rx="6" fill="#fef08a" stroke="#1e293b" strokeWidth="4" transform={`translate(0, ${i * 90})`} />
-              </g>
-            ))}
             <rect x="0" y="1150" width="1080" height="120" fill="#e2e8f0" stroke="#1e293b" strokeWidth="8" />
             <rect x="0" y="1270" width="1080" height="650" fill="#334155" />
             {[...Array(6)].map((_, i) => (
@@ -56,65 +112,7 @@ const SvgBackground = ({type, progress, index}) => {
         </AbsoluteFill>
       );
     }
-    case 'office': {
-      return (
-        <AbsoluteFill style={{background: 'linear-gradient(180deg, #fef3c7 0%, #fed7aa 60%, #fdba74 100%)'}}>
-          <svg width="100%" height="100%" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice">
-            <rect x="160" y="280" width="400" height="460" rx="16" fill="#93c5fd" stroke="#1e293b" strokeWidth="8" />
-            <line x1="360" y1="280" x2="360" y2="740" stroke="#1e293b" strokeWidth="7" />
-            <line x1="160" y1="510" x2="560" y2="510" stroke="#1e293b" strokeWidth="7" />
-            <circle cx="470" cy="390" r="42" fill="#fef08a" />
-            <rect x="630" y="310" width="330" height="380" rx="14" fill="#d97706" stroke="#1e293b" strokeWidth="8" />
-            <rect x="0" y="1100" width="1080" height="40" fill="#78350f" stroke="#1e293b" strokeWidth="7" />
-            <rect x="0" y="1140" width="1080" height="780" fill="#b45309" />
-            <rect x="110" y="1200" width="860" height="180" rx="20" fill="#d97706" stroke="#1e293b" strokeWidth="8" />
-            <rect x="435" y="1130" width="190" height="115" rx="10" fill="#0284c7" stroke="#1e293b" strokeWidth="7" />
-          </svg>
-        </AbsoluteFill>
-      );
-    }
-    case 'jail': {
-      return (
-        <AbsoluteFill style={{background: 'linear-gradient(180deg, #1e293b 0%, #0f172a 100%)'}}>
-          <svg width="100%" height="100%" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice">
-            {[...Array(16)].map((_, r) => (
-              <g key={r}>
-                {[...Array(6)].map((_, c) => (
-                  <rect key={c} x={c * 190 + (r % 2 === 0 ? 0 : -90)} y={r * 120} width="175" height="105" rx="10" fill="#334155" stroke="#0f172a" strokeWidth="6" />
-                ))}
-              </g>
-            ))}
-            <polygon points="540,100 120,1800 960,1800" fill="rgba(254, 240, 138, 0.16)" />
-            {[...Array(7)].map((_, i) => (
-              <rect key={i} x={80 + i * 150} y="0" width="28" height="1920" fill="#94a3b8" stroke="#020617" strokeWidth="7" />
-            ))}
-          </svg>
-        </AbsoluteFill>
-      );
-    }
-    case 'map': {
-      const planeX = interpolate(progress, [0, 1], [150, 850], clamp);
-      const planeY = interpolate(progress, [0, 1], [900, 480], clamp);
-      return (
-        <AbsoluteFill style={{background: 'linear-gradient(180deg, #dbeafe 0%, #bfdbfe 50%, #93c5fd 100%)'}}>
-          <svg width="100%" height="100%" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice">
-            {[...Array(9)].map((_, i) => (
-              <line key={`v-${i}`} x1={i * 130 + 20} y1="0" x2={i * 130 + 20} y2="1920" stroke="#60a5fa" strokeWidth="2" strokeDasharray="8 8" />
-            ))}
-            <path d="M80,300 Q200,260 320,380 T260,700 Q150,850 80,650 Z" fill="#86efac" stroke="#16a34a" strokeWidth="7" />
-            <path d="M620,400 Q880,320 950,560 T780,950 Q600,820 620,400 Z" fill="#bbf7d0" stroke="#16a34a" strokeWidth="7" />
-            <path d="M240,1150 Q480,800 820,520" fill="none" stroke="#ef4444" strokeWidth="8" strokeDasharray="20 16" />
-            <circle cx="240" cy="1150" r="22" fill="#ef4444" stroke="#fff" strokeWidth="5" />
-            <circle cx="820" cy="520" r="22" fill="#22c55e" stroke="#fff" strokeWidth="5" />
-            <g transform={`translate(${planeX}, ${planeY}) rotate(-25)`}>
-              <polygon points="0,-35 45,35 0,20 -45,35" fill="#f59e0b" stroke="#000" strokeWidth="6" />
-            </g>
-          </svg>
-        </AbsoluteFill>
-      );
-    }
-    case 'vault':
-    case 'courtroom': {
+    case 'vault': {
       return (
         <AbsoluteFill style={{background: 'linear-gradient(180deg, #1e1b4b 0%, #312e81 60%, #4338ca 100%)'}}>
           <svg width="100%" height="100%" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice">
@@ -124,22 +122,6 @@ const SvgBackground = ({type, progress, index}) => {
             {[...Array(8)].map((_, i) => (
               <line key={i} x1="540" y1="750" x2={540 + 200 * Math.cos(i * Math.PI / 4)} y2={750 + 200 * Math.sin(i * Math.PI / 4)} stroke="#e2e8f0" strokeWidth="10" strokeLinecap="round" />
             ))}
-          </svg>
-        </AbsoluteFill>
-      );
-    }
-    case 'sky': {
-      const cloudShift = interpolate(progress, [0, 1], [-80, 80], clamp);
-      return (
-        <AbsoluteFill style={{background: 'linear-gradient(180deg, #38bdf8 0%, #7dd3fc 60%, #bae6fd 100%)'}}>
-          <svg width="100%" height="100%" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice">
-            <circle cx="240" cy="300" r="90" fill="#facc15" stroke="#ca8a04" strokeWidth="8" />
-            <g transform={`translate(${150 + cloudShift}, 450)`}>
-              <ellipse cx="100" cy="60" rx="90" ry="50" fill="#ffffff" stroke="#0284c7" strokeWidth="6" />
-              <ellipse cx="170" cy="45" rx="70" ry="55" fill="#ffffff" stroke="#0284c7" strokeWidth="6" />
-            </g>
-            <circle cx="200" cy="1980" r="700" fill="#4ade80" stroke="#15803d" strokeWidth="8" />
-            <circle cx="900" cy="1960" r="650" fill="#22c55e" stroke="#15803d" strokeWidth="8" />
           </svg>
         </AbsoluteFill>
       );
@@ -175,6 +157,47 @@ const StickerProp = ({prop, progress}) => {
 
   const renderIcon = () => {
     switch (prop) {
+      case 'cat':
+        return (
+          <g>
+            {/* رأس القطة مع أذنين حادتين وشارب */}
+            <circle cx="100" cy="110" r="55" fill="#f97316" stroke="#000" strokeWidth="7" />
+            <polygon points="55,80 40,30 85,65" fill="#ea580c" stroke="#000" strokeWidth="7" strokeLinejoin="round" />
+            <polygon points="145,80 160,30 115,65" fill="#ea580c" stroke="#000" strokeWidth="7" strokeLinejoin="round" />
+            {/* عيون خضراء متوهجة وذكية */}
+            <ellipse cx="80" cy="105" rx="14" ry="18" fill="#4ade80" stroke="#000" strokeWidth="4" />
+            <ellipse cx="120" cy="105" rx="14" ry="18" fill="#4ade80" stroke="#000" strokeWidth="4" />
+            <ellipse cx="80" cy="105" rx="4" ry="14" fill="#000" />
+            <ellipse cx="120" cy="105" rx="4" ry="14" fill="#000" />
+            {/* أنف وفم وشارب القط */}
+            <polygon points="95,122 105,122 100,128" fill="#fb7185" />
+            <path d="M92,132 Q100,138 108,132" fill="none" stroke="#000" strokeWidth="4" strokeLinecap="round" />
+            <line x1="50" y1="120" x2="15" y2="115" stroke="#000" strokeWidth="4" strokeLinecap="round" />
+            <line x1="50" y1="128" x2="18" y2="132" stroke="#000" strokeWidth="4" strokeLinecap="round" />
+            <line x1="150" y1="120" x2="185" y2="115" stroke="#000" strokeWidth="4" strokeLinecap="round" />
+            <line x1="150" y1="128" x2="182" y2="132" stroke="#000" strokeWidth="4" strokeLinecap="round" />
+          </g>
+        );
+      case 'glowing_eyes':
+        return (
+          <g>
+            <rect x="10" y="40" width="180" height="120" rx="24" fill="#090d16" stroke="#38bdf8" strokeWidth="6" />
+            <ellipse cx="65" cy="100" rx="24" ry="30" fill="#facc15" />
+            <ellipse cx="135" cy="100" rx="24" ry="30" fill="#facc15" />
+            <ellipse cx="65" cy="100" rx="6" ry="24" fill="#020617" />
+            <ellipse cx="135" cy="100" rx="6" ry="24" fill="#020617" />
+            <circle cx="58" cy="90" r="5" fill="#ffffff" />
+            <circle cx="128" cy="90" r="5" fill="#ffffff" />
+          </g>
+        );
+      case 'crescent_moon':
+        return (
+          <g>
+            <circle cx="100" cy="100" r="70" fill="#fef08a" stroke="#ca8a04" strokeWidth="6" />
+            <circle cx="130" cy="90" r="65" fill="#1e1b4b" />
+            <polygon points="55,60 60,75 75,75 62,85 67,100 55,90 43,100 48,85 35,75 50,75" fill="#fde047" />
+          </g>
+        );
       case 'money_stack':
         return (
           <g>
@@ -183,16 +206,6 @@ const StickerProp = ({prop, progress}) => {
             <rect x="5" y="25" width="170" height="95" rx="14" fill="#4ade80" stroke="#14532d" strokeWidth="7" />
             <circle cx="90" cy="72" r="24" fill="#fef08a" stroke="#14532d" strokeWidth="5" />
             <text x="90" y="82" fontSize="32" fontWeight="900" fill="#14532d" textAnchor="middle">$</text>
-          </g>
-        );
-      case 'police_car':
-        return (
-          <g>
-            <rect x="10" y="45" width="190" height="75" rx="18" fill="#1e293b" stroke="#000" strokeWidth="7" />
-            <polygon points="45,45 75,10 155,10 180,45" fill="#f8fafc" stroke="#000" strokeWidth="7" />
-            <circle cx="55" cy="120" r="25" fill="#020617" stroke="#cbd5e1" strokeWidth="6" />
-            <circle cx="155" cy="120" r="25" fill="#020617" stroke="#cbd5e1" strokeWidth="6" />
-            <text x="105" y="90" fontSize="26" fontWeight="900" fill="#ef4444" textAnchor="middle">POLICE</text>
           </g>
         );
       case 'lock':
@@ -204,12 +217,12 @@ const StickerProp = ({prop, progress}) => {
             <rect x="81" y="120" width="8" height="24" fill="#78350f" />
           </g>
         );
-      case 'red_x':
+      case 'clock':
         return (
           <g>
-            <circle cx="90" cy="90" r="75" fill="#ef4444" stroke="#991b1b" strokeWidth="8" />
-            <line x1="55" y1="55" x2="125" y2="125" stroke="#ffffff" strokeWidth="16" strokeLinecap="round" />
-            <line x1="125" y1="55" x2="55" y2="125" stroke="#ffffff" strokeWidth="16" strokeLinecap="round" />
+            <circle cx="90" cy="90" r="70" fill="#f8fafc" stroke="#0f172a" strokeWidth="9" />
+            <polyline points="90,45 90,90 125,90" fill="none" stroke="#ef4444" strokeWidth="8" strokeLinecap="round" />
+            <circle cx="90" cy="90" r="8" fill="#0f172a" />
           </g>
         );
       case 'green_check':
@@ -219,15 +232,8 @@ const StickerProp = ({prop, progress}) => {
             <polyline points="45,95 75,125 135,55" fill="none" stroke="#ffffff" strokeWidth="16" strokeLinecap="round" strokeLinejoin="round" />
           </g>
         );
-      case 'clock':
-        return (
-          <g>
-            <circle cx="90" cy="90" r="70" fill="#f8fafc" stroke="#0f172a" strokeWidth="9" />
-            <polyline points="90,45 90,90 125,90" fill="none" stroke="#ef4444" strokeWidth="8" strokeLinecap="round" />
-            <circle cx="90" cy="90" r="8" fill="#0f172a" />
-          </g>
-        );
       case 'phone':
+      default:
         return (
           <g>
             <rect x="45" y="20" width="95" height="160" rx="18" fill="#1e293b" stroke="#0f172a" strokeWidth="7" />
@@ -235,22 +241,6 @@ const StickerProp = ({prop, progress}) => {
             <circle cx="92" cy="168" r="6" fill="#94a3b8" />
             <circle cx="92" cy="75" r="16" fill="#ef4444" />
             <text x="92" y="81" fontSize="18" fontWeight="900" fill="#fff" textAnchor="middle">!</text>
-          </g>
-        );
-      case 'hammer':
-        return (
-          <g>
-            <rect x="60" y="30" width="80" height="45" rx="8" fill="#78350f" stroke="#000" strokeWidth="6" />
-            <line x1="100" y1="75" x2="100" y2="160" stroke="#d97706" strokeWidth="14" strokeLinecap="round" />
-          </g>
-        );
-      case 'airplane':
-      default:
-        return (
-          <g>
-            <ellipse cx="100" cy="90" rx="80" ry="32" fill="#f8fafc" stroke="#0284c7" strokeWidth="7" />
-            <polygon points="80,60 130,20 110,60" fill="#0284c7" stroke="#0369a1" strokeWidth="4" />
-            <polygon points="50,90 10,60 25,90" fill="#38bdf8" stroke="#0284c7" strokeWidth="4" />
           </g>
         );
     }
@@ -278,93 +268,7 @@ const StickerProp = ({prop, progress}) => {
 };
 
 /* =========================================================
-   3. عنصر الأدلة والوثائق من يلا ستوري (Evidence Feature)
-========================================================= */
-const EvidenceOverlay = ({evidence, tall}) => {
-  const f = useCurrentFrame();
-  const {fps} = useVideoConfig();
-  if (!evidence) return null;
-
-  const pop = spring({frame: f, fps, config: {damping: 12, mass: 0.6, stiffness: 180}});
-  const title = typeof evidence === 'string' ? evidence : evidence.title || 'وثيقة رسمية';
-  const imagePath = evidence.image ? staticFile(evidence.image) : null;
-
-  return (
-    <div
-      dir="rtl"
-      style={{
-        position: 'absolute',
-        top: tall ? '26%' : '20%',
-        left: tall ? '10%' : '14%',
-        width: tall ? 320 : 380,
-        padding: '14px 18px',
-        background: '#ffffff',
-        border: '4px solid #b91c1c',
-        borderRadius: '16px',
-        boxShadow: '0 16px 40px rgba(0,0,0,0.4)',
-        transform: `scale(${pop}) rotate(-3deg)`,
-        zIndex: 36,
-        fontFamily: 'Cairo, sans-serif',
-      }}
-    >
-      <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '2px dashed #b91c1c', paddingBottom: 6}}>
-        <span style={{fontSize: 16, fontWeight: 900, color: '#b91c1c'}}>📁 مستند رسمي / دليل</span>
-        <span style={{fontSize: 14, fontWeight: 700, color: '#64748b'}}>TOP SECRET</span>
-      </div>
-      {imagePath && (
-        <div style={{marginTop: 8, borderRadius: 8, overflow: 'hidden', maxHeight: 160}}>
-          <Img src={imagePath} style={{width: '100%', height: 'auto', display: 'block'}} />
-        </div>
-      )}
-      <p style={{fontSize: 18, fontWeight: 800, color: '#1e293b', margin: '8px 0 0'}}>
-        {stripDiacritics(title)}
-      </p>
-    </div>
-  );
-};
-
-/* =========================================================
-   4. وسم التاريخ والتسلسل الزمني من يلا ستوري (Date Badge)
-========================================================= */
-const DateBadge = ({date, tall}) => {
-  const f = useCurrentFrame();
-  const {fps} = useVideoConfig();
-  if (!date) return null;
-
-  const pop = spring({frame: f, fps, config: {damping: 14, stiffness: 200}});
-
-  return (
-    <div
-      dir="rtl"
-      style={{
-        position: 'absolute',
-        top: tall ? 45 : 25,
-        left: tall ? 25 : 35,
-        transform: `scale(${pop})`,
-        transformOrigin: 'top left',
-        background: '#1e293b',
-        border: '3px solid #facc15',
-        borderRadius: '14px',
-        padding: tall ? '6px 20px' : '6px 16px',
-        boxShadow: '0 8px 20px rgba(0,0,0,0.4)',
-        zIndex: 44,
-        display: 'flex',
-        alignItems: 'center',
-        gap: '6px',
-        fontFamily: 'Cairo, sans-serif',
-        color: '#facc15',
-        fontWeight: 900,
-        fontSize: tall ? 22 : 18,
-      }}
-    >
-      <span>📅</span>
-      <span>{stripDiacritics(date)}</span>
-    </div>
-  );
-};
-
-/* =========================================================
-   5. محرك الستيكمان التعبيري 2D (Khaam P9 & P10)
+   3. محرك الستيكمان التعبيري 2D (Khaam P9 & P10)
 ========================================================= */
 const SvgStickman = ({expression = 'happy', pose = 'explain', frame}) => {
   const speechMouth = Math.sin(frame / 2.5) * 5;
@@ -386,30 +290,6 @@ const SvgStickman = ({expression = 'happy', pose = 'explain', frame}) => {
             <path d="M190,190 Q200,180 210,190" fill="#ef4444" />
           </g>
         );
-      case 'angry':
-        return (
-          <g>
-            <line x1="155" y1="100" x2="192" y2="122" stroke="#000" strokeWidth="8" strokeLinecap="round" />
-            <line x1="208" y1="122" x2="245" y2="100" stroke="#000" strokeWidth="8" strokeLinecap="round" />
-            <circle cx="175" cy="130" r="9" fill="#000" />
-            <circle cx="225" cy="130" r="9" fill="#000" />
-            <path d="M175,178 Q200,160 225,178" fill="none" stroke="#000" strokeWidth="6" strokeLinecap="round" />
-          </g>
-        );
-      case 'thinking':
-        return (
-          <g>
-            <circle cx="178" cy="118" r="10" fill="#000" />
-            <circle cx="228" cy="118" r="10" fill="#000" />
-            <circle cx="181" cy="115" r="3" fill="#fff" />
-            <circle cx="231" cy="115" r="3" fill="#fff" />
-            <path d="M185,170 Q205,175 220,160" fill="none" stroke="#000" strokeWidth="6" strokeLinecap="round" />
-            <circle cx="255" cy="85" r="7" fill="#cbd5e1" />
-            <circle cx="275" cy="65" r="12" fill="#cbd5e1" />
-            <circle cx="305" cy="45" r="18" fill="#fef08a" stroke="#ca8a04" strokeWidth="3" />
-            <text x="305" y="52" fontSize="20" fontWeight="900" fill="#ca8a04" textAnchor="middle">?</text>
-          </g>
-        );
       case 'scared':
         return (
           <g>
@@ -428,6 +308,20 @@ const SvgStickman = ({expression = 'happy', pose = 'explain', frame}) => {
             <polygon points="205,110 245,110 245,135 215,140" fill="#0f172a" />
             <line x1="195" y1="115" x2="205" y2="115" stroke="#0f172a" strokeWidth="5" />
             <path d="M178,165 Q205,185 228,160" fill="none" stroke="#000" strokeWidth="6" strokeLinecap="round" />
+          </g>
+        );
+      case 'thinking':
+        return (
+          <g>
+            <circle cx="178" cy="118" r="10" fill="#000" />
+            <circle cx="228" cy="118" r="10" fill="#000" />
+            <circle cx="181" cy="115" r="3" fill="#fff" />
+            <circle cx="231" cy="115" r="3" fill="#fff" />
+            <path d="M185,170 Q205,175 220,160" fill="none" stroke="#000" strokeWidth="6" strokeLinecap="round" />
+            <circle cx="255" cy="85" r="7" fill="#cbd5e1" />
+            <circle cx="275" cy="65" r="12" fill="#cbd5e1" />
+            <circle cx="305" cy="45" r="18" fill="#fef08a" stroke="#ca8a04" strokeWidth="3" />
+            <text x="305" y="52" fontSize="20" fontWeight="900" fill="#ca8a04" textAnchor="middle">?</text>
           </g>
         );
       case 'happy':
@@ -469,17 +363,6 @@ const SvgStickman = ({expression = 'happy', pose = 'explain', frame}) => {
           </g>
         );
       }
-      case 'desk':
-        return (
-          <g>
-            <rect x="80" y="380" width="260" height="35" rx="8" fill="#b45309" stroke="#000" strokeWidth="8" />
-            <line x1="110" y1="415" x2="110" y2="510" stroke="#000" strokeWidth="10" strokeLinecap="round" />
-            <line x1="310" y1="415" x2="310" y2="510" stroke="#000" strokeWidth="10" strokeLinecap="round" />
-            <polygon points="170,380 230,380 245,340 185,340" fill="#64748b" stroke="#000" strokeWidth="5" />
-            <path d="M185,250 L160,330 L190,375" fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" />
-            <path d="M215,250 L240,330 L220,375" fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" />
-          </g>
-        );
       case 'hands_up':
         return (
           <g>
@@ -487,15 +370,6 @@ const SvgStickman = ({expression = 'happy', pose = 'explain', frame}) => {
             <path d="M215,250 L270,200 L290,130" fill="none" stroke="#000" strokeWidth="13" strokeLinecap="round" />
             <line x1="200" y1="370" x2="150" y2="500" stroke="#000" strokeWidth="14" strokeLinecap="round" />
             <line x1="200" y1="370" x2="250" y2="500" stroke="#000" strokeWidth="14" strokeLinecap="round" />
-          </g>
-        );
-      case 'holding':
-        return (
-          <g>
-            <path d="M185,250 L140,290 L130,340" fill="none" stroke="#000" strokeWidth="13" strokeLinecap="round" />
-            <path d="M215,250 L270,270 L300,240" fill="none" stroke="#000" strokeWidth="13" strokeLinecap="round" />
-            <line x1="200" y1="370" x2="175" y2="500" stroke="#000" strokeWidth="14" strokeLinecap="round" />
-            <line x1="200" y1="370" x2="225" y2="500" stroke="#000" strokeWidth="14" strokeLinecap="round" />
           </g>
         );
       case 'explain':
@@ -534,7 +408,7 @@ const SvgStickman = ({expression = 'happy', pose = 'explain', frame}) => {
 };
 
 /* =========================================================
-   6. شريط التقدم العلوي (P11)
+   4. شريط التقدم العلوي (P11)
 ========================================================= */
 const TopProgressBar = ({totalFrames}) => {
   const f = useCurrentFrame();
@@ -564,7 +438,7 @@ const TopProgressBar = ({totalFrames}) => {
 };
 
 /* =========================================================
-   7. شارة التأثير المركزي النظيفة (P5 Impact Badge)
+   5. شارة التأثير المركزي النظيفة (P5 Impact Badge)
 ========================================================= */
 const CenterImpactBadge = ({word, tall}) => {
   const f = useCurrentFrame();
@@ -610,12 +484,12 @@ const CenterImpactBadge = ({word, tall}) => {
 };
 
 /* =========================================================
-   8. شخصية الراوي (أبو ثوب) - تظهر 2-3 ثوانٍ فقط ثم تختفي (P12)
+   6. شخصية الراوي (أبو ثوب) - تظهر 2-3 ثوانٍ فقط ثم تختفي (P12)
 ========================================================= */
 const ChannelCharacter = ({pose, tall}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const visibleFrames = Math.round(fps * 2.5); // 2.5 ثانية بدقة هندسية
+  const visibleFrames = Math.round(fps * 2.5); // 2.5 ثانية فقط بدقة هندسية
 
   if (f > visibleFrames) return null;
 
@@ -649,7 +523,7 @@ const ChannelCharacter = ({pose, tall}) => {
 };
 
 /* =========================================================
-   9. ترويسة اللقطة الكرتونية (Scene Header)
+   7. ترويسة اللقطة الكرتونية (Scene Header)
 ========================================================= */
 const SceneHeader = ({title, tall}) => {
   const f = useCurrentFrame();
@@ -677,7 +551,7 @@ const SceneHeader = ({title, tall}) => {
         gap: '8px',
       }}
     >
-      <span style={{fontSize: tall ? 24 : 20}}>💥</span>
+      <span style={{fontSize: tall ? 24 : 20}}>🐈</span>
       <span
         style={{
           fontSize: tall ? 26 : 21,
@@ -693,7 +567,7 @@ const SceneHeader = ({title, tall}) => {
 };
 
 /* =========================================================
-   10. الكابشن العربي المضيء كلمة بكلمة (P6 Word-Lit Caption)
+   8. الكابشن العربي المضيء كلمة بكلمة (P6 Word-Lit Caption)
 ========================================================= */
 const WordLitCaption = ({words, tall}) => {
   const f = useCurrentFrame();
@@ -797,7 +671,7 @@ const WordLitCaption = ({words, tall}) => {
 };
 
 /* =========================================================
-   11. المكون الرئيسي للفيديو (Video Main Component)
+   9. المكون الرئيسي للفيديو (Video Main Component)
 ========================================================= */
 export const Video = ({data, scenes, tall: isTallProp}) => {
   const {width, height, durationInFrames, fps} = useVideoConfig();
@@ -814,7 +688,7 @@ export const Video = ({data, scenes, tall: isTallProp}) => {
   const posesList = ['character.png', 'char_point.png', 'char_shock.png', 'char_explain.png'];
 
   return (
-    <AbsoluteFill style={{background: '#fefce8', fontFamily: 'Cairo, sans-serif', overflow: 'hidden'}}>
+    <AbsoluteFill style={{background: '#090d16', fontFamily: 'Cairo, sans-serif', overflow: 'hidden'}}>
       <TopProgressBar totalFrames={durationInFrames} />
       <Audio src={staticFile('music.mp3')} volume={0.08} loop />
 
@@ -855,7 +729,7 @@ const SceneView = ({sc, index, tall, showCharacter, chassPose}) => {
 
   return (
     <AbsoluteFill style={{transform: `scale(${camScale}) translate(${camPanX}px, 0px)`}}>
-      <SvgBackground type={sc.background_type || 'comic'} progress={progress} index={index} />
+      <SvgBackground type={sc.background_type || 'dawn'} progress={progress} index={index} />
 
       <div
         style={{
@@ -874,8 +748,6 @@ const SceneView = ({sc, index, tall, showCharacter, chassPose}) => {
       </div>
 
       {sc.prop_icon && <StickerProp prop={sc.prop_icon} progress={propSpring} />}
-      {sc.evidence && <EvidenceOverlay evidence={sc.evidence} tall={tall} />}
-      {sc.date && <DateBadge date={sc.date} tall={tall} />}
 
       <SceneHeader title={sc.header} tall={tall} />
       <CenterImpactBadge word={sc.center_word} tall={tall} />
