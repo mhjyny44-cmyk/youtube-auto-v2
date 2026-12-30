@@ -2,6 +2,7 @@ import os
 import json
 import subprocess
 import time
+import zipfile
 import requests
 from pathlib import Path
 from google import genai
@@ -53,8 +54,8 @@ def get_telegram_updates():
         return [], None
     
     start_time = time.time()
-    max_duration = 9 * 60  # 9 دقائق
-    poll_interval = 2.0     # كل ثانيتين
+    max_duration = 9 * 60
+    poll_interval = 2.0
     
     while time.time() - start_time < max_duration:
         offset = int(STATE_FILE.read_text().strip()) + 1 if STATE_FILE.exists() else 0
@@ -72,18 +73,36 @@ def get_telegram_updates():
                     if "photo" in m:
                         fid = m["photo"][-1]["file_id"]
                         if download_tg_file(fid, "remotion-video/public/character.png"):
-                            msgs.append("[تم استلام صورة وحفظها في: remotion-video/public/character.png]")
+                            msgs.append("[تم استلام صورة الشخصية وحفظها في: remotion-video/public/character.png]")
                     if "video" in m:
                         vid = m["video"]
                         fname = vid.get("file_name", "reference_video.mp4")
                         if download_tg_file(vid["file_id"], f"reference/{fname}"):
                             msgs.append(f"[تم استلام مقطع فيديو مرجعي وحفظه في: reference/{fname}]")
+                    if "audio" in m or "voice" in m:
+                        aud = m.get("audio") or m.get("voice")
+                        fname = aud.get("file_name", "custom_voice.mp3")
+                        if download_tg_file(aud["file_id"], f"remotion-video/public/{fname}"):
+                            msgs.append(f"[تم استلام ملف صوتي احترافي وحفظه في: remotion-video/public/{fname}]")
                     if "document" in m:
                         doc = m["document"]
                         fname = doc.get("file_name", "uploaded_file")
-                        save_p = f"reference/{fname}" if any(fname.lower().endswith(ext) for ext in [".mp4", ".mov", ".avi", ".mkv"]) else f"remotion-video/public/{fname}"
-                        if download_tg_file(doc["file_id"], save_p):
-                            msgs.append(f"[تم استلام ملف وحفظه في المسار: {save_p}]")
+                        lower_name = fname.lower()
+                        if lower_name.endswith((".skill", ".zip")):
+                            zip_path = f"uploaded_skills/{fname}"
+                            if download_tg_file(doc["file_id"], zip_path):
+                                extract_dir = Path("uploaded_skills") / Path(fname).stem
+                                extract_dir.mkdir(parents=True, exist_ok=True)
+                                with zipfile.ZipFile(zip_path, 'r') as zf:
+                                    zf.extractall(extract_dir)
+                                msgs.append(f"[تم استلام مهارة وفك ضغطها تلقائياً في المجلد: {extract_dir.as_posix()} — اقرأ ملفاتها وطبّقها]")
+                        elif lower_name.endswith((".mp3", ".wav", ".m4a", ".ogg")):
+                            if download_tg_file(doc["file_id"], f"remotion-video/public/{fname}"):
+                                msgs.append(f"[تم استلام ملف صوتي احترافي وحفظه في: remotion-video/public/{fname}]")
+                        else:
+                            save_p = f"reference/{fname}" if any(lower_name.endswith(ext) for ext in [".mp4", ".mov", ".avi", ".mkv"]) else f"remotion-video/public/{fname}"
+                            if download_tg_file(doc["file_id"], save_p):
+                                msgs.append(f"[تم استلام ملف وحفظه في المسار: {save_p}]")
                     if "caption" in m:
                         msgs.append(m["caption"])
                     if "text" in m:
@@ -106,18 +125,18 @@ def main():
         return
 
     cmd = "\n".join(msgs)
-    send_tg(f"⏳ استلمت أمرك، جاري قراءة المستودع وتنفيذ معايير موشن خام بالكامل:\n{cmd[:300]}...")
+    send_tg(f"⏳ استلمت أمرك، جاري قراءة المستودع وتنفيذ المطلوب بدقة:\n{cmd[:300]}...")
 
     client = genai.Client(api_key=GEMINI_KEY)
     repo_snapshot = get_all_repo_files()
 
-    prompt = f"""أنت المهندس المسؤول عن مستودع (youtube-auto-v2) ولك صلاحية كاملة لتعديل أو إنشاء أو حذف أي ملف فيه.
-تلتزم حرفياً بتطبيق معايير ودليل 'موشن خام' (الموجود في khaam_skill/ و GEMINI.md):
-1. التيبوغرافيا والخط العربي: عدم تكسير الحروف، ضبط التشكيل، اتجاه RTL سليم.
-2. إيقاع الحركة (P1-P13): بداية فورية بأقل من 0.1 ثانية، سرعة 1.9-2.4 كلمة/ثانية، تغيير بصري كل 2 إلى 4.5 ثانية.
-3. كابشن مضيء كلمة بكلمة (Word-Lit).
-4. هندسة صوتية واقعية بدون فوضى.
-5. ظهور شخصية القناة بالشاص بنسبة 25% من اللقطات.
+    prompt = f"""أنت المهندس المعماري والمخرج الفني المسؤول عن مستودع (youtube-auto-v2) ولك صلاحية كاملة لتعديل أو إنشاء أو حذف أي ملف فيه.
+تلتزم حرفياً بالقواعد الهندسية والإخراجية التالية في كل مشروع:
+1. تقسيم السكربت والإيقاع الحر: قسّم أي نص إلى جمل قصيرة مكثفة (3 إلى 8 كلمات في كل سطر). كل سطر يمثل مشهداً مستقلاً في scripts/story.json مرتبطاً بتوقيت نطقه الفعلي في الصوت (بدون تثبيت مدة موحدة مملة لكل مشهد).
+2. منع التكرار نهائياً: عند كل فيديو جديد، امسح القوالب والمشاهد السابقة، وابنِ تكويناً بصرياً مخصصاً وفريداً لكل سطر (تغيير الخلفية، زاوية الكاميرا، وحركة Spring ناعمة).
+3. هندسة الصوت والمؤثرات: لا تكرر مؤثر الانتقال (Whoosh) في كل مشهد؛ اجعله انتقائياً فقط في لحظات الذروة والصدمة (20%-30% من المشاهد). وإذا أرفق المستخدم ملف صوت جاهز في remotion-video/public/، اجعل run.py يستخدمه مباشرة.
+4. دور شخصية الراوي (أبو ثوب): تظهر الشخصية فقط لمدة 2-3 ثوانٍ في الجمل القصيرة التي تخاطب المشاهد مباشرة أو تشير لعنصر مهم في المشهد، ثم تختفي ليكمل المشهد الأساسي.
+5. التيبوغرافيا النظيفة: خط عربي واضح بدون تشكيل زائد، وكابشن متزامن مع الكلمات.
 
 أمر المستخدم عبر تليجرام:
 {cmd}
@@ -127,11 +146,11 @@ def main():
 
 المطلوب بدقة:
 1. نفّذ أمر المستخدم بالكامل.
-2. حدد قيمة "run_video": اجعلها "true" لإنتاج فيديو جديد، أو "false" إذا كان تعديلاً برمجياً فقط.
+2. حدد قيمة "run_video": اجعلها "true" فقط إذا طلب المستخدم إنتاج فيديو جديد أو أرسل قصة/صوتاً لصناعة فيديو، واجعلها "false" إذا كان طلبه تعديلاً برمجياً أو فحصاً أو استفساراً أو رفع مهارة فقط.
 3. يجب أن يكون الرد بصيغة JSON صالحة فقط:
 {{
   "summary": "تقرير مفصل بكل ما تم تنفيذه بالعربي",
-  "run_video": true,
+  "run_video": false,
   "files": {{
     "path/to/file": "المحتوى الجديد"
   }},
@@ -164,7 +183,8 @@ def main():
     if last_id:
         STATE_FILE.write_text(last_id)
 
-    if isinstance(result, list): result = result[0] if result and isinstance(result[0], dict) else {}
+    if isinstance(result, list):
+        result = result[0] if result and isinstance(result[0], dict) else {}
 
     for del_path in result.get("delete_files", []):
         p = Path(del_path)
@@ -180,16 +200,17 @@ def main():
     subprocess.run(["git", "config", "user.email", "bot@youtube-auto.local"], check=True)
     subprocess.run(["git", "config", "pull.rebase", "false"], check=False)
     subprocess.run(["git", "add", "-A"], check=True)
-    subprocess.run(["git", "commit", "-m", "Master update with Khaam Motion standards"], check=False)
-    
+    subprocess.run(["git", "commit", "-m", "Bot Agent Update"], check=False)
     subprocess.run(["git", "push", "-f", "origin", "main"], check=True)
 
-    run_vid = result.get("run_video", True)
+    run_vid = result.get("run_video", False)
     if not run_vid:
         Path(".skip_video").write_text("1")
         send_tg(f"✅ تم تحديث المستودع وحفظه بنجاح:\n\n{result.get('summary', '')}")
     else:
-        send_tg(f"✅ تم اعتماد معايير موشن خام وتحديث المستودع:\n\n{result.get('summary', '')}\n\n🎬 جاري ريندر فيديو الاختبار وإرساله لك فوراً...")
+        if Path(".skip_video").exists():
+            Path(".skip_video").unlink()
+        send_tg(f"✅ تم تحديث المستودع:\n\n{result.get('summary', '')}\n\n🎬 جاري ريندر الفيديو الجديد وإرساله لك فوراً...")
 
 
 if __name__ == "__main__":
