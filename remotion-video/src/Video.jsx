@@ -16,9 +16,10 @@ import '@fontsource/cairo/arabic-700.css';
 import '@fontsource/cairo/arabic-900.css';
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'};
+const stripDiacritics = (txt) => (txt || '').replace(/[\u064B-\u0652\u0670\u06D6-\u06ED]/g, '');
 
 /* =========================================================
-   1. محرك خلفيات الكوميك والكرتون 2D (SVG Comic Backgrounds)
+   1. محرك خلفيات الكوميك والكرتون 2D المتنوعة هندسياً
 ========================================================= */
 const SvgBackground = ({type, progress, index}) => {
   switch (type) {
@@ -38,10 +39,10 @@ const SvgBackground = ({type, progress, index}) => {
 
             {[...Array(6)].map((_, i) => (
               <g key={i}>
-                <rect x="270" y={470 + i * 90} width="45" height="55" rx="6" fill="#fef08a" stroke="#1e293b" strokeWidth="4" />
-                <rect x="350" y={470 + i * 90} width="45" height="55" rx="6" fill="#fef08a" stroke="#1e293b" strokeWidth="4" />
-                <rect x="720" y={500 + i * 85} width="45" height="55" rx="6" fill="#fef08a" stroke="#1e293b" strokeWidth="4" />
-                <rect x="800" y={500 + i * 85} width="45" height="55" rx="6" fill="#fef08a" stroke="#1e293b" strokeWidth="4" />
+                <rect x="270" y="470 + i * 90" width="45" height="55" rx="6" fill="#fef08a" stroke="#1e293b" strokeWidth="4" />
+                <rect x="350" y="470 + i * 90" width="45" height="55" rx="6" fill="#fef08a" stroke="#1e293b" strokeWidth="4" />
+                <rect x="720" y="500 + i * 85" width="45" height="55" rx="6" fill="#fef08a" stroke="#1e293b" strokeWidth="4" />
+                <rect x="800" y="500 + i * 85" width="45" height="55" rx="6" fill="#fef08a" stroke="#1e293b" strokeWidth="4" />
               </g>
             ))}
 
@@ -88,8 +89,6 @@ const SvgBackground = ({type, progress, index}) => {
 
             <rect x="440" y="1130" width="180" height="110" rx="10" fill="#0284c7" stroke="#1e293b" strokeWidth="6" />
             <polygon points="410,1240 650,1240 680,1270 380,1270" fill="#cbd5e1" stroke="#1e293b" strokeWidth="6" />
-            <rect x="220" y="1160" width="130" height="60" rx="6" fill="#f8fafc" stroke="#1e293b" strokeWidth="5" />
-            <rect x="230" y="1145" width="120" height="60" rx="6" fill="#22c55e" stroke="#1e293b" strokeWidth="5" />
           </svg>
         </AbsoluteFill>
       );
@@ -116,7 +115,6 @@ const SvgBackground = ({type, progress, index}) => {
               </g>
             ))}
             <polygon points="540,100 120,1800 960,1800" fill="rgba(254, 240, 138, 0.15)" />
-
             {[...Array(7)].map((_, i) => (
               <rect
                 key={i}
@@ -129,8 +127,6 @@ const SvgBackground = ({type, progress, index}) => {
                 strokeWidth="6"
               />
             ))}
-            <rect x="0" y="450" width="1080" height="35" fill="#64748b" stroke="#020617" strokeWidth="6" />
-            <rect x="0" y="1450" width="1080" height="35" fill="#64748b" stroke="#020617" strokeWidth="6" />
           </svg>
         </AbsoluteFill>
       );
@@ -147,15 +143,11 @@ const SvgBackground = ({type, progress, index}) => {
             {[...Array(14)].map((_, i) => (
               <line key={`h-${i}`} x1="0" y1={i * 140} x2="1080" y2={i * 140} stroke="#60a5fa" strokeWidth="2" strokeDasharray="8 8" />
             ))}
-
             <path d="M80,300 Q200,260 320,380 T260,700 Q150,850 80,650 Z" fill="#86efac" stroke="#16a34a" strokeWidth="7" />
             <path d="M620,400 Q880,320 950,560 T780,950 Q600,820 620,400 Z" fill="#bbf7d0" stroke="#16a34a" strokeWidth="7" />
-            <path d="M220,1100 Q480,1050 520,1350 T320,1650 Q160,1500 220,1100 Z" fill="#86efac" stroke="#16a34a" strokeWidth="7" />
-
             <path d="M240,1150 Q480,800 820,520" fill="none" stroke="#ef4444" strokeWidth="8" strokeDasharray="20 16" />
             <circle cx="240" cy="1150" r="20" fill="#ef4444" stroke="#fff" strokeWidth="5" />
             <circle cx="820" cy="520" r="20" fill="#22c55e" stroke="#fff" strokeWidth="5" />
-
             <g transform={`translate(${planeX}, ${planeY}) rotate(-25)`}>
               <polygon points="0,-35 45,35 0,20 -45,35" fill="#f59e0b" stroke="#000" strokeWidth="6" />
             </g>
@@ -169,26 +161,10 @@ const SvgBackground = ({type, progress, index}) => {
         <AbsoluteFill style={{background: 'linear-gradient(180deg, #38bdf8 0%, #7dd3fc 60%, #bae6fd 100%)'}}>
           <svg width="100%" height="100%" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice">
             <circle cx="240" cy="300" r="90" fill="#facc15" stroke="#ca8a04" strokeWidth="8" />
-            {[...Array(12)].map((_, i) => {
-              const angle = (i * 30 * Math.PI) / 180;
-              const x1 = 240 + Math.cos(angle) * 110;
-              const y1 = 300 + Math.sin(angle) * 110;
-              const x2 = 240 + Math.cos(angle) * 145;
-              const y2 = 300 + Math.sin(angle) * 145;
-              return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#facc15" strokeWidth="8" strokeLinecap="round" />;
-            })}
-
             <g transform={`translate(${150 + cloudShift}, 450)`}>
               <ellipse cx="100" cy="60" rx="90" ry="50" fill="#ffffff" stroke="#0284c7" strokeWidth="6" />
               <ellipse cx="170" cy="45" rx="70" ry="55" fill="#ffffff" stroke="#0284c7" strokeWidth="6" />
-              <ellipse cx="230" cy="65" rx="75" ry="45" fill="#ffffff" stroke="#0284c7" strokeWidth="6" />
             </g>
-            <g transform={`translate(${600 - cloudShift}, 680)`}>
-              <ellipse cx="100" cy="60" rx="110" ry="60" fill="#ffffff" stroke="#0284c7" strokeWidth="6" />
-              <ellipse cx="190" cy="45" rx="80" ry="65" fill="#ffffff" stroke="#0284c7" strokeWidth="6" />
-              <ellipse cx="270" cy="65" rx="85" ry="50" fill="#ffffff" stroke="#0284c7" strokeWidth="6" />
-            </g>
-
             <circle cx="200" cy="1980" r="700" fill="#4ade80" stroke="#15803d" strokeWidth="8" />
             <circle cx="900" cy="1960" r="650" fill="#22c55e" stroke="#15803d" strokeWidth="8" />
           </svg>
@@ -204,15 +180,9 @@ const SvgBackground = ({type, progress, index}) => {
               <circle cx="20" cy="20" r="4.5" fill="rgba(234, 179, 8, 0.28)" />
             </pattern>
             <rect width="100%" height="100%" fill="url(#halftone)" />
-
             <g opacity="0.15" transform="translate(540, 960)">
               {[...Array(24)].map((_, i) => (
-                <polygon
-                  key={i}
-                  points="0,0 2000,-140 2000,140"
-                  fill="#f59e0b"
-                  transform={`rotate(${i * 15})`}
-                />
+                <polygon key={i} points="0,0 2000,-140 2000,140" fill="#f59e0b" transform={`rotate(${i * 15})`} />
               ))}
             </g>
             <rect x="30" y="30" width="1020" height="1860" rx="24" fill="none" stroke="#1c1917" strokeWidth="10" />
@@ -247,7 +217,6 @@ const StickerProp = ({prop, progress}) => {
           <g>
             <rect x="10" y="45" width="190" height="75" rx="18" fill="#1e293b" stroke="#000" strokeWidth="7" />
             <polygon points="45,45 75,10 155,10 180,45" fill="#f8fafc" stroke="#000" strokeWidth="7" />
-            <rect x="100" y="2" width="30" height="15" rx="5" fill="#ef4444" stroke="#000" strokeWidth="4" />
             <circle cx="55" cy="120" r="25" fill="#020617" stroke="#cbd5e1" strokeWidth="6" />
             <circle cx="155" cy="120" r="25" fill="#020617" stroke="#cbd5e1" strokeWidth="6" />
             <text x="105" y="90" fontSize="26" fontWeight="900" fill="#ef4444" textAnchor="middle">POLICE</text>
@@ -283,17 +252,6 @@ const StickerProp = ({prop, progress}) => {
             <circle cx="90" cy="90" r="70" fill="#f8fafc" stroke="#0f172a" strokeWidth="9" />
             <polyline points="90,45 90,90 125,90" fill="none" stroke="#ef4444" strokeWidth="8" strokeLinecap="round" />
             <circle cx="90" cy="90" r="8" fill="#0f172a" />
-            <rect x="75" y="5" width="30" height="12" rx="4" fill="#64748b" stroke="#0f172a" strokeWidth="4" />
-          </g>
-        );
-      case 'phone':
-        return (
-          <g>
-            <rect x="45" y="15" width="95" height="160" rx="18" fill="#0f172a" stroke="#334155" strokeWidth="7" />
-            <rect x="55" y="32" width="75" height="120" rx="10" fill="#38bdf8" />
-            <circle cx="92" cy="162" r="6" fill="#94a3b8" />
-            <rect x="62" y="55" width="60" height="35" rx="6" fill="#fef08a" stroke="#000" strokeWidth="2" />
-            <line x1="68" y1="68" x2="100" y2="68" stroke="#000" strokeWidth="3" />
           </g>
         );
       case 'airplane':
@@ -303,9 +261,6 @@ const StickerProp = ({prop, progress}) => {
             <ellipse cx="100" cy="90" rx="80" ry="32" fill="#f8fafc" stroke="#0284c7" strokeWidth="7" />
             <polygon points="80,60 130,20 110,60" fill="#0284c7" stroke="#0369a1" strokeWidth="4" />
             <polygon points="50,90 10,60 25,90" fill="#38bdf8" stroke="#0284c7" strokeWidth="4" />
-            <circle cx="140" cy="90" r="7" fill="#38bdf8" />
-            <circle cx="115" cy="90" r="7" fill="#38bdf8" />
-            <circle cx="90" cy="90" r="7" fill="#38bdf8" />
           </g>
         );
     }
@@ -315,12 +270,12 @@ const StickerProp = ({prop, progress}) => {
     <div
       style={{
         position: 'absolute',
-        top: '28%',
+        top: '26%',
         right: '12%',
         width: 220,
         height: 220,
         transform: `scale(${progress}) rotate(${(1 - progress) * 20}deg)`,
-        filter: 'drop-shadow(0 15px 25px rgba(0,0,0,0.35)) drop-shadow(0 0 0 10px #ffffff)',
+        filter: 'drop-shadow(0 15px 25px rgba(0,0,0,0.35)) drop-shadow(0 0 0 8px #ffffff)',
         zIndex: 35,
         pointerEvents: 'none',
       }}
@@ -333,7 +288,7 @@ const StickerProp = ({prop, progress}) => {
 };
 
 /* =========================================================
-   3. محرك الستيكمان التفاعلي 2D (SVG Stickman Character)
+   3. محرك الستيكمان التفاعلي 2D (SVG Stickman)
 ========================================================= */
 const SvgStickman = ({expression = 'happy', pose = 'explain', frame}) => {
   const speechMouth = Math.sin(frame / 2.5) * 6;
@@ -348,8 +303,6 @@ const SvgStickman = ({expression = 'happy', pose = 'explain', frame}) => {
             <line x1="215" y1="90" x2="240" y2="100" stroke="#000" strokeWidth="6" strokeLinecap="round" />
             <circle cx="175" cy="125" r="14" fill="#000" />
             <circle cx="225" cy="125" r="14" fill="#000" />
-            <circle cx="172" cy="122" r="4" fill="#fff" />
-            <circle cx="222" cy="122" r="4" fill="#fff" />
             <ellipse cx="200" cy="170" rx="16" ry={22 + speechMouth} fill="#000" />
           </g>
         );
@@ -366,8 +319,6 @@ const SvgStickman = ({expression = 'happy', pose = 'explain', frame}) => {
       case 'thinking':
         return (
           <g>
-            <line x1="160" y1="115" x2="185" y2="115" stroke="#000" strokeWidth="6" strokeLinecap="round" />
-            <line x1="215" y1="100" x2="240" y2="110" stroke="#000" strokeWidth="6" strokeLinecap="round" />
             <circle cx="180" cy="122" r="9" fill="#000" />
             <circle cx="230" cy="122" r="9" fill="#000" />
             <path d="M185,170 Q205,175 220,162" fill="none" stroke="#000" strokeWidth="6" strokeLinecap="round" />
@@ -376,34 +327,18 @@ const SvgStickman = ({expression = 'happy', pose = 'explain', frame}) => {
       case 'scared':
         return (
           <g>
-            <path d="M160,110 Q175,95 190,115" fill="none" stroke="#000" strokeWidth="6" strokeLinecap="round" />
-            <path d="M210,115 Q225,95 240,110" fill="none" stroke="#000" strokeWidth="6" strokeLinecap="round" />
             <circle cx="175" cy="130" r="8" fill="#000" />
             <circle cx="225" cy="130" r="8" fill="#000" />
             <path d="M175,175 Q185,165 195,175 T215,175" fill="none" stroke="#000" strokeWidth="6" strokeLinecap="round" />
-            <ellipse cx="245" cy="110" rx="6" ry="10" fill="#38bdf8" />
           </g>
         );
       case 'confident':
-        return (
-          <g>
-            <line x1="160" y1="110" x2="185" y2="105" stroke="#000" strokeWidth="6" strokeLinecap="round" />
-            <line x1="215" y1="105" x2="240" y2="110" stroke="#000" strokeWidth="6" strokeLinecap="round" />
-            <path d="M165,130 Q175,120 185,130" fill="none" stroke="#000" strokeWidth="6" strokeLinecap="round" />
-            <path d="M215,130 Q225,120 235,130" fill="none" stroke="#000" strokeWidth="6" strokeLinecap="round" />
-            <path d="M175,160 Q200,190 225,160" fill="none" stroke="#000" strokeWidth="6" strokeLinecap="round" />
-          </g>
-        );
       case 'happy':
       default:
         return (
           <g>
-            <line x1="160" y1="105" x2="185" y2="100" stroke="#000" strokeWidth="6" strokeLinecap="round" />
-            <line x1="215" y1="100" x2="240" y2="105" stroke="#000" strokeWidth="6" strokeLinecap="round" />
             <circle cx="175" cy="125" r="10" fill="#000" />
             <circle cx="225" cy="125" r="10" fill="#000" />
-            <circle cx="172" cy="122" r="3.5" fill="#fff" />
-            <circle cx="222" cy="122" r="3.5" fill="#fff" />
             <path
               d={`M175,160 Q200,${185 + speechMouth} 225,160`}
               fill="#000"
@@ -416,14 +351,13 @@ const SvgStickman = ({expression = 'happy', pose = 'explain', frame}) => {
     }
   };
 
-  const renderBodyAndLimbs = () => {
+  const renderLimbs = () => {
     switch (pose) {
       case 'point':
         return (
           <g>
-            <path d="M185,250 L140,290 L165,320" fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M215,250 L275,230 L350,190" fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
-            <circle cx="355" cy="187" r="10" fill="#000" />
+            <path d="M185,250 L140,290 L165,320" fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" />
+            <path d="M215,250 L275,230 L350,190" fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" />
             <line x1="200" y1="370" x2="160" y2="500" stroke="#000" strokeWidth="13" strokeLinecap="round" />
             <line x1="200" y1="370" x2="240" y2="500" stroke="#000" strokeWidth="13" strokeLinecap="round" />
           </g>
@@ -432,37 +366,18 @@ const SvgStickman = ({expression = 'happy', pose = 'explain', frame}) => {
         const legSwing = Math.sin(frame / 2) * 35;
         return (
           <g>
-            <path d={`M185,250 L${130 - legSwing},280 L${110 - legSwing},340`} fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
-            <path d={`M215,250 L${270 + legSwing},270 L${310 + legSwing},250`} fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
-            <path d={`M200,370 L${150 - legSwing},430 L${120 - legSwing * 1.3},500`} fill="none" stroke="#000" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round" />
-            <path d={`M200,370 L${250 + legSwing},430 L${280 + legSwing * 1.3},500`} fill="none" stroke="#000" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round" />
+            <path d={`M185,250 L${130 - legSwing},280 L${110 - legSwing},340`} fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" />
+            <path d={`M215,250 L${270 + legSwing},270 L${310 + legSwing},250`} fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" />
+            <path d={`M200,370 L${150 - legSwing},430 L${120 - legSwing * 1.3},500`} fill="none" stroke="#000" strokeWidth="13" strokeLinecap="round" />
+            <path d={`M200,370 L${250 + legSwing},430 L${280 + legSwing * 1.3},500`} fill="none" stroke="#000" strokeWidth="13" strokeLinecap="round" />
           </g>
         );
       }
-      case 'desk':
-        return (
-          <g>
-            <path d="M185,250 L150,300 L210,320" fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M215,250 L250,300 L230,320" fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M200,370 L170,430 L160,500" fill="none" stroke="#000" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M200,370 L220,430 L230,500" fill="none" stroke="#000" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round" />
-          </g>
-        );
-      case 'holding':
-        return (
-          <g>
-            <path d="M185,250 L140,280 L180,290" fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
-            <rect x="175" y="265" width="28" height="45" rx="6" fill="#0284c7" stroke="#000" strokeWidth="4" />
-            <path d="M215,250 L270,270 L290,240" fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
-            <line x1="200" y1="370" x2="170" y2="500" stroke="#000" strokeWidth="13" strokeLinecap="round" />
-            <line x1="200" y1="370" x2="230" y2="500" stroke="#000" strokeWidth="13" strokeLinecap="round" />
-          </g>
-        );
       case 'hands_up':
         return (
           <g>
-            <path d="M185,250 L130,200 L110,130" fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M215,250 L270,200 L290,130" fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M185,250 L130,200 L110,130" fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" />
+            <path d="M215,250 L270,200 L290,130" fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" />
             <line x1="200" y1="370" x2="150" y2="500" stroke="#000" strokeWidth="13" strokeLinecap="round" />
             <line x1="200" y1="370" x2="250" y2="500" stroke="#000" strokeWidth="13" strokeLinecap="round" />
           </g>
@@ -472,8 +387,8 @@ const SvgStickman = ({expression = 'happy', pose = 'explain', frame}) => {
         const handMove = Math.sin(frame / 4) * 15;
         return (
           <g>
-            <path d={`M215,250 L275,${270 + handMove} L325,${240 + handMove}`} fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M185,250 L140,290 L120,330" fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
+            <path d={`M215,250 L275,${270 + handMove} L325,${240 + handMove}`} fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" />
+            <path d="M185,250 L140,290 L120,330" fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" />
             <line x1="200" y1="370" x2="175" y2="500" stroke="#000" strokeWidth="13" strokeLinecap="round" />
             <line x1="200" y1="370" x2="225" y2="500" stroke="#000" strokeWidth="13" strokeLinecap="round" />
           </g>
@@ -494,7 +409,7 @@ const SvgStickman = ({expression = 'happy', pose = 'explain', frame}) => {
       }}
     >
       <line x1="200" y1="200" x2="200" y2="370" stroke="#000" strokeWidth="14" strokeLinecap="round" />
-      {renderBodyAndLimbs()}
+      {renderLimbs()}
       <circle cx="200" cy="140" r="65" fill="#ffffff" stroke="#000000" strokeWidth="10" />
       {renderFace()}
     </svg>
@@ -502,7 +417,7 @@ const SvgStickman = ({expression = 'happy', pose = 'explain', frame}) => {
 };
 
 /* =========================================================
-   4. شريط التقدم العلوي (Top Story Progress Bar)
+   4. شريط التقدم العلوي
 ========================================================= */
 const TopProgressBar = ({totalFrames}) => {
   const f = useCurrentFrame();
@@ -532,13 +447,14 @@ const TopProgressBar = ({totalFrames}) => {
 };
 
 /* =========================================================
-   5. شارة التأثير المركزي (Central Impact Badge)
+   5. شارة التأثير المركزي النظيفة
 ========================================================= */
 const CenterImpactBadge = ({word, tall}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   if (!word) return null;
 
+  const cleanBadge = stripDiacritics(word);
   const pop = spring({frame: f, fps, config: {damping: 10, mass: 0.5, stiffness: 220}});
   const opacity = interpolate(f, [0, 8, 38, 48], [0, 1, 1, 0], clamp);
   if (opacity <= 0.01) return null;
@@ -570,20 +486,28 @@ const CenterImpactBadge = ({word, tall}) => {
           boxShadow: '0 10px 30px rgba(0,0,0,0.5)',
         }}
       >
-        {word}
+        {cleanBadge}
       </span>
     </div>
   );
 };
 
 /* =========================================================
-   6. شخصية الشاص الرسمية للقناة (25% من اللقطات)
+   6. شخصية الراوي (أبو ثوب): تظهر فقط 2-3 ثوانٍ ثم تختفي
 ========================================================= */
 const ChannelCharacter = ({pose, tall}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
+  const visibleFrames = Math.round(fps * 2.4); // يظهر لمدة 2.4 ثانية فقط
+
+  if (f > visibleFrames) return null;
+
+  // حركة الدخول بالـ Spring
   const enter = spring({frame: f, fps, config: {damping: 12, mass: 0.6}});
-  const floatY = Math.sin(f / 12) * 6;
+  // حركة الاختفاء والنزول بنهاية المدة ليكمل المشهد الأساسي
+  const exitProgress = interpolate(f, [visibleFrames - 15, visibleFrames], [0, 1], clamp);
+  const translateY = (1 - enter) * 120 + exitProgress * 220;
+  const opacity = 1 - exitProgress;
   const width = tall ? 330 : 250;
 
   return (
@@ -593,8 +517,9 @@ const ChannelCharacter = ({pose, tall}) => {
         left: tall ? 15 : 40,
         bottom: tall ? 360 : 35,
         width,
-        transform: `translateY(${(1 - enter) * 120 + floatY}px) scale(${enter})`,
+        transform: `translateY(${translateY}px) scale(${enter * (1 - exitProgress * 0.15)})`,
         transformOrigin: 'bottom left',
+        opacity,
         zIndex: 42,
         filter: 'drop-shadow(0 16px 32px rgba(0,0,0,0.65))',
         pointerEvents: 'none',
@@ -609,7 +534,7 @@ const ChannelCharacter = ({pose, tall}) => {
 };
 
 /* =========================================================
-   7. عنوان اللقطة الكرتوني (Scene Comic Header)
+   7. عنوان اللقطة الكرتوني بدون تشكيل زائد
 ========================================================= */
 const SceneHeader = ({title, tall}) => {
   const f = useCurrentFrame();
@@ -646,14 +571,14 @@ const SceneHeader = ({title, tall}) => {
           fontFamily: 'Cairo, sans-serif',
         }}
       >
-        {title}
+        {stripDiacritics(title)}
       </span>
     </div>
   );
 };
 
 /* =========================================================
-   8. الكابشن العربي المضيء كلمة بكلمة (Word-Lit Caption)
+   8. الكابشن العربي المضيء كلمة بكلمة بنقاء تيبوغرافي
 ========================================================= */
 const WordLitCaption = ({words, tall}) => {
   const f = useCurrentFrame();
@@ -747,7 +672,7 @@ const WordLitCaption = ({words, tall}) => {
                 lineHeight: 1.35,
               }}
             >
-              {w.w}
+              {stripDiacritics(w.w)}
             </span>
           );
         })}
@@ -782,7 +707,8 @@ export const Video = ({data, scenes, tall: isTallProp}) => {
         const offset = from;
         from += sc.frames;
 
-        const showCharacter = sc.show_character !== undefined ? sc.show_character : index % 4 === 0;
+        // يظهر الراوي فقط عند التوجيه المباشر في السكربت
+        const showCharacter = Boolean(sc.show_character);
         const chassPose = posesList[index % posesList.length];
 
         return (
@@ -801,9 +727,17 @@ const SceneView = ({sc, index, tall, showCharacter, chassPose}) => {
   const totalFrames = Math.max(1, sc.frames || 90);
   const progress = f / totalFrames;
 
-  const camScale = interpolate(f, [0, totalFrames], [1.0, 1.08], clamp);
-  const camPanX = interpolate(f, [0, totalFrames], [index % 2 === 0 ? -15 : 15, index % 2 === 0 ? 15 : -15], clamp);
+  // تنويع زوايا الكاميرا وحركاتها Spring لمنع التكرار البصري
+  const camAngles = [
+    {scaleStart: 1.0, scaleEnd: 1.09, panStartX: -20, panEndX: 20},
+    {scaleStart: 1.08, scaleEnd: 1.0, panStartX: 20, panEndX: -20},
+    {scaleStart: 1.02, scaleEnd: 1.10, panStartX: 0, panEndX: 0},
+    {scaleStart: 1.06, scaleEnd: 1.02, panStartX: -15, panEndX: 15},
+  ];
+  const currentAngle = camAngles[index % camAngles.length];
 
+  const camScale = interpolate(f, [0, totalFrames], [currentAngle.scaleStart, currentAngle.scaleEnd], clamp);
+  const camPanX = interpolate(f, [0, totalFrames], [currentAngle.panStartX, currentAngle.panEndX], clamp);
   const propSpring = spring({frame: f, fps, config: {damping: 10, mass: 0.5, stiffness: 200}});
 
   return (
@@ -827,7 +761,6 @@ const SceneView = ({sc, index, tall, showCharacter, chassPose}) => {
       </div>
 
       {sc.prop_icon && <StickerProp prop={sc.prop_icon} progress={propSpring} />}
-
       <SceneHeader title={sc.header} tall={tall} />
       <CenterImpactBadge word={sc.center_word} tall={tall} />
 
