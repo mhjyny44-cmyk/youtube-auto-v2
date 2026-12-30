@@ -7,7 +7,24 @@ PUB = ROOT / "remotion-video" / "public"
 FPS, VOICE = 30, "ar-SA-HamedNeural"
 
 def clean_text(text):
-    return re.sub(r'[\u064B-\u0652\u0670\u06D6-\u06ED]', '', text)
+    return re.sub(r'[\u064B-\u0652\u0670\u06D6-\u06ED]', '', text or '')
+
+def ensure_sfx():
+    sfx_dir = PUB / "sfx"
+    sfx_dir.mkdir(parents=True, exist_ok=True)
+    sounds = {
+        "pop.mp3": "sine=frequency=800:duration=0.1",
+        "whoosh.mp3": "anoisesrc=d=0.3:c=pink:r=44100:a=0.4",
+        "alert.mp3": "sine=frequency=1000:duration=0.2",
+        "cash.mp3": "sine=frequency=1200:duration=0.2"
+    }
+    for fname, src in sounds.items():
+        fpath = sfx_dir / fname
+        if not fpath.exists():
+            subprocess.run([
+                "ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", src,
+                "-c:a", "libmp3lame", "-b:a", "128k", str(fpath)
+            ], check=False)
 
 async def speak(text, out_path):
     clean = clean_text(text)
@@ -31,6 +48,7 @@ def main():
         story = json.load(f)
 
     PUB.mkdir(parents=True, exist_ok=True)
+    ensure_sfx()
 
     custom_voice = None
     for ext in [".mp3", ".wav", ".m4a", ".ogg"]:

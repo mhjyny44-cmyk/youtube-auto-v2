@@ -1,4 +1,3 @@
-"""إرسال الفيديو إلى تليجرام، ورفع اختياري إلى يوتيوب (private)"""
 import json, os, subprocess, sys
 from pathlib import Path
 import requests
@@ -9,7 +8,6 @@ OUT = ROOT / "out"
 STORY = json.loads((ROOT / "scripts/story.json").read_text(encoding="utf-8"))
 
 def fit(path, limit_mb=48):
-    """تليجرام يقبل من البوت 50MB كحد أقصى، فنضغط الملف الأكبر"""
     if path.stat().st_size <= limit_mb * 1024 * 1024:
         return path
     seconds = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration",
@@ -22,7 +20,7 @@ def fit(path, limit_mb=48):
     return small
 
 def get_videos():
-    candidates = [OUT / "Short.mp4", OUT / "Long.mp4"]
+    candidates = [OUT / "final.mp4", OUT / "Short.mp4", OUT / "Long.mp4"]
     found = [p for p in candidates if p.exists()]
     if not found:
         found = list(OUT.glob("*.mp4"))
@@ -52,32 +50,5 @@ def send_telegram():
             raise SystemExit(f"فشل إرسال {path.name}: {reason}")
         print("أُرسل", path.name)
 
-def upload_youtube():
-    """اختياري: pip install google-api-python-client google-auth-oauthlib"""
-    from google.auth.transport.requests import Request
-    from google.oauth2.credentials import Credentials
-    from google_auth_oauthlib.flow import InstalledAppFlow
-    from googleapiclient.discovery import build
-    from googleapiclient.http import MediaFileUpload
-    scopes = ["https://www.googleapis.com/auth/youtube.upload"]
-    token = ROOT / "token.json"
-    creds = Credentials.from_authorized_user_file(token, scopes) if token.exists() else None
-    if creds and creds.expired and creds.refresh_token:
-        creds.refresh(Request())
-    if not creds or not creds.valid:
-        creds = InstalledAppFlow.from_client_secrets_file(ROOT / "client_secrets.json", scopes).run_local_server(port=0)
-    token.write_text(creds.to_json())
-    yt = build("youtube", "v3", credentials=creds)
-    for path in get_videos():
-        suffix = "" if path.stem == "Long" else f" #Shorts"
-        body = {"snippet": {"title": STORY["title"][:100 - len(suffix)] + suffix,
-                            "description": STORY["description"], "tags": STORY["tags"], "categoryId": "24"},
-                "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False}}
-        yt.videos().insert(part="snippet,status", body=body,
-                           media_body=MediaFileUpload(str(path), resumable=True)).execute()
-        print("رُفع", path.name)
-
 if __name__ == "__main__":
     send_telegram()
-    if "--youtube" in sys.argv:
-        upload_youtube()
