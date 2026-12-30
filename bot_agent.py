@@ -160,7 +160,20 @@ def main():
         return
 
     cmd = "\n".join(msgs)
-    send_tg(f"⏳ استلمت أمرك، جاري قراءة المستودع وتنفيذ المطلوب بدقة:\n{cmd[:300]}...")
+    
+    # التحقق الصارم من شرط توليد الفيديو الوحيد
+    stripped_cmd = cmd.strip()
+    is_video_request = (
+        stripped_cmd.startswith("اريدك تولدلي فيديو عن") or
+        stripped_cmd.startswith("أريدك تولدلي فيديو عن") or
+        stripped_cmd.startswith("اريد فيديو عن")
+    )
+
+    if not is_video_request:
+        send_tg(f"🛠️ وضع الصيانة (Maintenance Mode): تم استلام طلب برمجي/تعديل مهارة. جاري تنفيذه وحفظه دون ريندر فيديو:\n{cmd[:300]}...")
+    else:
+        send_tg(f"⏳ استلمت أمر توليد الفيديو، جاري قراءة المستودع وتنفيذ المطلوب:
+{cmd[:300]}...")
 
     client = genai.Client(api_key=GEMINI_KEY)
     repo_snapshot = get_all_repo_files()
@@ -181,7 +194,7 @@ def main():
 
 المطلوب بدقة:
 1. نفّذ أمر المستخدم بالكامل.
-2. حدد قيمة "run_video": اجعلها "true" فقط إذا طلب المستخدم إنتاج فيديو جديد أو أرسل قصة/صوتاً لصناعة فيديو، واجعلها "false" إذا كان طلبه تعديلاً برمجياً أو فحصاً أو استفساراً أو رفع مهارة فقط.
+2. حدد قيمة "run_video": اجعلها "true" حصرياً وفقط إذا بدأت رسالة المستخدم بعبارة «اريدك تولدلي فيديو عن» (أو «أريدك تولدلي فيديو عن» أو «اريد فيديو عن»). واجعلها "false" في أي حالة أخرى (وضع الصيانة / تعديل برمجي).
 3. يجب أن يكون الرد بصيغة JSON صالحة فقط:
 {{
   "summary": "تقرير مفصل بكل ما تم تنفيذ بالعربي",
@@ -221,6 +234,10 @@ def main():
     if isinstance(result, list):
         result = result[0] if result and isinstance(result[0], dict) else {}
 
+    # فرض قاعدة وضع الصيانة برمجياً بغض النظر عن رد الموديل إن لم تبدأ العبارة بالطلب المخصص
+    if not is_video_request:
+        result["run_video"] = False
+
     for del_path in result.get("delete_files", []):
         p = Path(del_path)
         if p.exists() and p.is_file():
@@ -241,7 +258,7 @@ def main():
     run_vid = result.get("run_video", False)
     if not run_vid:
         Path(".skip_video").write_text("1")
-        send_tg(f"✅ تم تحديث المستودع وحفظه بنجاح:\n\n{result.get('summary', '')}")
+        send_tg(f"✅ [وضع الصيانة] تم تحديث المستودع وحفظه بنجاح دون ريندر أو إرسال فيديو:\n\n{result.get('summary', '')}")
     else:
         if Path(".skip_video").exists():
             Path(".skip_video").unlink()
