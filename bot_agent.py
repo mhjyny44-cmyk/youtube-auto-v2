@@ -16,17 +16,13 @@ STATE_FILE = Path(".last_update_id")
 AUDIO_READY_FILE = Path(".audio_ready")
 
 BASE = "https://" + "api.telegram.org" + "/bot" + TOKEN
-WEBHOOK_URL = "https://" + "hidden-silence-0a49.mhjyny44" + ".workers.dev"
 
-def set_webhook():
+def clear_webhook():
     if TOKEN:
         try:
-            r = requests.get(f"{BASE}/setWebhook?url={WEBHOOK_URL}", timeout=10).json()
-            print(f"Webhook Status: {r}")
-            return r
-        except Exception as e:
-            print(f"Set Webhook Error: {e}")
-    return None
+            requests.get(f"{BASE}/deleteWebhook", timeout=10)
+        except Exception:
+            pass
 
 def send_tg(text):
     if TOKEN and CHAT_ID:
@@ -119,6 +115,7 @@ def get_all_repo_files():
                 pass
     return "".join(context)
 def get_telegram_updates():
+    clear_webhook()
     if TG_UPDATE_JSON:
         try:
             upd = json.loads(TG_UPDATE_JSON)
@@ -131,7 +128,7 @@ def get_telegram_updates():
 
     offset = int(STATE_FILE.read_text().strip()) + 1 if STATE_FILE.exists() else 0
     try:
-        r = requests.get(f"{BASE}/getUpdates", params={"offset": offset, "timeout": 2}, timeout=5).json()
+        r = requests.get(f"{BASE}/getUpdates", params={"offset": offset, "timeout": 5}, timeout=10).json()
         updates = r.get("result", [])
         if updates:
             return parse_single_update(updates[-1])
@@ -139,7 +136,6 @@ def get_telegram_updates():
         print(f"Polling error: {e}")
 
     return [], None, False, False
-
 
 def validate_generated_files(files_dict):
     errors = []
@@ -156,7 +152,6 @@ def validate_generated_files(files_dict):
                 errors.append(f"خطأ في تنسيق JSON بملف {path_str}: {e}")
     return errors
 
-
 def git_push(msg="Bot Self-Update"):
     subprocess.run(["git", "config", "user.name", "Telegram-Master-Bot"], check=True)
     subprocess.run(["git", "config", "user.email", "bot@youtube-auto.local"], check=True)
@@ -164,7 +159,6 @@ def git_push(msg="Bot Self-Update"):
     subprocess.run(["git", "add", "-A"], check=True)
     subprocess.run(["git", "commit", "-m", msg], check=False)
     subprocess.run(["git", "push", "-f", "origin", "main"], check=True)
-
 
 def ask_gemini_with_self_heal(client, base_prompt):
     available = [m.name.replace("models/", "") for m in client.models.list() if "gemini" in m.name and ("flash" in m.name or "pro" in m.name) and "2.5" not in m.name]
@@ -209,14 +203,12 @@ def ask_gemini_with_self_heal(client, base_prompt):
 
     raise RuntimeError("تعذر إصلاح الكود ذاتياً بعد 3 محاولات.")
 
-
 def main():
     msgs, last_id, has_audio, has_text = get_telegram_updates()
-    set_webhook()
 
     if not msgs:
         Path(".skip_video").write_text("1")
-        print("تم تفعيل الويب هوك بنجاح. لا توجد رسائل جديدة.")
+        print("لا توجد رسائل جديدة.")
         return
 
     if last_id:
@@ -294,7 +286,6 @@ def main():
         Path(".skip_video").write_text("1")
         send_tg(f"⚠️ حدث خطأ أثناء التنفيذ:\n{fatal_err}\n\n💡 يمكنك الرد عليّ بكلمة «أصلح الخطأ» وسأقوم بفحص السجلات وإصلاحه فوراً.")
         raise
-
 
 if __name__ == "__main__":
     main()
