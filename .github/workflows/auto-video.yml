@@ -1,6 +1,8 @@
 name: auto-video
 
 on:
+  schedule:
+    - cron: '*/5 * * * *'
   workflow_dispatch:
     inputs:
       tg_update:
@@ -14,10 +16,12 @@ concurrency:
 
 permissions:
   contents: write
+  workflows: write
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
 
     steps:
       - name: Checkout repository
@@ -30,7 +34,19 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Check Telegram Bot Agent
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install System & Core Dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-noto-extra unzip
+          pip install --quiet --upgrade pip
+          pip install --quiet requests google-genai Pillow numpy soundfile scipy
+
+      - name: Run Autonomous Telegram Bot & Self-Heal Engine
         id: tg_agent
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -39,57 +55,15 @@ jobs:
           GH_PAT: ${{ secrets.GH_PAT }}
           TG_UPDATE_JSON: ${{ github.event.inputs.tg_update }}
         run: |
-          pip install --quiet requests google-genai Pillow
           python bot_agent.py 2>&1 | tee -a pipeline.log
-          if [ -f .skip_video ]; then
-            echo "skip=true" >> $GITHUB_OUTPUT
-          else
-            echo "skip=false" >> $GITHUB_OUTPUT
-          fi
-
-      - name: Setup Node.js
-        if: steps.tg_agent.outputs.skip != 'true'
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-
-      - name: Install system dependencies
-        if: steps.tg_agent.outputs.skip != 'true'
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-noto-extra 2>&1 | tee -a pipeline.log
-
-      - name: Install Python dependencies
-        if: steps.tg_agent.outputs.skip != 'true'
-        run: |
-          pip install --quiet --upgrade pip
-          pip install --quiet -r requirements.txt 2>&1 | tee -a pipeline.log
-
-      - name: Install Remotion dependencies
-        if: steps.tg_agent.outputs.skip != 'true'
-        working-directory: ./remotion-video
-        run: |
-          npm install --silent 2>&1 | tee -a ../pipeline.log
-
-      - name: Run pipeline and send to Telegram
-        if: steps.tg_agent.outputs.skip != 'true'
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
-          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-        run: |
-          python run.py 2>&1 | tee -a pipeline.log
 
       - name: Upload High-Res Backup Video
-        if: always() && steps.tg_agent.outputs.skip != 'true'
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: youtube-ready-video
+          name: yalla-story-video
           retention-days: 7
           path: |
+            projects/current_video/out/*.mp4
             out/*.mp4
-            remotion-video/out/*.mp4
           if-no-files-found: ignore
