@@ -3,7 +3,6 @@ import json
 import subprocess
 import time
 import shutil
-import zipfile
 import ast
 import requests
 from pathlib import Path
@@ -34,7 +33,7 @@ def send_video_tg(video_path, caption=""):
                     f"{BASE}/sendVideo",
                     data={"chat_id": CHAT_ID, "caption": caption[:1000], "supports_streaming": True},
                     files={"video": vf},
-                    timeout=120
+                    timeout=180
                 )
             return True
         except Exception as e:
@@ -64,7 +63,6 @@ def is_authorized(m):
     return c_id == CHAT_ID or f_id == CHAT_ID
 
 def ensure_yalla_story_installed():
-    """يتأكد من نقل ملفات yalla-story من uploaded_skills إلى جذر المستودع وتثبيتها"""
     if not Path("engine/render.js").exists():
         for skill_md in Path("uploaded_skills").rglob("SKILL.md"):
             skill_root = skill_md.parent
@@ -81,7 +79,6 @@ def ensure_yalla_story_installed():
         subprocess.run(["bash", "scripts/setup.sh", "light"], check=False)
 
 def get_skill_rules():
-    """يقرأ كافة تعليمات وقواعد yalla-story لإلزام جمناي بها حرفياً"""
     rules = []
     for p in [Path("SKILL.md"), Path("references/library.md"), Path("references/pace.md"), Path("references/sound.md"), Path("references/animation.md")]:
         if p.exists():
@@ -116,7 +113,6 @@ def get_latest_telegram_message():
             requests.get(f"{BASE}/deleteWebhook", timeout=5)
         except Exception:
             pass
-
     updates = []
     if TG_UPDATE_JSON:
         try:
@@ -140,86 +136,163 @@ def get_latest_telegram_message():
             return m
     return None
 def ask_gemini_json(client, prompt):
-    available = [m.name.replace("models/", "") for m in client.models.list() if "gemini" in m.name and ("flash" in m.name or "pro" in m.name) and "2.5" not in m.name]
-    candidates = [m for m in reversed(available) if "flash" in m and "lite" not in m] + [m for m in reversed(available) if "lite" in m] + list(reversed(available))
+    # اكتشاف تلقائي لجميع النماذج المتاحة في الحساب وتجربتها بحرية كاملة
+    excluded = ("embedding", "imagen", "veo", "tts", "audio", "robotics", "computer-use", "deep-research", "aqa", "bisque")
+    all_models = []
+    try:
+        for m in client.models.list():
+            name = m.name.replace("models/", "")
+            methods = getattr(m, "supported_actions", []) or getattr(m, "supported_generation_methods", []) or []
+            if "gemini" in name.lower() and not any(ex in name.lower() for ex in excluded):
+                if not methods or "generateContent" in methods:
+                    all_models.append(name)
+    except Exception as e:
+        print(f"List models error: {e}")
+
+    # ترتيب ذكي يبدأ بالأقوى والأكثر استقراراً ثم يجرب كل النماذج الأخرى المتاحة دون استثناء
+    priority = [
+        "gemini-2.5-flash", "gemini-2.5-pro", "gemini-2.0-flash",
+        "gemini-2.0-flash-lite", "gemini-flash-latest", "gemini-pro-latest"
+    ]
+    candidates = [m for m in priority if m in all_models] + [m for m in reversed(all_models) if m not in priority]
+    if not candidates:
+        candidates = priority
+
+    last_err = ""
     for m_name in dict.fromkeys(candidates):
-        try:
-            resp = client.models.generate_content(
-                model=m_name,
-                contents=prompt,
-                config={"response_mime_type": "application/json"}
-            )
-            raw = resp.text.strip()
-            if raw.startswith("```"):
-                raw = raw.split("\n", 1).rsplit("```", 1)[0].strip()
-            res = json.loads(raw, strict=False)
-            return res[0] if isinstance(res, list) and res else res
-        except Exception as e:
-            print(f"Model {m_name} error: {e}")
-    raise RuntimeError("تعذر الاتصال بنماذج جمناي.")
+        for attempt in range(2):
+            try:
+                print(f"Expert Engine trying model: {m_name} (attempt {attempt+1})")
+                resp = client.models.generate_content(
+                    model=m_name,
+                    contents=prompt,
+                    config={"response_mime_type": "application/json"}
+                )
+                raw = resp.text.strip()
+                if raw.startswith("```"):
+                    raw = raw.split("\n", 1).rsplit("```", 1)[0].strip()
+                res = json.loads(raw, strict=False)
+                return res[0] if isinstance(res, list) and res else res
+            except Exception as e:
+                last_err = str(e)
+                print(f"Model {m_name} failed: {last_err[:150]}")
+                if "503" in last_err or "429" in last_err:
+                    time.sleep(6)
+                else:
+                    break
+    raise RuntimeError(f"تمت تجربة جميع النماذج المتاحة ({len(candidates)} نموذج) وتعذرت الاستجابة حالياً. آخر خطأ: {last_err[:200]}")
+
+def get_audio_duration(audio_path):
+    cmd = ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", audio_path]
+    res = subprocess.run(cmd, capture_output=True, text=True)
+    return float(res.stdout.strip())
+
+def split_audio_chunks(audio_path, work_dir, chunk_sec=150):
+    total_dur = get_audio_duration(audio_path)
+    if total_dur <= 190:
+        return [audio_path]
+    chunks = []
+    idx = 1
+    start = 0.0
+    while start < total_dur:
+        out_chunk = str(Path(work_dir) / f"chunk_{idx}.mp3")
+        subprocess.run(["ffmpeg", "-y", "-i", audio_path, "-ss", str(start), "-t", str(chunk_sec), "-c:a", "libmp3lame", "-q:a", "2", out_chunk], check=True)
+        if Path(out_chunk).exists() and get_audio_duration(out_chunk) > 1.0:
+            chunks.append(out_chunk)
+        start += chunk_sec
+        idx += 1
+    return chunks
 
 def build_and_self_heal_video(client, script_text, audio_file_path):
-    proj_dir = Path("projects/current_video")
-    proj_dir.mkdir(parents=True, exist_ok=True)
-    (proj_dir / "script.txt").write_text(script_text, encoding="utf-8")
+    base_dir = Path("projects/current_video")
+    base_dir.mkdir(parents=True, exist_ok=True)
+    (base_dir / "full_script.txt").write_text(script_text, encoding="utf-8")
 
-    # 1. محاذاة الصوت وتوليد env.json و timings.json
-    send_tg("⏳ جاري تحليل الصوت ومطابقة التوقيت وحركة الشفاه...")
-    subprocess.run(["python3", "scripts/align.py", str(proj_dir), audio_file_path, "ar"], check=True)
+    send_tg("⏳ جاري فحص مدة الصوت وتجهيز خطة الإنتاج الذكية...")
+    audio_chunks = split_audio_chunks(audio_file_path, base_dir, chunk_sec=150)
+    num_parts = len(audio_chunks)
 
-    timings = (proj_dir / "timings.json").read_text(encoding="utf-8")
-    cast_history = Path("projects/cast.md").read_text(encoding="utf-8") if Path("projects/cast.md").exists() else "لا يوجد جزء سابق."
+    if num_parts > 1:
+        send_tg(f"✂️ الصوت طويل ({int(get_audio_duration(audio_file_path))} ثانية)؛ سأقسمه تلقائياً إلى {num_parts} أجزاء متصلة وأدمجها لك في فيديو واحد كامل!")
+
+    lines = [l for l in script_text.splitlines() if l.strip()]
+    chunk_size = max(1, len(lines) // num_parts)
+    script_parts = ["\n".join(lines[i*chunk_size : (i+1)*chunk_size if i < num_parts-1 else len(lines)]) for i in range(num_parts)]
+
+    rendered_videos = []
     skill_rules = get_skill_rules()
 
-    base_prompt = f"""أنت مخرج أنيميشن ومبرمج خبير في نظام (yalla-story).
-المطلوب منك توليد ملفات الفيديو للمشروع في المسار `projects/current_video/` بناءً على الصوت والسكربت المرفقين، مع الالتزام بحذافير القواعد التالية:
+    for idx, (chunk_audio, part_script) in enumerate(zip(audio_chunks, script_parts), 1):
+        part_dir = base_dir / f"part_{idx}"
+        part_dir.mkdir(parents=True, exist_ok=True)
+        (part_dir / "script.txt").write_text(part_script, encoding="utf-8")
 
+        subprocess.run(["python3", "scripts/align.py", str(part_dir), chunk_audio, "ar"], check=True)
+        timings = (part_dir / "timings.json").read_text(encoding="utf-8")
+        cast_history = Path("projects/cast.md").read_text(encoding="utf-8") if Path("projects/cast.md").exists() else "هذا أول جزء؛ أنشئ وصف الشخصيات والأماكن وثبّته."
+
+        base_prompt = f"""أنت مخرج أنيميشن ومهندس خبير تقني في نظام (yalla-story) تبتكر حلولاً إبداعية وتقنية عالية الدقة.
+أنت تبني الآن الجزء ({idx} من {num_parts}) من القصة في المسار `{part_dir.as_posix()}/`.
+التزم بحذافير القواعد التالية:
 {skill_rules}
 
-قواعد إلزامية لا تقبل التهاون:
+قواعد إلزامية:
 1. مدة الفيديو `DUR` في `story.js` و `duration` في `cues.json` يجب أن تطابق `duration` في `timings.json` بالضبط (عدد صحيح من الفريمات على 30fps).
-2. ثبت شكل البطل (الشعر، لون البشرة، الملابس) في جميع المشاهد. وإذا كان الطلب استكمالاً لجزء سابق، التزم بقائمة الشخصيات والأماكن المحفوظة هنا:
+2. حافظ على نفس الشخصيات وملابسها وأماكنها من الأجزاء السابقة:
 {cast_history}
-3. شخصية القناة الرسمية (`abu_shas` بالشماغ الأحمر والثوب والشاص): يجب أن تظهر مرة واحدة على الأقل في الفيديو كراوٍ/معلّق في لقطة خاطفة (2 إلى 4 ثوانٍ) عند جملة مشوقة أو تخاطب المشاهد، في موقف غريب ومثير للجدل ومبتكر تماماً لم يتكرر من قبل (مثل جلوسه في حوض الشاص يشرب الشاي وسط حدث خطير، أو بجانبه ديناصور صغير أو صندوق غامض).
-4. الصوت: الموسيقى `music_level: 0.20` والمؤثرات `sfx_level: 0.30`، وقطع الموسيقى عند نقطة التحول (55-60%) مع مؤثر صدمة، وعدم وضع أي كابشن/ترجمة نصية على الشاشة إلا لافتات داخل المشهد نفسه.
-5. حدّث ملف `projects/cast.md` بوصف تفصيلي لشخصيات وأماكن هذا الفيديو لاستخدامها في الأجزاء القادمة.
+3. شخصية القناة الرسمية (`abu_shas` بالشماغ الأحمر والثوب والشاص): أظهرها في لقطة خاطفة مبتكرة وغريبة (2-4 ثوانٍ) دون تكرار.
+4. الموسيقى `music_level: 0.20` والمؤثرات `sfx_level: 0.30`، وبدون كابشن نصي على الشاشة إلا لافتات داخل المشهد.
 
-توقيت الصوت الفعلي (`timings.json`):
+توقيت الصوت (`timings.json`):
 {timings}
 
-نص السكربت (`script.txt`):
-{script_text}
+سكربت هذا الجزء (`script.txt`):
+{part_script}
 
-أعد النتيجة بصيغة JSON صالحة فقط تحتوي على:
+أعد JSON صالح فقط:
 {{
-  "story_js": "الكود الكامل لملف projects/current_video/story.js",
-  "cues_json": "المحتوى الكامل لملف projects/current_video/cues.json",
-  "cast_md": "ملخص الشخصيات والأماكن لحفظه في projects/cast.md",
-  "summary": "ملخص المشاهد التي تم بناؤها ومشهد ظهور أبو شاص بالعربي"
+  "story_js": "الكود الكامل لملف story.js",
+  "cues_json": "المحتوى الكامل لملف cues.json",
+  "cast_md": "تحديث وصف الشخصيات والأماكن لحفظه في projects/cast.md",
+  "summary": "ملخص مشاهد الجزء {idx}"
 }}"""
 
-    current_prompt = base_prompt
-    for attempt in range(1, 4):
-        send_tg(f"🎨 جاري كتابة المشاهد وتصميم الحركة والصوتيات (المحاولة {attempt}/3)...")
-        data = ask_gemini_json(client, current_prompt)
-        (proj_dir / "story.js").write_text(data["story_js"], encoding="utf-8")
-        (proj_dir / "cues.json").write_text(data["cues_json"], encoding="utf-8")
-        if data.get("cast_md"):
-            Path("projects/cast.md").write_text(data["cast_md"], encoding="utf-8")
+        current_prompt = base_prompt
+        part_success = False
+        for attempt in range(1, 4):
+            send_tg(f"🎨 جاري تصميم مشاهد الجزء ({idx}/{num_parts}) - المحاولة {attempt}/3...")
+            data = ask_gemini_json(client, current_prompt)
+            (part_dir / "story.js").write_text(data["story_js"], encoding="utf-8")
+            (part_dir / "cues.json").write_text(data["cues_json"], encoding="utf-8")
+            if data.get("cast_md"):
+                Path("projects/cast.md").write_text(data["cast_md"], encoding="utf-8")
 
-        # 2. الرندرة والفحص الذاتي
-        send_tg("🎬 جاري رندرة الفيديو ومكساج الصوت وفحص الجودة...")
-        proc = subprocess.run(["bash", "scripts/build.sh", str(proj_dir), "final"], capture_output=True, text=True)
-        if proc.returncode == 0 and (proj_dir / "out/final.mp4").exists():
-            git_push("Rendered new yalla-story video")
-            send_video_tg(str(proj_dir / "out/final.mp4"), f"✅ اكتمل الفيديو بنجاح!\n\n{data.get('summary', '')}")
-            return
-        else:
-            err_log = (proc.stderr or proc.stdout)[-1500:]
-            send_tg(f"🔧 اكتشفت خطأ أثناء البناء، جاري الإصلاح الذاتي وإعادة المحاولة ({attempt}/3)...")
-            current_prompt = f"{base_prompt}\n\nتنبيه إصلاح ذاتي: فشل البناء السابق بالخطأ التالي:\n{err_log}\nأصلح السبب في story.js أو cues.json بدقة وأعد الإرسال."
+            send_tg(f"🎬 جاري رندرة الجزء ({idx}/{num_parts})...")
+            proc = subprocess.run(["bash", "scripts/build.sh", str(part_dir), "final"], capture_output=True, text=True)
+            if proc.returncode == 0 and (part_dir / "out/final.mp4").exists():
+                rendered_videos.append(str(part_dir / "out/final.mp4"))
+                part_success = True
+                break
+            else:
+                err_log = (proc.stderr or proc.stdout)[-1500:]
+                send_tg(f"🔧 إصلاح ذاتي للجزء {idx} (محاولة {attempt}/3)...")
+                current_prompt = f"{base_prompt}\n\nتنبيه إصلاح ذاتي: فشل البناء بالخطأ:\n{err_log}\nحلل الخطأ كخبير تقني وأصلح السبب بدقة."
 
-    raise RuntimeError("تعذر إتمام رندرة الفيديو بعد 3 محاولات إصلاح ذاتي.")
+        if not part_success:
+            raise RuntimeError(f"فشل بناء الجزء {idx} من {num_parts} بعد 3 محاولات.")
+
+    final_output = base_dir / "out/final.mp4"
+    final_output.parent.mkdir(parents=True, exist_ok=True)
+    if len(rendered_videos) == 1:
+        shutil.copy2(rendered_videos[0], final_output)
+    else:
+        send_tg("🎞️ اكتملت جميع الأجزاء! جاري دمجها في فيديو واحد كامل...")
+        concat_list = base_dir / "concat.txt"
+        concat_list.write_text("\n".join([f"file '{Path(v).resolve()}'" for v in rendered_videos]), encoding="utf-8")
+        subprocess.run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_list), "-c", "copy", str(final_output)], check=True)
+
+    git_push("Rendered complete yalla-story video")
+    send_video_tg(str(final_output), f"✅ اكتمل الفيديو الكامل ({num_parts} أجزاء مدمجة) بنجاح!")
 
 def main():
     ensure_yalla_story_installed()
@@ -261,7 +334,6 @@ def main():
 
     full_text = "\n".join(text_parts).strip()
 
-    # الحالة 1: استلام الصوت أولاً -> نحفظه وننتظر السكربت
     if has_audio and not full_text:
         AUDIO_STATE_FILE.write_text(audio_path, encoding="utf-8")
         git_push("Saved voiceover, waiting for script")
@@ -270,7 +342,6 @@ def main():
 
     client = genai.Client(api_key=GEMINI_KEY)
 
-    # الحالة 2: اكتمال الصوت (المسبق أو المرفق) + السكربت -> بناء الفيديو
     if full_text and (has_audio or AUDIO_STATE_FILE.exists()):
         final_audio = audio_path if has_audio else AUDIO_STATE_FILE.read_text(encoding="utf-8").strip()
         if AUDIO_STATE_FILE.exists():
@@ -281,12 +352,11 @@ def main():
             send_tg(f"⚠️ حدث خطأ أثناء إنتاج الفيديو:\n{e}")
         return
 
-    # الحالة 3: أمر تعديل برمجي بالكلام العادي -> صلاحيات مطلقة + إصلاح ذاتي
     if full_text:
-        send_tg(f"🛠️ استلمت أمر التعديل البرمجي، جاري التنفيذ بصلاحيات مطلقة:\n{full_text[:250]}...")
+        send_tg(f"🛠️ استلمت أمر التعديل البرمجي، جاري التنفيذ كخبير تقني بصلاحيات مطلقة:\n{full_text[:250]}...")
         try:
             repo_code = get_repo_code_snapshot()
-            mod_prompt = f"""أنت المهندس المعماري المسؤول عن المستودع وتمتلك صلاحيات مطلقة لتعديل أو إنشاء أو حذف أي ملف فيه (بما في ذلك bot_agent.py و .github/workflows/auto-video.yml).
+            mod_prompt = f"""أنت كبير المهندسين المعماريين والمسؤول التقني الأول عن المستودع، وتفكر كخبير يوسّع الحلول ويتجاوز العقبات التقنية بذكاء. لديك صلاحيات مطلقة لتعديل أو إنشاء أو حذف أي ملف فيه.
 أمر المستخدم:
 {full_text}
 
