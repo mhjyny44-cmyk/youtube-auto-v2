@@ -7,7 +7,7 @@ PUB = ROOT / "remotion-video" / "public"
 FPS, VOICE = 30, "ar-SA-HamedNeural"
 
 def clean_text(text):
-    return re.sub(r'[\u064B-\u0652\u0670\u06D6-\u06ED]', '', text or '')
+    return re.sub(r'[ً-ْٰۖ-ۭ]', '', text or '')
 
 def ensure_sfx():
     sfx_dir = PUB / "sfx"
@@ -50,10 +50,9 @@ def main():
     custom_voice = None
     for ext in [".mp3", ".wav", ".m4a", ".ogg"]:
         for p in PUB.glob(f"*{ext}"):
-            if p.name.startswith("scene_"):
-                continue
-            custom_voice = p
-            break
+            if not p.name.startswith("scene_"):
+                custom_voice = p
+                break
         if custom_voice:
             break
 
@@ -62,9 +61,11 @@ def main():
 
     if custom_voice:
         total_dur = get_audio_duration(custom_voice)
-        dur_per_scene = total_dur / len(scenes) if scenes else 3.0
+        total_words = sum(len(clean_text(sc.get("text", "")).split()) for sc in scenes) or 1
         for sc in scenes:
-            frames = int(dur_per_scene * FPS)
+            w_count = len(clean_text(sc.get("text", "")).split()) or 1
+            scene_dur = max(1.5, total_dur * (w_count / total_words))
+            frames = int(scene_dur * FPS)
             sc["start"] = current_frame
             sc["frames"] = frames
             sc["audio"] = custom_voice.name
